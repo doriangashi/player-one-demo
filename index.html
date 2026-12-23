@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Player One · Rest timer · 0.14</title>
+<title>Player One · Level progress · 0.15</title>
 
 <style>
 :root{
@@ -325,6 +325,9 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .rank-detail .smallprint{font-size:14px}
 .tracker-name small{overflow-wrap:anywhere}
 .tracker-value .lv{font-size:12px;font-weight:700;color:var(--tone)}
+.tracker-rank{display:grid;justify-items:end;gap:4px;flex:none;text-align:right}
+.tracker-next{font-size:11px;color:var(--tone);font-weight:700;line-height:1.15;white-space:nowrap}
+.preview-level{margin:0;color:var(--preview-tone);font-size:13px;font-weight:650}
 .avatar-art.avatar-blue::before{background:#72cbe1}
 .avatar-art.avatar-blue{background:#173744;border-color:#437887}
 .avatar-art.avatar-violet::before{background:#baa7f1}
@@ -523,10 +526,11 @@ function focusCredit(){
 function focusIcon(){
   return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
 }
-function tracker({type,title,subtitle,value,total,action,status,iconMarkup,progress,valueLabel}){
-  const valueMarkup=game()?`<strong class="tracker-value">${valueLabel?'<span class="lv">Lv </span>':''}${value}<span>/${total}</span></strong>`:'';
+function tracker({type,title,subtitle,days,action,status,iconMarkup,progress}){
+  const level=trainingLevel(days),next=nextLevelLabel(days);
+  const valueMarkup=game()?`<span class="tracker-rank"><strong class="tracker-value"><span class="lv">Lv </span>${level}<span>/5</span></strong><span class="tracker-next">${next}</span></span>`:'';
   const rail=game()?`<div class="tracker-rail" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,progress))}%"></i></div>`:'';
-  return `<button class="tracker ${type}" data-action="${action}" aria-label="${title}, ${subtitle}, ${game()?(valueLabel||value+' of '+total)+', ':''}${status}">
+  return `<button class="tracker ${type}" data-action="${action}" aria-label="${title}, ${subtitle}, ${game()?'Level '+level+' of 5, '+nextLevelCopy(days)+', ':''}${status}">
     <span class="tracker-heading"><span class="tracker-icon">${iconMarkup}</span>
     <span class="tracker-name"><b>${title}</b><small>${subtitle}</small></span>${valueMarkup}</span>
     ${rail}<span class="tracker-status"><span>${status}</span><span class="chevron" aria-hidden="true">›</span></span></button>`;
@@ -549,8 +553,21 @@ function trainingDays(kind){return kindRecords(kind).length;}
 function goalDayCount(slots=goalSlots()){return new Set(slots.map(s=>s.day)).size;}
 function completedKindToday(kind){return kindRecords(kind).some(r=>r.date===state.date);}
 function trainingLevel(days){return Math.min(5,1+Math.floor(days/LEVEL_DAYS));}
+function nextLevelPercent(days){
+  return trainingLevel(days)===5?100:Math.round(100*(days%LEVEL_DAYS)/LEVEL_DAYS);
+}
+function nextLevelLabel(days){
+  const level=trainingLevel(days);
+  return level===5?'Max level':nextLevelPercent(days)+'% to Lv '+(level+1);
+}
 function nextLevelCopy(days){
-  return trainingLevel(days)===5?'Level 5 reached':days%LEVEL_DAYS+' / '+LEVEL_DAYS+' goal days towards next level';
+  const level=trainingLevel(days);
+  if(level===5)return 'Level 5 reached · 100% complete';
+  const earned=days%LEVEL_DAYS,remaining=LEVEL_DAYS-earned;
+  return nextLevelPercent(days)+'% towards Level '+(level+1)+' · '+earned+'/'+LEVEL_DAYS+' goal days · '+remaining+' more '+(remaining===1?'day':'days');
+}
+function previewLevel(days){
+  return game()?`<p class="preview-level">Level ${trainingLevel(days)} · ${nextLevelCopy(days)}</p>`:'';
 }
 function rankDetails(kind){
   const days=trainingDays(kind);
@@ -587,21 +604,20 @@ function dailyCard(kind){
   return {done:0,total:0,status:future?'Next · '+short(future.date)+' '+future.time:'No goal scheduled today'};
 }
 function activityTracker(kind){
-  const card=dailyCard(kind),days=trainingDays(kind),rank=trainingLevel(days);
+  const card=dailyCard(kind),days=trainingDays(kind);
   const goal=weeklyProgress().find(g=>g.kind===kind);
   const target=goal.target,count=goal.done;
   const weekly=target?'Week '+count+'/'+target:'No weekly goal';
   const subtitle=card.total?weekly+' · Today '+card.done+'/'+card.total:weekly;
   return tracker({type:kind==='Strength'?'strength':'fitness',title:kind==='Strength'?'Health & strength':'Cardio',
-    subtitle:subtitle,value:rank,total:5,action:'tracker:'+kind,status:target&&count>=target?'Weekly minimum met':card.status,
-    iconMarkup:icon(kind==='Strength'?0:1),progress:target?100*Math.min(count,target)/target:0,
-    valueLabel:'Training level '+rank+' of 5'});
+    subtitle,days,action:'tracker:'+kind,status:target&&count>=target?'Weekly minimum met':card.status,
+    iconMarkup:icon(kind==='Strength'?0:1),progress:target?100*Math.min(count,target)/target:0});
 }
 function workoutTrackers(){
-  const focus=focusProfile(),focusLevel=trainingLevel(focusDays(focus.logs));
+  const focus=focusProfile();
   return '<div class="tracker-stack">'+activityTracker('Strength')+activityTracker('Cardio')+tracker({
-    type:'focus',title:'Focus & wellbeing',subtitle:game()?'Weekly practice · Level '+focusLevel:'Weekly practice days',
-    value:focusCredit(),total:focus.target,progress:100*focusCredit()/focus.target,action:'focus-preview',
+    type:'focus',title:'Focus & wellbeing',subtitle:'Week '+focusCredit()+'/'+focus.target+' practice days',
+    days:focusDays(focus.logs),progress:100*focusCredit()/focus.target,action:'focus-preview',
     status:focus.logs.some(log=>log.date===state.date)?'Today’s practice saved':focusDays()>=focus.target?(weeklyGoalsMet()===3?'All three goals met':'Focus goal reached'):state.avatar?'Preferred · '+selectedFocus(state.avatar).title:focusDays()+' of '+focus.target+' days · Log an activity',iconMarkup:focusIcon()
   })+'</div>';
 }
@@ -1343,7 +1359,7 @@ function workoutPreview(kind){
   const goal=weeklyProgress().find(g=>g.kind===kind);
   const heading=kind==='Strength'?'Your strength workout':'Your cardio workout';
   if(!session){
-    showSheet(heading,`<div class="window-preview"><h2>No workout window</h2><p>Your weekly target is ${goal.target} day${goal.target===1?'':'s'}. Open Plan to see your schedule.</p></div>${primary('View plan','plan')}${game()?button('View measured benchmark','info'+(kind==='Strength'?0:1),'selected'):''}`);
+    showSheet(heading,`<div class="window-preview"><h2>No workout window</h2><p>Your weekly target is ${goal.target} day${goal.target===1?'':'s'}. Open Plan to see your schedule.</p>${previewLevel(trainingDays(kind))}</div>${primary('View plan','plan')}${game()?button('View measured benchmark','info'+(kind==='Strength'?0:1),'selected'):''}`);
     return;
   }
   const active=state.draft?.session.id===session.id;
@@ -1363,6 +1379,7 @@ function workoutPreview(kind){
   showSheet(heading,`<section class="window-preview ${kind==='Strength'?'strength':'fitness'}">
     <div class="preview-banner"><div><span class="preview-eyebrow">${status}</span><h2>${samplePurpose(session)}</h2><small>${windowLabel(session)} · ${brief?15:session.minutes} min estimate</small></div>
       <span class="preview-badge">${credit}</span></div>
+    ${previewLevel(trainingDays(kind))}
     <h2>${kind==='Strength'?'Full-body minimum':'Workout minimum'} <span>${done}/${required.length}</span></h2>
     ${previewRows(required,active)}
     ${controls}
@@ -1379,6 +1396,7 @@ function focusPreview(){
   showSheet('Your focus practice',`<section class="window-preview focus">
     <div class="preview-banner"><div><span class="preview-eyebrow">${credited?'Today logged':'Practice available today'}</span><h2>One activity</h2><small>Any meaningful wellbeing practice</small></div>
       <span class="preview-badge">${focusCredit()}/${profile.target} this week</span></div>
+    ${previewLevel(focusDays(profile.logs))}
     <h2>Today's minimum <span>${credited?1:0}/1</span></h2>
     <div class="preview-task"><span class="preview-check ${credited?'complete':''}">${credited?'✓':'○'}</span><div><b>${preferred.title}</b><small>Your preferred activity, or choose another below.</small></div></div>
     ${primary(credited?'View or edit practice':'Start focus practice','focus-start')}
