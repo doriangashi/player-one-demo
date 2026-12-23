@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Player One · Cross-device accounts · 0.17</title>
+<title>Player One · Personalised training · 0.20</title>
 
 <style>
 :root{
@@ -207,16 +207,16 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .avatar-preview div:last-child{flex:1;min-width:0}
 .avatar-preview h2{overflow-wrap:anywhere}
 .avatar-art{position:relative;display:block;flex:none;width:108px;height:108px;border-radius:50%;overflow:hidden;background:#233b32;border:1px solid #456b59;isolation:isolate}
-.avatar-art::before{content:"";position:absolute;width:76%;height:52%;bottom:-13%;left:12%;border-radius:42% 42% 9% 9%;background:#a5edc5;border:2px solid #172a22}
-.avatar-art::after{content:"";position:absolute;width:38%;height:45%;left:31%;top:16%;border-radius:48% 48% 43% 43%;background:#e5ac8a;border:2px solid #172a22}
-.avatar-art .hair{position:absolute;z-index:1;width:42%;height:20%;left:29%;top:12%;border-radius:60% 50% 32% 32%;background:#303a36}
-.avatar-art.female .hair{height:45%;width:50%;left:25%;top:12%;border-radius:47% 47% 24% 24%;background:#513a31;z-index:-1}
-.avatar-art.female::before{width:64%;left:18%;border-radius:45% 45% 15% 15%}
-.avatar-art.neutral .hair{transform:rotate(-9deg);height:22%;background:#566157}
-.avatar-art .eyes{position:absolute;z-index:2;width:4%;height:4%;background:#263632;border-radius:50%;left:41%;top:39%;box-shadow:13px 0 #263632}
+
+
+
+
+
+
+
 .profile .avatar-art{width:40px;height:40px;border:0}
-.profile .avatar-art .eyes{box-shadow:5px 0 #263632}
-.avatar-preview .avatar-art .eyes{box-shadow:13px 0 #263632}
+
+
 .setup-page .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .setup-page .choices .btn{width:100%;padding:10px 4px;font-size:14px}
 .setup-page .goal-list{display:grid;gap:8px}
@@ -336,21 +336,21 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .progression-overview .ladder-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .progression-overview .ladder-row span{color:var(--muted)}
 .progression-feedback{font-size:15px;font-weight:700;color:var(--mint)}
-.avatar-art.avatar-blue::before{background:#72cbe1}
+
 .avatar-art.avatar-blue{background:#173744;border-color:#437887}
-.avatar-art.avatar-violet::before{background:#baa7f1}
+
 .avatar-art.avatar-violet{background:#302842;border-color:#665985}
 .weekday-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .weekday-choices .btn{min-height:48px;padding:8px 5px}
 .weekday-choices .btn[aria-pressed=true]{background:#10261c;color:var(--mint);border-color:var(--mint)}
 .account-review{display:flex;align-items:center;gap:16px;padding:13px;border:1px solid #2a4337;background:#111817;border-radius:14px}
 .account-review .avatar-art{width:66px;height:66px}
-.account-review .avatar-art .eyes{box-shadow:8px 0 #263632}
+
 .account-review>div{min-width:0;overflow-wrap:anywhere}
 .setup-step-1{gap:14px}
 .setup-step-1 .avatar-preview{padding:13px}
 .setup-step-1 .avatar-art{width:86px;height:86px}
-.setup-step-1 .avatar-art .eyes{box-shadow:10px 0 #263632}
+
 .setup-step-3{gap:13px}
 .setup-step-5{gap:12px}
 .setup-step-5 .preview-list .metric{min-height:44px;padding:9px 0}
@@ -376,7 +376,7 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .target-overview strong span{font-size:12px;font-weight:500;color:var(--muted)}
 .plan-error{font-size:14px;color:#ffd166}
 .account-review small{overflow-wrap:anywhere}
-.setup-step-5 .account-review{padding:10px;gap:12px}.setup-step-5 .account-review .avatar-art{width:52px;height:52px}.setup-step-5 .account-review .avatar-art .eyes{box-shadow:6px 0 #263632}.setup-step-5 .target-overview{margin:6px 0}.setup-step-5 .target-overview>div{padding:8px}.setup-step-5 .preview-list .metric{min-height:43px}.setup-step-5 .setup-actions{gap:2px}
+.setup-step-5 .account-review{padding:10px;gap:12px}.setup-step-5 .account-review .avatar-art{width:52px;height:52px}.setup-step-5 .target-overview{margin:6px 0}.setup-step-5 .target-overview>div{padding:8px}.setup-step-5 .preview-list .metric{min-height:43px}.setup-step-5 .setup-actions{gap:2px}
 .window-preview{--preview-tone:var(--mint);display:grid;gap:12px}
 .window-preview.strength{--preview-tone:#ff8bae}
 .window-preview.fitness{--preview-tone:#59e8f3}
@@ -430,19 +430,70 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .account-cloud{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
 .account-cloud small{overflow-wrap:anywhere}
 .account-cloud .btn{width:100%}
+
+
+
+
+
+.avatar-art.avatar-ember{background:#442d24;border-color:#80543b}
+.setup-step-1 .avatar-art{width:100px;height:100px}
+.avatar-options{display:grid;gap:9px}.avatar-options h2{font-size:16px}
+.swatch-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.swatch-option{display:grid;place-items:center;gap:5px;padding:7px 3px;min-height:62px;border-radius:12px;background:var(--surface);border:1px solid #34373b;font-size:11px;font-weight:650}
+.swatch-option[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#10261c}
+.swatch-option i{display:block;width:24px;height:24px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff35}
+label[hidden]{display:none}
+.routine-explanation{display:grid;gap:6px;border-left:2px solid var(--mint);padding:6px 10px;background:#10211a;border-radius:0 9px 9px 0}
+.routine-explanation b{font-size:14px;color:var(--mint)}.routine-explanation small{margin:0;font-size:13px}
+.setup-preview-day{display:grid;gap:4px;border-top:1px solid var(--line);padding:10px 0}
+.setup-preview-day strong{font-size:14px}.setup-preview-day small{margin:0;overflow-wrap:anywhere}
+@media(max-width:360px){.setup-step-1 .avatar-art{width:88px;height:88px}.swatch-choices{gap:5px}.swatch-option{font-size:10px}}
+/* Responsive portrait artwork and visual hairstyle selector. */
+.suggested-choice{display:grid;line-height:1.15;justify-items:center}.suggested-choice small{font-size:10px;line-height:1.2;margin-top:3px;color:inherit}
+.avatar-art .portrait{display:block;width:100%;height:100%;overflow:hidden}
+.setup-step-1 .avatar-preview .avatar-art{width:112px;height:112px}
+.avatar-preview .avatar-art{background:radial-gradient(circle at 50% 40%,#ffffff0d,transparent 75%),#172d28}
+.hair-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hair-option{min-width:0;display:grid;place-items:center;gap:5px;padding:6px 2px 7px;border:1px solid #34373b;border-radius:12px;background:var(--surface);font-size:11px;font-weight:650}
+.hair-option .avatar-art{width:42px;height:42px;border-radius:11px;border-color:#ffffff18}
+.hair-option[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#10261c}
+.help-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.help-heading h1,.help-heading h2{min-width:0;flex:1;margin:0}
+.help-trigger{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:#b5c5bf}
+.help-trigger span{display:grid;place-items:center;background:#202927;border:1px solid #596c62;border-radius:50%;width:24px;height:24px;font-size:14px;font-weight:700;line-height:1}
+.help-trigger:hover span,.help-trigger:focus-visible span{color:var(--mint);border-color:var(--mint)}
+.help-heading.sheet-heading{flex:1;gap:4px}.sheet-heading .help-trigger{width:44px}
+.help-heading.timer-help{justify-content:flex-start;gap:2px}.timer-help .help-trigger{height:44px;width:44px;margin-block:-10px}.timer-help .help-trigger span{width:20px;height:20px;font-size:12px}
+#help-dialog{width:min(calc(100% - 32px),410px);margin:auto;max-height:85dvh;border-radius:20px;padding:20px;gap:14px;box-shadow:0 18px 60px #0008}
+#help-dialog::backdrop{background:#0009}
+.help-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.help-close{color:var(--mint);min-width:48px;min-height:44px;font-weight:650}
+#help-copy{display:grid;gap:10px}#help-copy p{font-size:15px;margin:0}
+#help-done{width:100%;border-color:var(--mint);color:var(--mint)}
+@media(max-width:360px){.setup-step-1 .avatar-preview .avatar-art{width:92px;height:92px}.hair-option .avatar-art{width:38px;height:38px}.hair-option{font-size:10px}.help-heading.sheet-heading h2{font-size:19px}}
+.friends{gap:14px}.friend-card,.friend-invite,.friend-empty{border:1px solid #303735;border-radius:17px;background:#141918;padding:14px;display:grid;gap:12px}.self-card{border-color:#47735d}.friend-card-head,.friend-totals,.friend-request,.friend-code{display:flex;align-items:center;gap:10px;justify-content:space-between}.friend-card-head>div{min-width:0;flex:1;overflow-wrap:anywhere}.friend-card-head>strong{text-align:right;color:var(--mint);font-size:19px}.friend-card-head small{font-size:11px}.friend-initial{border-radius:50%;width:42px;height:42px;background:#254637;color:var(--mint);display:grid;place-items:center;font-weight:750;flex:none}.friend-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.friend-levels>div{border:1px solid #2b3932;border-radius:9px;padding:9px;text-align:center}.friend-levels small{font-size:11px;margin:0}.friend-levels b{font-size:17px}.friend-levels>div:first-child b{color:#ff8bae}.friend-levels>div:nth-child(2) b{color:#59e8f3}.friend-levels>div:nth-child(3) b{color:#b7a0ff}.friend-totals{font-size:12px;color:var(--muted);flex-wrap:wrap}.friend-invite input{min-width:0;max-width:100%;width:100%}.friend-code input{flex:1;font-size:13px;min-width:0}.friend-code .btn{flex:none}.friend-request{border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}.friend-request>div{display:flex;gap:8px}.friend-request .btn{font-size:13px;padding:8px 10px}.friend-remove{color:var(--muted);text-align:right;min-height:44px;font-size:13px}.friend-message{border-left:2px solid var(--mint);padding-left:10px}.friend-empty .primary{font-size:16px}.friends .help-heading .btn{min-height:44px}.friend-invite summary{cursor:pointer;font-weight:700;min-height:44px;padding:4px 0}.friend-invite summary::after{content:'+';color:var(--mint);font-size:20px}.friend-invite[open] summary::after{content:'−'}.friend-invite h2{font-size:16px}
 </style>
 </head>
 <body>
-<header><div class="brand">PLAYER ONE</div><button class="profile" data-action="profile" aria-label="Profile and avatar"></button><button class="demo" data-action="settings"><span>Demo ···</span></button></header>
+<header><div class="brand">PLAYER ONE</div><button class="profile" data-action="profile" aria-label="Profile and avatar"></button><button class="demo" data-action="settings"><span>Settings</span></button></header>
 <p id="warning" role="alert"></p>
 <div id="cloud-status" hidden role="status"><span></span><button type="button" data-action="auth-sync" hidden>Retry sync</button></div>
 <main id="main" tabindex="-1"></main>
 <nav aria-label="Main"></nav>
 <dialog id="sheet" aria-labelledby="title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title" aria-describedby="help-copy"><div class="help-title-row"><h2 id="help-title"></h2><button type="button" class="help-close" id="help-close" autofocus>Close</button></div><div id="help-copy"></div><button class="btn" type="button" id="help-done">Got it</button></dialog>
 <script>
 'use strict';
 const STORAGE_KEY = 'player-one-option-a-v13';
-const INITIAL_DATE = '2026-12-21';
+function localWallClock(date=new Date()){
+  const pad=n=>String(n).padStart(2,'0');
+  return {date:`${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`,time:`${pad(date.getHours())}:${pad(date.getMinutes())}`};
+}
+function applyLiveClock(data){
+  const live=localWallClock();
+  if(data.clockMode!=='live'&&data.date>live.date)for(const slot of data.slots||[])if(slot.effective>live.date)slot.effective=live.date;
+  data.clockMode='live';data.date=live.date;data.time=live.time;if(data.since>live.date)data.since=live.date;return data;
+}
+
 const GOAL = 8;
 const BASELINE=[{name:'Strength',value:'3 / 5',percent:60,colour:'#ff8bae'},{name:'Cardio',value:'2 / 5',percent:40,colour:'#59e8f3'},{name:'Endurance',value:'2 / 5',percent:40,colour:'#b7a0ff'}];
 const cardio=[['Easy walk','Easy cycle',5],['Steady cycle','Steady walk',10],['Easy walk','Easy cycle',5]];
@@ -450,6 +501,7 @@ const strength=[['Leg press','Seated leg extension'],['Seated row','Lat pulldown
 const NAV = [
   ['today','Today','<path d="M3 10 12 3 21 10v10H15v-6H9v6H3z"/>'],
   ['plan','Plan','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>'],
+  ['friends','Friends','<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>'],
   ['history','History','<path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/>']
 ];
 const dayDate=date=>new Date(date+'T12:00:00Z');
@@ -459,6 +511,41 @@ function format(date,options={weekday:'long',day:'numeric',month:'long'}){return
 const main=document.querySelector('main');
 const sheet=document.querySelector('dialog');
 const warning=document.querySelector('#warning');
+const helpTopics={
+  weekly:['Weekly goals & levels','Each tracker has its own weekly minimum and level. Open any tracker to see its tasks and progress. Save a completed minimum to credit that tracker for today.','Strength, Cardio and Focus can each count on the same date. Levels reflect recorded habits; weight records and physical performance are separate.'],
+  split:['Choosing your strength routine','The suggested option uses your available days and training experience. Full body includes upper and lower movements each session; upper/lower alternates regions over four sessions.','Push/pull/legs separates pressing, pulling and lower-body days. Four sessions add a full-body day. Choose the format you are most likely to stick with.'],
+  focus:['Focus & wellbeing','Start with one practice day per week, or choose three or five if you prefer. Open the Focus tracker and tick an activity you have completed.','Any listed activity counts. Multiple activities on one date still count as one practice day. You can change your target later.'],
+  tasks:['Working through your checklist','Tap a task to tick it. Tap it again to undo. Use Swap to replace a movement with its alternative for that set; Revert restores the original.','Swapping clears that task’s tick and recorded weight. Complete the minimum tasks to unlock Save daily goal. The optional extras below are your choice.'],
+  timer:['Using the rest timer','Select an interval and tap Start. An active timer shows its running state and remaining time. Pause stops the countdown; Resume continues it.','Reset returns it to the selected interval. The timer is independent of the checklist, so it never blocks saving a completed goal.'],
+  plan:['Managing your plan','Tap a workout’s Move button to move that individual visit. Edit weekly routine changes repeating visits and their strength focus, time or day.','Strength and Cardio can share a day. Saved visits remain in History. Save an open workout before editing the weekly routine.'],
+  history:['Reading your history','Expand a saved visit to see checked tasks and weights. Focus practice is listed separately.','Habit XP comes from credited tracker days. Recorded weights describe individual sets and do not automatically increase a physical performance score.'],
+  preview:['Starting a workout','The preview shows the minimum tasks for this workout. Start or resume to tick the exercises, swap a movement or add a weight record.','If the window is upcoming, use Move workout window to choose a suitable date. Extras are optional.'],
+  friends:['Friends & weekly competition','Enable friends to share your display name, tracker levels, total XP, weekly XP and streak. Share your private friend code with a person you know; each connection needs acceptance.','Weekly XP resets each Monday for the leaderboard. A streak counts consecutive weeks with activity on at least two separate days. Recovery days are included normally.'],
+  weight:['Recording a weight','Enter the weight used for this particular set in kilograms. Save it to keep a record, or leave the field blank if you do not want to record a weight.','Previous records are a reference. Changing a weight does not automatically set a new target or award XP.']
+};
+const sheetHelp={'Your strength workout':'preview','Your cardio workout':'preview','Your focus practice':'focus','Focus & wellbeing':'focus','Weekly goals & progress':'weekly','Weekly routine':'plan','Edit workout':'plan','Add workout':'plan','Record starting weight':'weight','Record set weight':'weight'};
+const helpDialog=document.getElementById('help-dialog');
+let helpReturn=null;
+function helpButton(topic){return `<button class="help-trigger" type="button" data-help="${topic}" aria-label="Help: ${helpTopics[topic][0]}"><span aria-hidden="true">?</span></button>`;}
+function helpHeading(title,topic,headingClass=''){return `<div class="help-heading"><h2 class="${headingClass}">${title}</h2>${helpButton(topic)}</div>`;}
+document.addEventListener('click',event=>{
+  const trigger=event.target.closest('[data-help]');
+  if(!trigger||helpDialog.open)return;
+  const [title,...copy]=helpTopics[trigger.dataset.help];
+  helpReturn=trigger;
+  trigger.focus({preventScroll:true});
+  document.getElementById('help-title').textContent=title;
+  document.getElementById('help-copy').replaceChildren(...copy.map(text=>{const p=document.createElement('p');p.textContent=text;return p;}));
+  helpDialog.showModal();
+});
+for(const id of ['help-close','help-done'])document.getElementById(id).addEventListener('click',()=>helpDialog.close());
+helpDialog.addEventListener('close',()=>{if(helpReturn?.isConnected)helpReturn.focus({preventScroll:true});helpReturn=null;});
+helpDialog.addEventListener('click',event=>{
+  if(event.target!==helpDialog)return;
+  const bounds=helpDialog.getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)helpDialog.close();
+});
+
 let page='today',deadline=0,restSeconds=120,timerSeconds=120,timerInterval=null,timerPhase='ready';
 const timerStates={ready:['Ready','Start'],running:['Running','Pause'],paused:['Paused','Resume'],complete:['Rest complete','Restart']};
 // Dates and minutes use the fictional wall clock. Each weekly slot owns one occurrence per week.
@@ -478,7 +565,9 @@ function validSlot(s){
     (s.experience===undefined||experiences.some(([id])=>id===s.experience))&&
     (s.goal===undefined||goalOptions.some(g=>g.id===s.goal))&&
     (s.secondaryGoal===undefined||['strength','muscle'].includes(s.secondaryGoal))&&
-    (s.template===undefined||['guided','balanced'].includes(s.template))&&(s.effective===undefined||validDate(s.effective))&&kinds.includes(s.kind)&&Number.isInteger(s.key)&&s.key>0&&Number.isInteger(s.day)&&s.day>=0&&s.day<7&&
+    (s.template===undefined||['guided','balanced','personalised'].includes(s.template))&&
+    (s.focus===undefined||STRENGTH_FOCUSES.includes(s.focus))&&(s.template!=='personalised'||s.kind!=='Strength'||STRENGTH_FOCUSES.includes(s.focus))&&
+    (s.gymPreference===undefined||gymPreferences.some(([id])=>id===s.gymPreference))&&(s.effective===undefined||validDate(s.effective))&&kinds.includes(s.kind)&&Number.isInteger(s.key)&&s.key>0&&Number.isInteger(s.day)&&s.day>=0&&s.day<7&&
     timeOK(s.time)&&[60,120,180,240].includes(s.span)&&[15,20,25,30,40,45].includes(s.minutes);
 }
 const validId=id=>typeof id==='string'&&/^20\d\d-\d\d-\d\d-[1-9]\d*$/.test(id)&&validDate(id.slice(0,10))&&monday(id.slice(0,10))===id.slice(0,10);
@@ -496,9 +585,9 @@ function valid(d){
   let previous=0;const goalDates=new Set();
   for(const r of d.history){
     const when=stamp(r.date,r.time??'00:00');
-    if(!validDate(r.date)||!timeOK(r.time??'00:00')||when<previous||when>stamp(d.date,d.time)||!validId(r.id)||ids.has(r.id)||
+    if(!validDate(r.date)||!timeOK(r.time??'00:00')||when<previous||!validId(r.id)||ids.has(r.id)||
       !([0,50].includes(r.xp))||!['Full-body sample',...kinds,...kinds.map(k=>k+' · Return')].includes(r.name)||
-      !Number.isInteger(r.count)||r.count<1||r.count>10||(r.minutes!==undefined&&![15,20,25,30,40,45].includes(r.minutes))||
+      (r.focus!==undefined&&(!r.name.startsWith('Strength')||!STRENGTH_FOCUSES.includes(r.focus)))||!Number.isInteger(r.count)||r.count<1||r.count>10||(r.minutes!==undefined&&![15,20,25,30,40,45].includes(r.minutes))||
       (r.items!==undefined&&(!Array.isArray(r.items)||r.items.length!==r.count||!r.items.every(x=>typeof x==='string')))||!validRecordLoads(r))return false;
     if(r.minimum===undefined){
       if(r.xp!==50||![3,4,6,8].includes(r.count))return false;
@@ -510,7 +599,7 @@ function valid(d){
      !d.moves.every(m=>validId(m.id)&&validDate(m.date)&&timeOK(m.time)&&d.slots.some(s=>m.id.endsWith('-'+s.key))))return false;
   if(d.draft===null)return true;
   const {session,brief,checked,swapped}=d.draft;
-  if(!validSlot(session)||!d.slots.some(s=>s.key===session.key&&s.kind===session.kind)||stamp(session.date,session.time)>stamp(d.date,d.time)||!validId(session.id)||ids.has(session.id)||typeof brief!=='boolean'||!validDate(session.date)||session.date>d.date)return false;
+  if(!validSlot(session)||!d.slots.some(s=>s.key===session.key&&s.kind===session.kind)||!validId(session.id)||ids.has(session.id)||typeof brief!=='boolean'||!validDate(session.date))return false;
   const list=makeTasks(session,brief),allowed=list.map(t=>t.id);
   return [checked,swapped].every(values=>Array.isArray(values)&&new Set(values).size===values.length&&values.every(x=>allowed.includes(x)))&&validDraftLoads(d.draft,list);
 }
@@ -524,14 +613,14 @@ const focusActivities=[
   {id:'sauna',title:'Sauna / heat relaxation',starter:1,optional:true,note:'Optional · one log/week; only if suitable.',evidence:'Sauna research is limited and often observational. Heat exposure can carry risks. No required frequency, temperature or duration is established for wellbeing.'}
 ];
 function freshFocus(){
-  return Array.from({length:4},()=>({target:3,logs:[]}));
+  return Array.from({length:4},()=>({target:1,logs:[]}));
 }
 function validFocus(data,date){
   return Array.isArray(data)&&data.length===4&&data.every(profile=>{
     if(!profile||![1,3,5].includes(profile.target)||!Array.isArray(profile.logs))return false;
     const ids=new Set(),saunaWeeks=new Set();
     for(const log of profile.logs){
-      if(!log||!validDate(log.date)||log.date>date||!focusActivities.some(a=>a.id===log.activity))return false;
+      if(!log||!validDate(log.date)||!focusActivities.some(a=>a.id===log.activity))return false;
       const id=log.date+'|'+log.activity;
       if(ids.has(id))return false;
       ids.add(id);
@@ -547,7 +636,7 @@ function validFocus(data,date){
 function focusProfile(){return state.focus[who()]}
 function focusWeek(start=weekStart()){
   const end=shift(start,7);
-  return focusProfile().logs.filter(x=>x.date>=start&&x.date<end);
+  return focusProfile().logs.filter(x=>x.date>=start&&x.date<end&&x.date<=state.date);
 }
 function focusDays(logs=focusWeek()){
   return new Set(logs.map(x=>x.date)).size;
@@ -577,6 +666,7 @@ const MAINTENANCE_WINDOW=4;
 const trainingGroup=kind=>kind==='Cardio'?'Cardio':'Strength';
 const displayKind=kind=>kind==='Endurance'?'Strength · endurance':kind;
 const displayRecord=name=>name.startsWith('Endurance')?name.replace('Endurance','Strength · endurance'):name;
+const recordLabel=r=>r.focus?focusLabels[r.focus]+(r.name.endsWith('Return')?' · Return':''):displayRecord(r.name);
 function dailyRecords(records=state.history){
   const seen=new Set();
   return records.filter(r=>{
@@ -604,7 +694,7 @@ function carriedRankCredit(days){
 function maintenanceFor(kind,dates=trackerDates(kind)){
   const target=targetsFor(goalSlots(),focusProfile().target)[kind];
   const current=weekStart();
-  const metWeek=start=>dates.filter(date=>date>=start&&date<shift(start,7)).length>=Math.max(1,target);
+  const metWeek=start=>dates.filter(date=>date>=start&&date<shift(start,7)&&date<=state.date).length>=Math.max(1,target);
   // Count the current week only once its goal is met, so a partial week never replaces a completed week.
   const latest=metWeek(current)?current:shift(current,-7);
   const weeks=Array.from({length:MAINTENANCE_WINDOW},(_,i)=>metWeek(shift(latest,-7*i)));
@@ -649,7 +739,7 @@ function rankDetails(kind){
     <p class="smallprint">${levelDetails(kind)}. ${XP_PER_DAY} XP per credited tracker date. Extra sets and repeated sessions on the same date add no further XP.</p>
     ${rank.earnedLevel===5?'<small>Level 5 stays active when at least three of the four recent weekly targets are met. Your earned level and XP stay saved.</small>':''}
     ${rank.carry?'<small>Includes '+rank.carry*XP_PER_DAY+' carried-over rank XP from the previous prototype.</small>':''}
-    <small>Measured performance milestones appear below.</small></section>`;
+    <small>Physical performance is recorded separately.</small></section>`;
 }
 function progressionOverview(){
   const carry=TRACKERS.reduce((sum,kind)=>sum+state.rankCredit[kind]*XP_PER_DAY,0);
@@ -734,7 +824,7 @@ function focusSheet(feedback=''){
       ${game()?'<small>Practice level '+trackerRank('Focus').activeLevel+'/5 · '+levelDetails('Focus')+'</small>':''}${feedback?'<p class="progression-feedback" role="status">'+feedback+'</p>':''}</div>
     ${game()?`<div class="tracker-rail"><i style="width:${100*credit/current.target}%"></i></div>`:''}
     ${dayMarks()}
-    <p class="focus-note">Fictional practice log · one credit per day. The count tracks habits, not mental health.</p>
+    <p class="focus-note">Practice log · one credit per day. The count tracks habits, not mental health.</p>
     <h2>Log today's activity</h2><div class="focus-grid">${activities}</div>
     <h2>Weekly practice goal</h2><div class="focus-targets">${[1,3,5].map(n=>button(n+' '+(n===1?'day':'days'),'focus-target:'+n,'',`aria-pressed="${current.target===n}"`)).join('')}</div>
     <small>Choose a manageable habit target. The frequencies are flexible app goals informed by regular-practice evidence; clinical doses are unvalidated.</small>
@@ -790,9 +880,15 @@ const trainingPlaces=[
   ['bodyweight','Home / no equipment','Bodyweight and household support examples']
 ];
 const cardioChoices=[['walk','Walking'],['cycle','Cycling'],['indoor','Indoor low-impact']];
-const paletteChoices=[['mint','Mint'],['blue','Sky'],['violet','Lilac']];
+const paletteChoices=[['mint','Mint','#a5edc5'],['blue','Sky','#72cbe1'],['violet','Lilac','#baa7f1'],['ember','Ember','#ffc18c']];
+const skinChoices=[['fair','Fair','#f0c6a6'],['tan','Tan','#d49a73'],['brown','Brown','#a96e4b'],['deep','Deep','#704832']];
+const hairChoices=[['short','Swept'],['curly','Curly'],['long','Long'],['shaved','Buzz cut']];
+const gymPreferences=[['mixed','Any available equipment'],['machines','Mostly machines'],['freeweights','Mostly free weights']];
+const STRENGTH_FOCUSES=['full','upper','lower','push','pull','legs'];
+const focusLabels={full:'Full-body strength',upper:'Upper body',lower:'Lower body',push:'Push day',pull:'Pull day',legs:'Leg day'};
+const splitLabels={full:'Full body',upperlower:'Upper / lower',ppl:'Push / pull / legs'};
 const durations=[15,25,40];
-const personalKeys=['goal','goals','experience','days','time','equipment','cardioPreference','minutes','trainingWeekdays'];
+const personalKeys=['goal','goals','experience','days','time','equipment','gymPreference','cardioPreference','minutes','trainingWeekdays','strengthFrequency','strengthSplit'];
 const selectedFocus=a=>focusActivities.find(activity=>activity.id===a.focusPreference);
 function validWeekdays(a){
   return Array.isArray(a.trainingWeekdays)&&a.trainingWeekdays.length===a.days&&
@@ -802,7 +898,9 @@ function validAvatar(a){
   return a&&typeof a.name==='string'&&a.name.length>=1&&a.name.length<=22&&
     /^[\p{L}\p{N}][\p{L}\p{M}\p{N} '\u2019-]*$/u.test(a.name)&&
     Number.isInteger(a.age)&&a.age>=18&&a.age<=64&&['male','female','neutral'].includes(a.style)&&
-    paletteChoices.some(([id])=>id===a.colour)&&validGoals(a)&&experiences.some(([v])=>v===a.experience)&&
+    paletteChoices.some(([id])=>id===a.colour)&&(a.skinTone===undefined||skinChoices.some(([id])=>id===a.skinTone))&&(a.hairStyle===undefined||hairChoices.some(([id])=>id===a.hairStyle))&&
+    (a.gymPreference===undefined||gymPreferences.some(([id])=>id===a.gymPreference))&&(a.strengthFrequency===undefined||[0,2,3,4].includes(a.strengthFrequency)&&a.strengthFrequency<=a.days)&&
+    (a.strengthSplit===undefined||availableSplits(strengthFrequency(a)).includes(a.strengthSplit))&&validGoals(a)&&experiences.some(([v])=>v===a.experience)&&
     (a.benchmarkExperience===undefined||experiences.some(([v])=>v===a.benchmarkExperience))&&
     trainingPlaces.some(([id])=>id===a.equipment)&&cardioChoices.some(([id])=>id===a.cardioPreference)&&durations.includes(a.minutes)&&
     (a.benchmarkEquipment===undefined||trainingPlaces.some(([id])=>id===a.benchmarkEquipment))&&
@@ -810,13 +908,42 @@ function validAvatar(a){
     [2,3,4].includes(a.days)&&validWeekdays(a)&&timeOK(a.time)&&[1,3,5].includes(a.focusTarget)&&!!selectedFocus(a);
 }
 function defaults(){
-  return {name:'',age:28,style:'neutral',colour:'mint',goal:'',goals:[],experience:'new',
-    equipment:'gym',cardioPreference:'walk',minutes:25,days:3,trainingWeekdays:[0,2,4],time:'18:00',
-    focusTarget:3,focusPreference:'personal'};
+  return {name:'',age:28,style:'neutral',colour:'mint',skinTone:'tan',hairStyle:'short',goal:'',goals:[],experience:'new',gymPreference:'mixed',strengthFrequency:0,strengthSplit:'auto',
+    equipment:'gym',cardioPreference:'walk',minutes:25,days:2,trainingWeekdays:[0,3],time:'18:00',
+    focusTarget:1,focusPreference:'personal'};
 }
-let setupDraft=null,setupStep=1,setupEditing=false;
-function avatarArt(style,colour='mint'){
-  return `<span class="avatar-art ${style} avatar-${colour}" aria-hidden="true"><span class="hair"></span><i class="eyes"></i></span>`;
+let setupDraft=null,setupStep=1,setupEditing=false,setupPlanRequested=false;
+function avatarArt(style,colour='mint',skin='tan',hair){
+  const skinPalette={fair:['#f2c8ae','#d99579','#ffe0c5'],tan:['#cd946c','#a76149','#f1b891'],brown:['#a86b49','#774531','#cc9169'],deep:['#78503c','#4b3029','#a27150']};
+  const outfitPalette={mint:['#a6e6be','#417e69'],blue:['#78c9e6','#356c92'],violet:['#b9a9ed','#7258a0'],ember:['#efad76','#a05836']};
+  const [base,shadow,light]=skinPalette[skin]||skinPalette.tan;
+  const [outfit,outfitShadow]=outfitPalette[colour]||outfitPalette.mint;
+  const selectedHair=hair||(style==='female'?'long':'short');
+  const female=style==='female',male=style==='male';
+  const face=female?'M42 34 Q64 22 86 35 L90 60 Q88 83 75 94 Q64 103 53 94 Q40 83 38 61Z':male?'M39 34 Q64 23 89 34 L91 61 Q89 80 80 91 L70 97 H58 L48 91 Q39 80 37 60Z':'M40 34 Q64 23 88 34 L90 61 Q88 82 76 94 Q64 100 52 94 Q40 82 38 61Z';
+  const hairFront={
+    short:`<path fill="#252a2c" d="M36 55 Q31 43 34 30 Q38 14 56 13 Q69 8 83 17 Q95 22 94 40 L92 59 L85 48 L83 36 Q67 39 55 31 Q49 44 40 47 L39 59Z"/><path fill="#46504e" d="M39 29 Q49 12 69 17 Q78 17 87 26 Q63 20 53 31 Q47 39 39 40Z"/><path d="M45 29 Q56 18 70 20 M58 29 Q72 22 83 27" stroke="#71807b" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+    curly:`<path fill="#302a29" d="M35 56 Q28 48 33 39 Q25 30 34 23 Q32 13 45 13 Q51 4 61 10 Q70 4 79 12 Q91 9 94 20 Q105 24 99 36 Q102 47 93 58 L86 45 Q81 38 75 41 Q67 45 62 35 Q52 43 45 37 L40 54Z"/><g fill="none" stroke="#6b5143" stroke-width="2" stroke-linecap="round"><path d="M36 27 Q44 19 48 26 T58 25 Q60 14 70 17 T79 26 Q83 18 91 27 M40 36 Q46 29 53 34 M67 31 Q76 26 83 35 M91 36 Q97 41 92 47"/></g>`,
+    long:`<path fill="#342626" d="M38 60 Q32 48 34 34 Q34 13 62 12 Q90 13 94 35 Q97 48 90 61 L85 42 Q74 42 62 28 Q53 41 43 43Z"/><path fill="#65463a" d="M38 38 Q37 19 60 17 Q78 19 89 36 Q74 31 62 21 Q49 35 38 38Z"/><g fill="none" stroke="#80584a" stroke-width="1.6" stroke-linecap="round"><path d="M41 48 Q36 70 41 87 M86 45 Q95 65 89 84 M48 20 Q40 28 40 34 M72 21 L83 31"/></g>`,
+    shaved:`<path fill="#51463c" d="M37 50 Q31 37 39 25 Q47 17 64 16 Q81 17 89 25 Q97 37 91 50 L86 38 Q63 33 42 39Z"/><path fill="#766653" d="M40 30 Q53 19 64 20 Q77 19 88 30 L84 33 Q64 27 44 34Z"/><path d="M43 29 l2 -2 m4 1 2 -2 m5 -1 2 -1 m5 0 2 1 m5 0 2 1 m5 1 2 1 m5 1 2 2" stroke="#9d8b74" stroke-width="1.5" stroke-linecap="round"/>`
+  };
+  return `<span class="avatar-art ${style} avatar-${colour} skin-${skin} hair-${selectedHair}" aria-hidden="true"><svg class="portrait" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="64" cy="58" r="48" fill="${outfit}" opacity=".09"/><path d="M12 73 Q16 27 54 12 M76 12 Q112 26 116 68" stroke="${outfit}" stroke-width="1" opacity=".2"/>
+    ${selectedHair==='long'?'<path d="M33 35 Q35 11 63 11 Q93 12 96 36 L101 94 Q94 103 78 100 L50 100 Q33 106 26 94Z" fill="#342626"/><path d="M36 48 Q30 78 36 94 M91 49 Q99 78 92 97" stroke="#80584a" stroke-width="2" stroke-linecap="round"/>':''}
+    <path d="M9 128 Q10 110 24 105 L50 96 H78 L104 105 Q118 111 119 128Z" fill="${outfitShadow}"/><path d="M18 128 Q21 112 36 108 L53 101 H75 L92 108 Q107 113 110 128Z" fill="${outfit}"/>
+    <path d="M51 87 L50 100 Q64 113 78 100 L77 87Z" fill="${shadow}"/><path d="M57 91 L56 101 Q64 107 72 101 L71 91Z" fill="${base}"/><path d="M49 102 Q64 116 79 102" stroke="#273537" stroke-width="3"/><path d="M39 112 L35 128 M89 112 L93 128" stroke="${outfitShadow}" stroke-width="2"/>
+    <path fill="${shadow}" d="M40 55 Q30 52 31 64 Q32 74 42 74 M88 55 Q98 52 97 64 Q96 74 86 74"/><path d="M35 61 Q40 59 40 67 M93 61 Q88 59 88 67" stroke="${light}" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="${face}" fill="${base}"/><path d="M63 35 Q85 33 87 45 L88 64 Q84 88 72 94 Q78 83 78 66 L76 49Z" fill="${shadow}" opacity=".55"/><path d="M43 48 Q46 38 58 37 L57 47 Q48 48 44 56Z" fill="${light}" opacity=".65"/>
+    <path d="M45 52 Q51 48 57 51 M71 51 Q78 48 84 52" stroke="#322a29" stroke-width="${male?3:2.4}" stroke-linecap="round"/>
+    <path d="M44 59 Q51 54 58 59 Q51 64 44 59Z M70 59 Q77 54 84 59 Q77 64 70 59Z" fill="#eee3d7"/><ellipse cx="51" cy="59" rx="3.3" ry="3.6" fill="#342e2a"/><ellipse cx="77" cy="59" rx="3.3" ry="3.6" fill="#342e2a"/><circle cx="50" cy="57.7" r=".9" fill="#fff"/><circle cx="76" cy="57.7" r=".9" fill="#fff"/><path d="M44 59 Q51 54 58 59 M70 59 Q77 54 84 59" stroke="#3a2928" stroke-width="${female?2:1.3}" stroke-linecap="round"/>
+    <path d="M64 59 L61 71 Q64 74 68 70" stroke="${shadow}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 62 L63 68" stroke="${light}" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M54 80 Q64 84 74 80" stroke="#824f48" stroke-width="2.3" stroke-linecap="round"/><path d="M58 84 Q64 86 70 84" stroke="${light}" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M45 72 Q50 70 54 72 M74 72 Q79 70 83 72" stroke="#c17a63" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+    ${hairFront[selectedHair]||hairFront.short}
+  </svg></span>`;
+}
+function hairPicker(a){
+  return `<div class="hair-choices" role="group" aria-label="Hair style">${hairChoices.map(([id,label])=>`<button type="button" class="hair-option" data-action="setup-choice:hairStyle:${id}" aria-pressed="${a.hairStyle===id}">${avatarArt(a.style,a.colour,a.skinTone,id)}<span>${label}</span></button>`).join('')}</div>`;
 }
 function validGoals(a){
   return Array.isArray(a.goals)&&a.goals.length>0&&new Set(a.goals).size===a.goals.length&&
@@ -831,19 +958,39 @@ function targetsFor(slots,focusTarget){
   return {Strength:slots.filter(slot=>trainingGroup(slot.kind)==='Strength').length,
     Cardio:slots.filter(slot=>trainingGroup(slot.kind)==='Cardio').length,Focus:focusTarget};
 }
+function strengthFrequency(a){
+  if([2,3,4].includes(a.strengthFrequency))return Math.min(a.strengthFrequency,a.days);
+  return a.experience==='experienced'&&['strength','muscle'].includes(a.goal)?a.days:2;
+}
+function availableSplits(count){return ['auto','full',...(count===4?['upperlower']:[]),...(count>=3?['ppl']:[])];}
+function resolvedSplit(a){
+  const count=strengthFrequency(a),choice=a.strengthSplit||'auto';
+  if(choice!=='auto'&&availableSplits(count).includes(choice))return choice;
+  return count===4?'upperlower':'full';
+}
+function normaliseSplit(a){
+  if(a.strengthFrequency>a.days)a.strengthFrequency=0;
+  if(!availableSplits(strengthFrequency(a)).includes(a.strengthSplit))a.strengthSplit='auto';
+}
+function splitReason(a){
+  const count=strengthFrequency(a),split=resolvedSplit(a);
+  if(split==='upperlower')return 'Four strength visits alternate upper and lower body, giving each region two planned exposures.';
+  if(split==='ppl')return count===4?'Push, pull and legs, plus a full-body day to revisit all three patterns.':'One push, one pull and one legs visit. Each region is targeted once weekly; full body gives more frequent coverage if you miss a session.';
+  return 'Full-body visits cover upper and lower movements each time. A flexible choice for two or three strength days, especially when returning.';
+}
 function proposedRoutine(a){
   const selected=a.goals||[],primary=a.goal||'routine';
   const resistance=selected.filter(goal=>['strength','muscle'].includes(goal));
   if(resistance.includes(primary)){
     resistance.splice(resistance.indexOf(primary),1);resistance.unshift(primary);
   }
-  const days=[...a.trainingWeekdays].sort((x,y)=>x-y);
+  const days=[...a.trainingWeekdays].sort((x,y)=>x-y),count=strengthFrequency(a);
   const gap=(x,y)=>Math.min(Math.abs(x-y),7-Math.abs(x-y));
-  // Two full-body days, choosing the most spaced available pair.
-  let strengthDays=[days[0],days[1]];
-  for(const x of days)for(const y of days){
-    if(gap(x,y)>gap(...strengthDays))strengthDays=[x,y];
-  }
+  // Choose the most widely spaced subset of the selected dates, then keep its chronological order.
+  const combinations=Array.from({length:1<<days.length},(_,mask)=>days.filter((_,i)=>mask&(1<<i))).filter(d=>d.length===count);
+  const spacing=list=>list.flatMap((d,i)=>list.slice(i+1).map(other=>gap(d,other))).sort((x,y)=>x-y).reduce((score,g)=>score*10+g,0);
+  const strengthDays=combinations.sort((x,y)=>spacing(y)-spacing(x))[0]||days.slice(0,count);
+  const split=resolvedSplit(a),focuses=split==='upperlower'?['upper','lower','upper','lower']:split==='ppl'?['push','pull','legs','full']:strengthDays.map(()=> 'full');
   const cardioDays=days.filter(day=>!strengthDays.includes(day));
   const cardioTarget=primary==='cardio'?Math.min(3,days.length):2;
   for(const day of days){
@@ -852,11 +999,19 @@ function proposedRoutine(a){
   }
   let resistanceIndex=0;
   return days.flatMap(day=>['Strength','Cardio'].filter(kind=>(kind==='Strength'?strengthDays:cardioDays).includes(day)).map(kind=>{
-    const goal=kind==='Cardio'?'cardio':resistance.length?resistance[resistanceIndex++%resistance.length]:'strength';
-    return {day,kind,time:a.time,span:180,minutes:a.minutes,template:'balanced',
-      equipment:a.equipment,cardioPreference:a.cardioPreference,experience:a.experience,goal,
+    const index=resistanceIndex,goal=kind==='Cardio'?'cardio':resistance.length?resistance[resistanceIndex%resistance.length]:'strength';
+    if(kind==='Strength')resistanceIndex++;
+    return {day,kind,time:a.time,span:180,minutes:a.minutes,template:'personalised',
+      equipment:a.equipment,cardioPreference:a.cardioPreference,experience:a.experience,goal,gymPreference:a.gymPreference||'mixed',
+      ...(kind==='Strength'?{focus:focuses[index]||'full'}:{}),
       ...(kind==='Strength'&&resistance.length===2?{secondaryGoal:resistance.find(g=>g!==goal)}:{})};
   }));
+}
+function hasBalancedStrength(slots){
+  const groups=new Set(slots.filter(s=>s.kind==='Strength').flatMap(s=>{
+    const focus=s.focus||'full';return focus==='full'?['push','pull','lower']:focus==='upper'?['push','pull']:focus==='legs'?['lower']:[focus];
+  }));
+  return ['push','pull','lower'].every(g=>groups.has(g));
 }
 function goalSlots(){
   return state.pendingRoutine&&state.avatar?proposedRoutine(state.avatar):state.slots;
@@ -864,7 +1019,7 @@ function goalSlots(){
 function weeklyProgress(){
   const target=targetsFor(goalSlots(),focusProfile().target);
   const week=weekStart(),end=shift(week,7);
-  const inWeek=r=>r.date>=week&&r.date<end;
+  const inWeek=r=>r.date>=week&&r.date<end&&r.date<=state.date;
   const counts={Strength:kindRecords('Strength').filter(inWeek).length,
     Cardio:kindRecords('Cardio').filter(inWeek).length,Focus:focusDays()};
   return ['Strength','Cardio','Focus'].map(kind=>({kind,target:target[kind],done:counts[kind]}));
@@ -874,16 +1029,19 @@ function weeklyGoalMetrics(){
   return weeklyProgress().map(g=>metric(g.kind,Math.min(g.done,g.target)+' / '+g.target+' days')).join('');
 }
 function samplePurpose(s){
-  return s.kind==='Strength'?'Full-body strength':displayKind(s.kind);
+  return s.kind==='Strength'?(focusLabels[s.focus]||focusLabels.full):displayKind(s.kind);
 }
 
-function beginSetup(edit=false){
+function beginSetup(edit=false,startStep=1){
   setupDraft={...defaults(),...(state.avatar||{})};
+  if(state.avatar&&!state.avatar.hairStyle)setupDraft.hairStyle=state.avatar.style==='female'?'long':'short';
   setupDraft.trainingWeekdays=[...setupDraft.trainingWeekdays];
   setupDraft.goals=[...setupDraft.goals];
   setupDraft.focusTarget=state.avatar?state.focus[3].target:setupDraft.focusTarget;
   setupEditing=edit&&state.setupDone;
-  setupStep=1;
+  setupPlanRequested=setupEditing&&startStep>=3;
+  setupStep=edit?startStep:1;
+  normaliseSplit(setupDraft);
   if(sheet.open)sheet.close();
   navigate('setup');
 }
@@ -892,44 +1050,47 @@ function setupControls(){
   const buttons=(items,key)=>`<div class="choices" role="group" aria-label="${key}">
     ${items.map(([value,label])=>button(label,'setup-choice:'+key+':'+value,'',`aria-pressed="${a[key]===value}"`)).join('')}</div>`;
   const select=(id,label,opts,value)=>options(label,id,opts,value);
+  const swatches=(items,key)=>`<div class="swatch-choices" role="group" aria-label="${key==='skinTone'?'Skin tone':'Outfit colour'}">${items.map(([id,label,hex])=>`<button class="swatch-option" type="button" data-action="setup-choice:${key}:${id}" aria-pressed="${a[key]===id}"><i style="--swatch:${hex}" aria-hidden="true"></i>${label}</button>`).join('')}</div>`;
   const head=(title,copy)=>`<div class="setup-heading"><h1>${title}</h1><p>${copy}</p></div>`;
   const choices=(list,key)=>`<div class="goal-list">${list.map(([id,title,copy])=>`<button class="choice" data-action="setup-choice:${key}:${id}" aria-pressed="${id===a[key]}"><span class="choice-dot"></span><span><b>${title}</b><small>${copy}</small></span></button>`).join('')}</div>`;
   let content='',afterActions='';
   if(setupStep===1)content=head(setupEditing?'Your player':'Create your player',cloud?'Your profile will be saved to your private cloud account.':'Set up your local player account to begin.')+
-    `<div class="avatar-preview">${avatarArt(a.style,a.colour)}<div><small>YOUR PLAYER</small><h2 id="avatar-name">${escapeText(a.name)||'Player One'}</h2><small id="avatar-age">Age ${a.age} · Fictional profile</small></div></div>
+    `<div class="avatar-preview">${avatarArt(a.style,a.colour,a.skinTone,a.hairStyle)}<div><small>YOUR PLAYER</small><h2 id="avatar-name">${escapeText(a.name)||'Player One'}</h2><small id="avatar-age">Age ${a.age}</small></div></div>
      <div class="form-row"><label>Display name<input id="setup-name" value="${escapeText(a.name).replaceAll('"','&quot;')}" maxlength="22" required autocomplete="off" placeholder="e.g. Alex"></label>
      <label>Age<input id="setup-age" type="number" min="18" max="64" step="1" required value="${a.age}"></label></div>
-     <div class="stack" style="gap:8px"><h2>Avatar appearance</h2>${buttons([['male','Male'],['female','Female'],['neutral','Neutral']],'style')}</div>
-     <div class="stack" style="gap:8px"><h2>Avatar colour</h2>${buttons(paletteChoices,'colour')}</div>
-     <p class="editor-note">Fictional profile · use example details. Appearance and age personalise the avatar.</p>`;
+     <div class="avatar-options"><h2>Avatar appearance</h2>${buttons([['male','Male'],['female','Female'],['neutral','Neutral']],'style')}<h2>Skin tone</h2>${swatches(skinChoices,'skinTone')}<h2>Hair style</h2>${hairPicker(a)}<h2>Outfit colour</h2>${swatches(paletteChoices,'colour')}</div>
+     <p class="editor-note">Use a display name of your choice. Appearance and age customise your player. Training choices shape your workouts.</p>`;
   if(setupStep===2)content=head('What are your goals?','Select everything that matters to you. We’ll build a balanced routine around your priorities.')+
     `<div class="goal-list multi-goals" role="group" aria-label="Select your goals">${goalOptions.map(g=>`<button class="choice multi-choice" data-action="setup-goal:${g.id}" aria-pressed="${a.goals.includes(g.id)}"><span class="choice-dot"></span><span><b>${g.title}</b><small>${g.copy}</small></span></button>`).join('')}</div>
       ${a.goals.length>1?select('setup-primary','Main priority',a.goals.map(id=>[id,goalOptions.find(g=>g.id===id).title]),a.goal):a.goals.length?'<small>Selected · '+goalFor(a).title+'</small>':'<small>Choose at least one goal to continue.</small>'}
       ${select('setup-experience','Training experience',experiences,a.experience)}`;
   if(setupStep===3)content=head('How do you train?','Choose a setting and session length you can realistically fit into your routine.')+
     `<div><h2>Available equipment</h2></div>${choices(trainingPlaces,'equipment')}
+     ${a.equipment==='gym'?select('setup-gym','Gym equipment preference',gymPreferences,a.gymPreference):''}
      ${select('setup-cardio','Preferred cardio',cardioChoices,a.cardioPreference)}
-     <div class="stack" style="gap:8px"><h2>Time per session</h2>${buttons(durations.map(n=>[n,n+' min']),'minutes')}</div>
-     <small>These fictional examples adapt to available equipment, your goal and experience.</small>`;
+     <div class="stack" style="gap:8px"><h2>Time per session</h2>${buttons(durations.map(n=>[n,n===25?'<span class="suggested-choice">25 min<small>Suggested</small></span>':n+' min']),'minutes')}</div>
+     <small>Your suggested workouts adapt to available equipment, your goal and experience.</small>`;
   if(setupStep===4)content=head('When can you train?','Pick a manageable minimum for the week. You can move visits later.')+
-    `<div class="stack" style="gap:8px"><h2>Training days per week</h2>${buttons([[2,'2 days'],[3,'3 days'],[4,'4 days']],'days')}</div>
+    `<div class="stack" style="gap:8px"><h2>Training days per week</h2>${buttons([[2,'<span class="suggested-choice">2 days<small>Suggested</small></span>'],[3,'3 days'],[4,'4 days']],'days')}</div>
      <div><h2>Preferred days</h2><small>Choose ${a.days} days · ${a.trainingWeekdays.length} selected</small></div>
      <div class="weekday-choices">${weekdays.map((day,i)=>button(day.slice(0,3),'setup-day:'+i,'',`aria-label="${day}" aria-pressed="${a.trainingWeekdays.includes(i)}"`)).join('')}</div>
+     ${select('setup-strength-frequency','Strength sessions per week',[[0,'Recommended · '+strengthFrequency({...a,strengthFrequency:0})+' days'],...[2,3,4].filter(n=>n<=a.days).map(n=>[n,n+' days'])],a.strengthFrequency)}
+     ${helpHeading('Strength routine','split')}${select('setup-split','',availableSplits(strengthFrequency(a)).map(id=>[id,id==='auto'?'Recommended · '+splitLabels[resolvedSplit({...a,strengthSplit:'auto'})]:splitLabels[id]+(id==='ppl'&&strengthFrequency(a)===4?' + full body':'')]),a.strengthSplit)}
+     <div class="routine-explanation"><b>${splitLabels[resolvedSplit(a)]} · ${strengthFrequency(a)} strength days</b><small>${splitReason(a)}</small></div>
      <label>Preferred start time<input id="setup-time" type="time" value="${a.time}" required></label>
      <p class="editor-note">Strength and Cardio can share a day. Each has its own session estimate and may be completed separately.</p>`;
   if(setupStep===5){
     const routine=proposedRoutine(a);
-    const example=routine[0];
-    const movements=minimumTasks(makeTasks(example,false)).map(t=>t.name).join(' · ');
-    content=head('Your player is ready','Review the balanced plan and set a small wellbeing goal.')+
-      `<div class="account-review">${avatarArt(a.style,a.colour)}<div><h2>${escapeText(a.name)}</h2><small>${goalFor(a).title} · ${a.goals.length} selected goal${a.goals.length===1?'':'s'}</small><small>${trainingPlaces.find(([id])=>id===a.equipment)[1]} · ${a.minutes} min · ${a.time}</small></div></div>
-      <div><h2>Weekly targets</h2><div class="target-overview">${Object.entries(targetsFor(routine,a.focusTarget)).map(([label,count])=>`<div><small>${label==='Focus'?'Focus & wellbeing':label}</small><strong>${count} <span>day${count===1?'':'s'}</span></strong></div>`).join('')}</div></div>
+    const examples=routine.filter(s=>s.kind==='Strength');
+    content=head('Your player is ready','Review your personal routine and set a wellbeing goal.')+
+      `<div class="account-review">${avatarArt(a.style,a.colour,a.skinTone,a.hairStyle)}<div><h2>${escapeText(a.name)}</h2><small>${goalFor(a).title} · ${a.goals.length} selected goal${a.goals.length===1?'':'s'}</small><small>${trainingPlaces.find(([id])=>id===a.equipment)[1]} · ${a.minutes} min · ${a.time}</small></div></div>
+      <div>${helpHeading('Weekly targets','weekly')}<div class="target-overview">${Object.entries(targetsFor(routine,a.focusTarget)).map(([label,count])=>`<div><small>${label==='Focus'?'Focus & wellbeing':label}</small><strong>${count} <span>day${count===1?'':'s'}</span></strong></div>`).join('')}</div></div>
       <div><h2>Your routine</h2><div class="preview-list">${routine.map(s=>metric(weekdays[s.day],samplePurpose(s)+' · '+minimumTasks(makeTasks(s,false)).length+' tasks')).join('')}</div></div>
-      <div class="stack" style="gap:8px"><h2>Wellbeing practice days</h2>${buttons([[1,'1 day'],[3,'3 days'],[5,'5 days']],'focusTarget')}</div>
+      <div class="stack" style="gap:8px">${helpHeading('Wellbeing practice days','focus')}${buttons([[1,'<span class="suggested-choice">1 day<small>Suggested</small></span>'],[3,'3 days'],[5,'5 days']],'focusTarget')}</div>
       ${select('setup-focus','Preferred wellbeing activity',focusActivities.map(f=>[f.id,f.title]),a.focusPreference)}`;
     afterActions=`<details class="why"><summary>Exercise preview & rationale</summary>
-      <p>Example first session · ${movements}</p><p>${routineRationale(a)}</p>
-      <p>ACSM 2026 and WHO guidance support regular, individualised resistance and aerobic activity, including home training. The example minimums are habit goals for this fictional demonstration.</p></details>
+      ${examples.map(s=>`<div class="setup-preview-day"><strong>${weekdays[s.day]} · ${samplePurpose(s)}</strong><small>${minimumTasks(makeTasks(s,false)).map(t=>t.name+' ('+t.sets.split(' · ').at(-1)+')').join(' · ')}</small><small>${makeTasks(s,false).filter(t=>!t.required).length} optional tasks</small></div>`).join('')}<p>${routineRationale(a)}</p>
+      <p>ACSM 2026 and WHO guidance support regular, individualised resistance and aerobic activity, including home training. The example minimums are habit goals for building a routine.</p></details>
       ${state.avatar?'<small>Changes to training preferences update future visits. Saved progress and active workout details stay intact.</small>':''}`;
   }
   const secondary=setupStep>1?'Back':setupEditing?'Cancel':'';
@@ -946,7 +1107,7 @@ function collectSetup(validate=true){
     if(validate&&(!name.checkValidity()||!age.checkValidity()||!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} '\u2019-]*$/u.test(a.name))){
       if(!name.checkValidity())name.reportValidity();
       else if(!age.checkValidity())age.reportValidity();
-      else setupError('Use a short fictional name with letters, numbers, spaces or hyphens.');
+      else setupError('Use a short display name with letters, numbers, spaces or hyphens.');
       return false;
     }
   }else if(setupStep===2){
@@ -955,8 +1116,9 @@ function collectSetup(validate=true){
     if(primary)a.goal=primary.value;
     if(validate&&!validGoals(a)){setupError('Select at least one goal.');return false}
   }
-  else if(setupStep===3)a.cardioPreference=document.querySelector('#setup-cardio').value;
+  else if(setupStep===3){a.cardioPreference=document.querySelector('#setup-cardio').value;const gym=document.querySelector('#setup-gym');if(gym)a.gymPreference=gym.value;}
   else if(setupStep===4){
+    a.strengthFrequency=Number(document.querySelector('#setup-strength-frequency').value);a.strengthSplit=document.querySelector('#setup-split').value;normaliseSplit(a);
     const time=document.querySelector('#setup-time');
     if(timeOK(time.value))a.time=time.value;
     else if(validate){time.reportValidity();return false}
@@ -977,7 +1139,7 @@ function renderSetup(focus=true){
 }
 function applyProfileRoutine(){
   const effective=state.history.some(r=>r.date===state.date)?shift(state.date,1):state.date;
-  state.slots=proposedRoutine(state.avatar).map(s=>({...s,key:++state.serial,effective,template:'balanced'}));
+  state.slots=proposedRoutine(state.avatar).map(s=>({...s,key:++state.serial,effective}));
   state.moves=[];
   state.pendingRoutine=false;
 }
@@ -988,7 +1150,8 @@ function updateFutureRoutine(){
 function finishSetup(){
   if(!collectSetup()||!validAvatar(setupDraft))return setupError('Check the profile details before continuing.');
   const previous=state.avatar;
-  const needsRoutine=!state.setupDone||!previous||personalKeys.some(k=>JSON.stringify(previous[k])!==JSON.stringify(setupDraft[k]));
+  const defaultsForComparison=defaults();
+  const needsRoutine=!state.setupDone||!previous||(setupPlanRequested&&state.slots.some(slot=>slot.template!=='personalised'))||personalKeys.some(k=>JSON.stringify(previous[k]??defaultsForComparison[k])!==JSON.stringify(setupDraft[k]));
   state.avatar={...setupDraft,
     benchmarkExperience:previous?.benchmarkExperience||setupDraft.experience,
     benchmarkEquipment:previous?.benchmarkEquipment||setupDraft.equipment,
@@ -999,8 +1162,7 @@ function finishSetup(){
   state.focus[3].target=state.avatar.focusTarget;
   if(needsRoutine){
     if(!previous&&!state.history.length&&!state.draft){
-      state.date=shift(weekStart(),Math.min(...state.avatar.trainingWeekdays));
-      state.time=state.avatar.time;
+      state.since=state.date;
     }
     updateFutureRoutine();
   }
@@ -1017,6 +1179,7 @@ function handleSetup(action,key,value){
     const goals=setupDraft.goals;
     setupDraft.goals=goals.includes(key)?goals.filter(g=>g!==key):[...goals,key];
     if(!setupDraft.goals.includes(setupDraft.goal))setupDraft.goal=setupDraft.goals[0]||'';
+    normaliseSplit(setupDraft);
     renderSetup(false);
     main.querySelector(`[data-action="setup-goal:${key}"]`)?.focus({preventScroll:true});
     return;
@@ -1026,6 +1189,7 @@ function handleSetup(action,key,value){
     const numeric=['days','minutes','focusTarget'].includes(key);
     setupDraft[key]=numeric?Number(value):value;
     if(key==='days')setupDraft.trainingWeekdays=[...routineDays[Number(value)]];
+    normaliseSplit(setupDraft);
     renderSetup(false);
     main.querySelector(`[data-action="setup-choice:${key}:${value}"]`)?.focus({preventScroll:true});
     return;
@@ -1073,11 +1237,11 @@ function avatarProfile(){
 }
 function profileSheet(){
   const a=state.avatar;
-  return showSheet('Your account',`<div class="avatar-preview">${avatarArt(a.style,a.colour)}<div><h2>${escapeText(a.name)}</h2><small>Age ${a.age} · Fictional player</small><small>${goalsText(a)}</small><small>Priority · ${goalFor(a).title}</small></div></div>
-    <div>${metric('Weekly target',goalDayCount(state.slots)+' goal days')}${metric('Training setting',trainingPlaces.find(([id])=>id===a.equipment)[1])}${metric('Session estimate',a.minutes+' min')}${metric('Experience',experiences.find(([id])=>id===a.experience)[1])}${metric('Preferred cardio',cardioChoices.find(([id])=>id===a.cardioPreference)[1])}${metric('Wellbeing goal',focusProfile().target+' days/week')}</div>
-    ${button('Edit avatar & preferences','configure','selected')}
-    <section class="account-cloud"><h2>${cloud?'Cloud account':'Local demo'}</h2>${cloud?`<small>${escapeText(cloud.user.email||'')}</small><small>${escapeText(cloudNotice||'Cloud account connected')}</small>${button('Sync now','auth-sync')}${button('Sign out','auth-signout')}`:button('Sign in or create account','auth-open','selected')}</section>
-    <small>Training preferences rebuild future example sessions. Previous daily credits and benchmark protocols stay saved.</small>
+  return showSheet('Your account',`<div class="avatar-preview">${avatarArt(a.style,a.colour,a.skinTone,a.hairStyle)}<div><h2>${escapeText(a.name)}</h2><small>Age ${a.age}</small><small>${goalsText(a)}</small><small>Priority · ${goalFor(a).title}</small></div></div>
+    <div>${metric('Weekly target',goalDayCount(state.slots)+' goal days')}${metric('Training setting',trainingPlaces.find(([id])=>id===a.equipment)[1])}${metric('Session estimate',a.minutes+' min')}${metric('Strength routine',state.slots.filter(s=>s.kind==='Strength').length+' days · '+(state.slots.some(s=>s.focus&&s.focus!=='full')?'Split routine':'Full body'))}${metric('Experience',experiences.find(([id])=>id===a.experience)[1])}${metric('Preferred cardio',cardioChoices.find(([id])=>id===a.cardioPreference)[1])}${metric('Wellbeing goal',focusProfile().target+' days/week')}</div>
+    ${button('Edit avatar & preferences','configure','selected')}${button('Edit training preferences','configure-training')}
+    <section class="account-cloud"><h2>${cloud?'Cloud account':'Device account'}</h2>${cloud?`<small>${escapeText(cloud.user.email||'')}</small><small>${escapeText(cloudNotice||'Cloud account connected')}</small>${button('Sync now','auth-sync')}${button('Sign out','auth-signout')}`:button('Sign in or create account','auth-open','selected')}</section>
+    <small>Training preferences rebuild future example sessions. Previous daily credits stay saved.</small>
     ${state.pendingRoutine?'<small>Your updated routine will apply after your active session is saved.</small>':''}`);
 }
 function prepareImportedAccount(previous){
@@ -1091,30 +1255,63 @@ function prepareImportedAccount(previous){
   const imported={...previous,version:13,setupDone:false,person:3,avatar:merged,focus};
   return valid(imported)?imported:null;
 }
+document.addEventListener('change',event=>{
+  if(page==='setup'&&setupStep===4&&['setup-strength-frequency','setup-split'].includes(event.target.id)){
+    const id=event.target.id;collectSetup(false);renderSetup(false);document.getElementById(id)?.focus({preventScroll:true});
+  }
+  if(event.target.id==='kind'&&sheet.open){const label=document.getElementById('strength-focus')?.closest('label');if(label)label.hidden=event.target.value!=='Strength';}
+});
 document.addEventListener('input',event=>{
   if(page!=='setup'||setupStep!==1)return;
   if(event.target.id==='setup-name')document.querySelector('#avatar-name').textContent=event.target.value.trim()||'Player One';
-  if(event.target.id==='setup-age')document.querySelector('#avatar-age').textContent='Age '+(event.target.value||'—')+' · Fictional profile';
+  if(event.target.id==='setup-age')document.querySelector('#avatar-age').textContent='Age '+(event.target.value||'—')+'';
 });
 
 function routineRationale(a){
-  const selected=goalsText(a);
-  const intro='Selected goals: '+selected+'. The balanced example plan includes two full-body strength days and separate cardio and focus targets. A cardio priority can add a cardio day. For both strength and muscle goals, example repetitions and optional sets vary. ';
   const equipment=trainingPlaces.find(([id])=>id===a.equipment)?.[1]||'Gym';
-  if(a.goal==='cardio')return intro+'This example emphasises aerobic sessions and includes supporting resistance movement. '+equipment+' and repeatable cardio choices shape the exercises.';
-  if(a.goal==='muscle'||a.goal==='strength')return intro+'Resistance sessions cover lower-body, push, pull and hinge patterns. Isolation work is optional. '+equipment+' and available time determine the example tasks.';
-  return intro+'A balanced example routine gives you familiar movement categories and a realistic attendance goal for '+equipment.toLowerCase()+'.';
+  return `${goalFor(a).title} · ${strengthFrequency(a)} strength days · ${a.minutes} min session windows. ${splitReason(a)} ${equipment}${a.equipment==='gym'?' · '+gymPreferences.find(([id])=>id===(a.gymPreference||'mixed'))[1]:''}. Strength-focused workouts use lower repetitions; muscle-focused workouts offer more optional volume. Cardio and focus have their own weekly goals. Exercise choices are illustrative, and the weight records remain separate.`;
 }
 function movementRationale(kind){
-  const equipment=state.draft?.session.equipment||'gym';
-  if(kind==='Strength')return equipment==='gym'?'The minimum combines a squat or press, upper-body push, pull and hip hinge. Isolation exercises are optional.':equipment==='weights'?'Dumbbell squat, row, floor press and hinge examples fit a weights-equipped home.':'Chair, wall and floor movements provide bodyweight examples. Self-resisted upper-back movements are limited substitutes when pulling equipment is unavailable.';
+  const s=state.draft?.session;
+  if(kind==='Strength')return `${samplePurpose(s)} examples prioritise multi-joint movements. The minimum is a small habit goal; extra volume is optional.${s.equipment==='bodyweight'?' Without pulling equipment, upper-back movements are limited substitutes.':''}`;
   if(kind==='Cardio')return 'Repeatable aerobic movement and a manageable habit goal support consistent practice.';
   return 'Local muscular endurance remains a separate measured benchmark.';
 }
+const personalisedMovements={
+  mixed:{knee:['Leg press','Goblet squat'],hip:['Hip hinge','Dumbbell Romanian deadlift'],pull:['Seated row','Dumbbell row'],push:['Chest press','Dumbbell bench press'],verticalPull:['Lat pulldown','Seated row'],verticalPush:['Dumbbell shoulder press','Machine shoulder press'],incline:['Incline dumbbell press','Incline machine press'],rearPull:['Cable high row','Supported dumbbell row'],single:['Dumbbell split squat','Step-up'],glute:['Hip thrust','Cable pull-through'],arm:['Cable biceps curl','Dumbbell hammer curl'],triceps:['Cable triceps pressdown','Dumbbell triceps extension'],calf:['Machine calf raise','Dumbbell calf raise'],shoulder:['Dumbbell lateral raise','Cable lateral raise']},
+  machines:{knee:['Leg press','Smith squat'],hip:['Cable pull-through','Machine hip thrust'],pull:['Seated cable row','Chest-supported machine row'],push:['Chest press','Cable chest press'],verticalPull:['Lat pulldown','Assisted pull-up machine'],verticalPush:['Machine shoulder press','Cable shoulder press'],incline:['Incline machine press','Chest press'],rearPull:['Cable high row','Machine high row'],single:['Smith split squat','Single-leg press'],glute:['Machine hip thrust','Cable pull-through'],arm:['Cable biceps curl','Machine biceps curl'],triceps:['Cable triceps pressdown','Machine triceps extension'],calf:['Machine calf raise','Seated machine calf raise'],shoulder:['Cable lateral raise','Machine lateral raise']},
+  freeweights:{knee:['Goblet squat','Dumbbell split squat'],hip:['Dumbbell Romanian deadlift','Dumbbell hip hinge'],pull:['Dumbbell row','Supported dumbbell row'],push:['Dumbbell bench press','Dumbbell floor press'],verticalPull:['Dumbbell pullover','Dumbbell high row'],verticalPush:['Dumbbell shoulder press','Seated dumbbell press'],incline:['Incline dumbbell press','Dumbbell floor press'],rearPull:['Supported dumbbell high row','Dumbbell rear-delt row'],single:['Dumbbell reverse lunge','Dumbbell split squat'],glute:['Dumbbell hip thrust','Dumbbell glute bridge'],arm:['Dumbbell biceps curl','Dumbbell hammer curl'],triceps:['Dumbbell triceps extension','Dumbbell close-grip floor press'],calf:['Dumbbell calf raise','Standing calf raise'],shoulder:['Dumbbell lateral raise','Dumbbell rear-delt raise']},
+  weights:{knee:['Goblet squat','Dumbbell split squat'],hip:['Dumbbell hip hinge','Dumbbell Romanian deadlift'],pull:['Dumbbell row','Supported dumbbell row'],push:['Dumbbell floor press','Counter push-up'],verticalPull:['Dumbbell pullover','Dumbbell high row'],verticalPush:['Dumbbell shoulder press','Seated dumbbell press'],incline:['Counter push-up','Dumbbell floor press'],rearPull:['Dumbbell rear-delt row','Supported dumbbell row'],single:['Dumbbell reverse lunge','Dumbbell split squat'],glute:['Dumbbell glute bridge','Bodyweight glute bridge'],arm:['Dumbbell biceps curl','Dumbbell hammer curl'],triceps:['Dumbbell triceps extension','Dumbbell close-grip floor press'],calf:['Dumbbell calf raise','Standing calf raise'],shoulder:['Dumbbell lateral raise','Dumbbell rear-delt raise']},
+  bodyweight:{knee:['Chair sit-to-stand','Bodyweight squat'],hip:['Bodyweight hip hinge','Glute bridge'],pull:['Self-resisted row','Prone W pull'],push:['Wall push-up','Counter push-up'],verticalPull:['Self-resisted pulldown','Prone arm pull'],verticalPush:['Incline pike push-up','Wall push-up'],incline:['Counter push-up','Wall push-up'],rearPull:['Prone W pull','Self-resisted high row'],single:['Supported split squat','Chair sit-to-stand'],glute:['Glute bridge','Supported hip hinge'],arm:['Self-resisted curl','Isometric curl'],triceps:['Wall triceps extension','Close-grip wall push-up'],calf:['Calf raise','Seated calf raise'],shoulder:['Side arm raise','Prone arm raise']}
+};
+const focusPatterns={full:['knee','pull','push','hip'],upper:['push','pull','verticalPush','verticalPull'],lower:['knee','hip','single','glute'],push:['push','verticalPush','incline'],pull:['pull','verticalPull','rearPull'],legs:['knee','hip','single','glute']};
+const patternLabels={knee:'Knee-dominant',hip:'Hip-dominant',pull:'Horizontal pull',push:'Horizontal push',verticalPull:'Pull',verticalPush:'Shoulder push',incline:'Chest push',rearPull:'Upper-back pull',single:'Single-leg',glute:'Hip extension'};
+const isolationPatterns={full:['arm','triceps'],upper:['arm','shoulder'],lower:['calf','glute'],push:['triceps','shoulder'],pull:['arm','shoulder'],legs:['calf','glute']};
+function personalisedStrengthTasks(s,brief){
+  const focus=s.focus||'full',equipment=s.equipment==='bodyweight'?'bodyweight':s.equipment==='weights'?'weights':s.gymPreference||'mixed';
+  const movements=personalisedMovements[equipment]||personalisedMovements.mixed;
+  const reps=brief?6:s.goal==='muscle'?10:s.experience==='new'?8:6;
+  const core=focusPatterns[focus].map((pattern,i)=>{
+    const [name,swap]=movements[pattern];return {id:'s'+i+'0',name,swap,sets:'Set 1 · '+reps+' reps',description:patternLabels[pattern],required:true};
+  });
+  if(brief)return core;
+  // Time and goals affect optional volume; the minimum still covers the intended movement patterns.
+  const long=s.minutes>=40,short=s.minutes<=20,muscle=s.goal==='muscle'||s.secondaryGoal==='muscle';
+  const extraCount=long?core.length:short?0:muscle&&s.experience==='experienced'?core.length:2;
+  const extra=core.slice(0,extraCount).map((t,i)=>({...t,id:'s'+i+'1',sets:'Set 2 · '+(s.secondaryGoal==='muscle'?10:s.secondaryGoal==='strength'?6:reps)+' reps',required:false}));
+  const isolationCount=long?2:short?0:muscle?2:1;
+  const extras=isolationPatterns[focus].slice(0,isolationCount).map((pattern,i)=>{
+    // Lower-body optional glute work is a continuation of its compound pattern, never required.
+    const [name,swap]=movements[pattern];return {id:'s'+(i+4)+'0',name,swap,sets:'Example set · 10 reps',description:'Optional '+(pattern==='glute'?'accessory':'isolation'),required:false};
+  });
+  return [...core,...extra,...extras];
+}
+
 
 function newState(){
-  const slots=proposedRoutine(defaults()).map((s,i)=>({...s,key:i+1,template:'balanced'}));
-  return {version:13,setupDone:false,mode:'game',date:INITIAL_DATE,time:'18:00',since:INITIAL_DATE,
+  const live=localWallClock();
+  const slots=proposedRoutine(defaults()).map((s,i)=>({...s,key:i+1}));
+  return {version:13,setupDone:false,mode:'game',...live,since:live.date,clockMode:'live',
     draft:null,history:[],slots,serial:slots.length,moves:[],focus:freshFocus(),rankCredit:{Strength:0,Cardio:0,Focus:0}};
 }
 // Keep a snapshot of the last committed revision. A stale click is discarded.
@@ -1155,7 +1352,7 @@ function load(){
     if(valid(data))return migrateRank(data);
     throw Error();
   }catch{
-    volatile=true;warning.textContent='Storage unavailable or unreadable. This demo will stay in this tab only.';
+    volatile=true;warning.textContent='Storage unavailable or unreadable. Progress will stay in this tab only.';
     return newState();
   }
 }
@@ -1166,7 +1363,6 @@ const firebaseConfig={
   projectId:'player-one-edb34',
   appId:'1:731770684401:web:2c84f69a17bc3d9ff97a50'
 };
-const publicDemoURL='https://doriangashi.github.io/player-one-demo/';
 const cloudAllowed=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
 const guestKey='player-one-local-demo';
 const cachePrefix='player-one-account-v1:';
@@ -1274,7 +1470,7 @@ function flushCloud(session=cloud){
         if(session.pending===payload)session.pending=null;
         cacheConfirmed(session);writePending(session);
       }
-      if(session===cloud)syncMessage('Cloud progress saved');
+      if(session===cloud){syncMessage('Cloud progress saved');updateSharedStats(session);}
       return session===cloud&&session.pending===null;
     }catch(error){
       if(session===cloud){
@@ -1287,7 +1483,7 @@ function flushCloud(session=cloud){
   return session.flush;
 }
 function enterPlayer(data){
-  stopTimer();if(sheet.open)sheet.close();setupDraft=null;weekOffset=0;state=data;
+  stopTimer();if(sheet.open)sheet.close();setupDraft=null;weekOffset=0;clearFriends();state=applyLiveClock(data);
   if(state.setupDone)navigate('today');else beginSetup();
   updateCloudStatus();
 }
@@ -1327,7 +1523,7 @@ async function connectCloud(user){
   }
   // An empty cloud account can only import existing device data with the user's explicit choice.
   const candidate=load();
-  if(candidate.setupDone){authNotice='Choose whether to copy the existing fictional player on this browser to your new account.';showAuth('import');}
+  if(candidate.setupDone){authNotice='Choose whether to copy the existing player profile on this browser to your new account.';showAuth('import');}
   else{enterPlayer(newState());syncMessage('Cloud account connected');}
 }
 async function refreshCloud(){
@@ -1380,15 +1576,15 @@ function renderAuth(){
   document.getElementById('cloud-status').hidden=true;
   let title='',copy='',content='';
   const action=(label,id,primaryAction=false)=>primaryAction?primary(label,id):button(label,id,'auth-secondary');
-  const local=' <small class="auth-local-note">Your existing practice data stays on this device unless you choose to copy it to your cloud account.</small>'+action('Continue local demo','auth-local');
+  const local=' <small class="auth-local-note">Your existing practice data stays on this device unless you choose to copy it to your cloud account.</small>'+action('Continue on this device','auth-local');
   const email=escapeText(authEmail).replaceAll('"','&quot;');
   if(authView==='loading'){title='Connecting…';copy='Checking your Player One account.';content=authServices?action('Sign out','auth-signout'):'';}
-  else if(authView==='unavailable'){title='Your Player One account';copy=cloudAllowed?'The account service could not load.':'Open the secure hosted demo to sign in from anywhere.';content=(cloudAllowed?action('Retry connection','auth-connect',true):`<a class="btn primary" href="${publicDemoURL}">Open secure demo ${icon(6)}</a>`)+local;}
+  else if(authView==='unavailable'){title='Your Player One account';copy=cloudAllowed?'The account service could not load.':'Online accounts are unavailable in this local version.';content=(cloudAllowed?action('Retry connection','auth-connect',true):'')+local;}
   else if(authView==='verify'){
     title='Verify your email';copy='Check your inbox and confirm your email address, then return here to continue.';
     content=`<p class="auth-email">${escapeText(authUser?.email||authEmail)}</p>${action('I’ve verified my email','auth-verified',true)}${action('Resend verification email','auth-resend')}${action('Sign out','auth-signout')}`;
   }else if(authView==='load-error'){title='Couldn’t load progress';copy='Your account is signed in. Reconnect to retrieve its saved profile.';content=action('Try again','auth-load',true)+action('Sign out','auth-signout');}
-  else if(authView==='import'){title='Your saved player';copy='This account has no cloud progress yet.';content=action('Copy local demo to account','auth-import',true)+action('Create a new player','auth-new')+action('Sign out','auth-signout');}
+  else if(authView==='import'){title='Your saved player';copy='This account has no cloud progress yet.';content=action('Copy device progress to account','auth-import',true)+action('Create a new player','auth-new')+action('Sign out','auth-signout');}
   else if(authView==='conflict'){title='Progress updated elsewhere';copy='A newer save is available on your account. Your pending device copy will be kept separately.';content=action('Download pending copy','auth-download')+action('Load latest cloud progress','auth-latest',true)+action('Sign out','auth-signout');}
   else{
     const create=authView==='sign-up',reset=authView==='reset';
@@ -1402,7 +1598,7 @@ function renderAuth(){
       ${reset?action('Back to sign in','auth-sign-in'):create?action('Already have an account? Sign in','auth-sign-in'):action('Create an account','auth-sign-up')+action('Forgot password?','auth-reset')}${local}`;
   }
   main.innerHTML=`<section class="auth-page"><div class="auth-mark" aria-hidden="true">${icon(0)}</div><div><h1 tabindex="-1">${title}</h1><p>${copy}</p></div>
-    ${authError?`<p class="auth-message auth-error" role="alert">${escapeText(authError)}</p>`:''}${authNotice?`<p class="auth-message" role="status">${escapeText(authNotice)}</p>`:''}${content}<small class="auth-disclosure">Account authentication via Google Firebase. The prototype syncs fictional avatar and demonstration progress. Use example personal details and exercise logs.</small></section>`;
+    ${authError?`<p class="auth-message auth-error" role="alert">${escapeText(authError)}</p>`:''}${authNotice?`<p class="auth-message" role="status">${escapeText(authNotice)}</p>`:''}${content}<small class="auth-disclosure">Account authentication via Google Firebase. Use example details. Account progress is private unless you enable friend sharing.</small></section>`;
   if(authBusy)main.querySelectorAll('button').forEach(el=>el.disabled=true);
 }
 function setAuthView(view){authError='';authNotice='';showAuth(view)}
@@ -1494,7 +1690,7 @@ document.addEventListener('submit',event=>{if(event.target.id==='auth-form'){eve
 window.addEventListener('online',()=>{if(cloud&&!cloud.conflict)refreshCloud()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloud&&page!=='auth'&&!cloud.conflict)refreshCloud()});
 
-let state=load();
+let state=applyLiveClock(load());
 if(snapshot===null||rankMigrated)save();
 function save(){
   if(cloud){queueCloudSave();return;}
@@ -1510,7 +1706,7 @@ function stale(){
  if(volatile)return false;
  try{
   if(localStorage.getItem(STORAGE_KEY)===snapshot)return false;
-  state=load();stopTimer();sheet.close();navigate('today');
+  state=applyLiveClock(load());stopTimer();sheet.close();navigate('today');
   warning.textContent='Updated from another tab. Your last tap was skipped. Check the latest visit before continuing.';
   return true;
  }catch{volatile=true;warning.textContent='Session is now temporary.';return false}
@@ -1520,11 +1716,11 @@ const totalXP=()=>TRACKERS.reduce((sum,kind)=>sum+(trackerDates(kind).length+sta
 const progress=()=>dailyRecords().length?(dailyRecords().length-1)%GOAL+1:0;
 const checkedCount=()=>state.draft?state.draft.checked.length:0;
 function weekStart(){return shift(state.date,-((dayDate(state.date).getUTCDay()+6)%7));}
-function weekCount(){const start=weekStart(),end=shift(start,7);return dailyRecords().filter(record=>record.date>=start&&record.date<end).length;}
+function weekCount(){const start=weekStart(),end=shift(start,7);return dailyRecords().filter(record=>record.date>=start&&record.date<end&&record.date<=state.date).length;}
 function button(label,action,classes='',attributes=''){return `<button type="button" class="btn ${classes}" data-action="${action}" ${attributes}>${label}</button>`;}
 const paths=['M2 10v4m3-7v10m3-8v6m8-6v6m3-8v10m3-7v4M8 12h8','M14 2 4 14h7l-1 8 10-12h-7z','m2 18 8-13 5 8 3-4 5 9','m5 12 5 5L20 7','M4 5h16v16H4zM8 3v4m8-4v4M4 10h16','M10 2h4m-2 7v5m6-7 2-2M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0','M3 12h17m-7-7 7 7-7 7'];
 function icon(i){return `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${paths[i]}"/></svg>`}
-const consistency=()=>dailyRecords().filter(x=>x.date>=shift(state.date,-20)).length;
+const consistency=()=>dailyRecords().filter(x=>x.date>=shift(state.date,-20)&&x.date<=state.date).length;
 const short=d=>format(d,{weekday:'short',day:'numeric',month:'short'});
 function timerRemaining(){return deadline?Math.max(0,Math.ceil((deadline-Date.now())/1000)):timerSeconds;}
 function timerLabel(){const seconds=timerRemaining();return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
@@ -1553,7 +1749,7 @@ function benchmarkSpec(i){
   if(i===1&&preference==='walk')return {label:'Walking distance · same route, 10 min',unit:'km',scale:100,step:1};
   if(i===1&&preference==='indoor')return {label:'Indoor march · steps in 5 min',unit:'steps',scale:1,step:1};
   if(i===2&&equipment==='bodyweight')return {label:'Wall push-up · same setup',unit:'reps',scale:1,step:1};
-  if(i===2&&equipment==='weights')return {label:'Dumbbell row · same example load',unit:'reps',scale:1,step:1};
+  if(i===2&&equipment==='weights')return {label:'Dumbbell row · same load',unit:'reps',scale:1,step:1};
   return specs[i];
 }
 function result(i){
@@ -1578,18 +1774,6 @@ function result(i){
  }
  return {...t,checks,base,level,streak,series,targets,next:targets[level],last:series.at(-1),fmt:formatValue,full:seq.length>=60};
 }
-function replay(i){
- const t=result(i),f=t.fmt;
- const caption=!t.level?'Set a starting point':t.next?'Level '+(t.level+1)+' at '+f(t.next):'Personal goal reached';
- const note=!t.level?'Two comparable fictional checks set the starting level. '+t.checks.length+' of 2 recorded.':!t.next?'All five milestones earned for this example.':t.streak?'One match saved. Match again on a different sample day to level up.':'Two consecutive checks at or above the target unlock the next level.';
- return `<div class="lab"><div class="labhead">${escapeText(person().name.toUpperCase())} · FICTIONAL RESULTS</div><h3>${t.label}</h3>
- <div class="numbers">${[['Baseline',t.base],['Latest',t.last],['Goal',person().goal[i]]].map(([label,v])=>`<span>${label}<b>${f(v)}</b></span>`).join('')}</div>
- ${t.level?`<div class="ladder" aria-label="Personal milestones">${t.targets.map((v,j)=>`<div class="${j<t.level?'earned':''}"><small>L${j+1}</small><b>${v/t.scale}</b></div>`).join('')}</div>`:''}
- <div role="status"><h2>${caption}</h2><p>${note}</p></div>
- ${t.full?'<small>Sample limit reached. Reset the demo to restart.</small>':!t.level?button('Replay baseline check','test'+i,'trial'):t.next?button('Replay target met','test'+i,'trial')+button('Replay below target','below'+i):''}
- <details><summary>How this level works</summary><p>The average of two starting checks is rounded up to a measurable step. Four milestones lead to this profile’s example goal. Missing a target resets the pending match only. These levels compare you with your starting point, never with others.</p><p>Sample checks in order · ${t.series.map(f).join(' → ')||'None yet'}</p></details>
- <small>Each replay represents a different fictional day. It adds no XP or visits.</small></div>`;
-}
 const attributes=()=>[...BASELINE.map((v,i)=>({...v,percent:result(i).level*20})),{name:'Consistency',colour:'#ffd35d',percent:Math.min(5,consistency())*20}];
 function ring(index,level,colour){
   return `<svg class="ring" style="--accent:${colour}" aria-hidden="true" viewBox="0 0 76 76" fill="none">
@@ -1603,12 +1787,13 @@ function ring(index,level,colour){
 const startAt=s=>stamp(s.date,s.time);
 const endAt=s=>startAt(s)+s.span;
 const windowLabel=s=>s.time+'–'+clock(endAt(s))+(endAt(s)>=stamp(s.date,'00:00')+1440?' (+1 day)':'');
-const returning=()=>state.history.length>0&&shift(state.history.at(-1).date,7)<=state.date;
+const returning=()=>{const last=state.history.findLast(r=>r.date<=state.date);return !!last&&shift(last.date,7)<=state.date;};
 const type=()=>state.draft.session.kind;
 const duration=()=>state.draft.brief?15:state.draft.session.minutes;
 const sessionName=()=>type()+(state.draft.brief?' · Return':'');
 const currentRecord=()=>state.history.findLast(r=>r.date===state.date);
 function makeTasks(s,brief){
+  if(s.kind==='Strength'&&s.template==='personalised')return personalisedStrengthTasks(s,brief);
   if(s.kind==='Strength'&&s.template==='balanced'){
     const movements=s.equipment==='bodyweight'?
       [['Chair sit-to-stand','Bodyweight squat'],['Self-resisted row','Prone W pull'],['Wall push-up','Counter push-up'],['Bodyweight hip hinge','Glute bridge']]:
@@ -1673,10 +1858,10 @@ const nextVisit=(kind,skip)=>sessions().find(s=>s.id!==skip&&(!kind||s.kind===ki
 const available=()=>sessions().find(s=>phase(s)==='Available');
 function missed(kind){
   return sessions().reverse().find(s=>phase(s)==='Missed'&&(!kind||s.kind===kind)&&
-    !state.history.some(r=>r.name.startsWith(s.kind)&&r.date>=s.date));
+    !state.history.some(r=>r.name.startsWith(s.kind)&&r.date>=s.date&&r.date<=state.date));
 }
 function focusSession(){
-  return state.draft?.session||available()||(!currentRecord()&&missed())||nextVisit();
+  return state.draft?.session||available()||sessions().find(s=>s.date===state.date)||(!currentRecord()&&missed())||nextVisit();
 }
 function statusFor(kind){
   const open=sessions().find(s=>s.kind===kind&&phase(s)==='Available');
@@ -1685,7 +1870,7 @@ function statusFor(kind){
   const late=missed(kind);
   if(state.draft?.session.kind===kind)return 'In progress · '+minimumDone()+'/'+minimumTasks().length;
   if(open)return 'Available · '+(returning()?15:open.minutes)+' min';
-  if(previous?.date===state.date)return 'Completed today';
+  if(previous?.date===state.date||completedKindToday(trainingGroup(kind)))return 'Completed today';
   if(late)return 'Missed · Move or start';
   if(!next)return 'Add to weekly plan';
   const recovery=previous&&shift(previous.date,1)===state.date&&next.date>state.date;
@@ -1707,7 +1892,7 @@ function primary(label,action,disabled=false){
 function actionFor(s){
   if(state.draft)return primary('Resume '+trainingGroup(type()).toLowerCase(),'start');
   if(!s)return primary('Plan next workout','plan');
-  if(phase(s)==='Scheduled')return primary('Plan next workout','plan');
+  if(s.date>state.date)return primary('Plan next workout','plan');
   return primary('Start '+trainingGroup(s.kind).toLowerCase(),'start:'+s.id);
 }
 function opportunity(s){
@@ -1728,46 +1913,25 @@ function today(){
   const status=state.draft?type()+' in progress':open?trainingGroup(open.kind)+' available':saved?'Training saved today':gap?'Shorter return · Progress kept':
     missed()?'Missed window':s?.date===state.date?'Coming up':'Planned recovery';
   const rows=workoutTrackers();
-  return `<h1>${gap?'Welcome back':'Hi'}, ${escapeText(person().name)}</h1>
-    <div class="status">${status}<span class="clock">Demo · ${format(state.date,{weekday:'short'})} ${state.time}</span></div>
+  return `<div class="help-heading top-heading"><h1>${gap?'Welcome back':'Hi'}, ${escapeText(person().name)}</h1>${helpButton('weekly')}</div>
+    <div class="status">${status}<span class="clock">${format(state.date,{weekday:'short',day:'numeric',month:'short'})} · ${state.time}</span></div>
     ${`<button class="goal-summary weekly-link" data-action="info3"><span>${game()?`<span class="xp-total">${totalXP().toLocaleString('en-GB')} XP</span>`:who()===3&&state.avatar?goalFor(state.avatar).title:'Weekly goals'}</span><strong>${weeklyGoalsMet()}/3 weekly goals ›</strong></button>`}
     ${rows}${opportunity(s)}${saved&&!open?primary('View daily result','summary'):actionFor(s)}${saved&&open?button('View saved result','summary','selected'):''}`;
 }
 
-function demo(){
-  const disabled=state.draft?'disabled':'';
-  return `<small>Local player account · Facilitator controls</small>
-    <div class="row">${['game','plain'].map((m,i)=>button(i?'Checklist':'Progression',m,state.mode===m?'selected':'',`aria-pressed="${state.mode===m}"`)).join('')}</div>
-    <h2>Demo clock</h2><p>${format(state.date,{dateStyle:'full'})} · ${state.time}</p>
-    ${state.draft?'<small>Save this session before changing the clock or schedule.</small>':''}
-    <div class="row">${button('+1 hour','hour','',disabled)}${button('+1 day','day','',disabled)}</div>
-    ${button('Advance to next window','advance','',disabled)}
-    ${button('Simulate missed week','miss','',disabled)}
-    <details><summary>More scenarios</summary><div class="stack">
-      ${button('Before next window','before','',disabled)}${button('Miss a window','expire','',disabled)}
-      ${button('Planned recovery day','rest','',disabled)}
-      ${button('Complete sample block','block','',disabled)}
-      <small>Use Plan to move a visit. Recovery marks a scheduled break only.</small></div></details>
-    ${button('Reset demonstration','reset')}`;
-}
+function settings(){return `<h2>Display</h2><div class="row">${['game','plain'].map((m,i)=>button(i?'Checklist':'Progression',m,state.mode===m?'selected':'',`aria-pressed="${state.mode===m}"`)).join('')}</div><small>Your schedule follows your device’s local date and time.</small>${button('Reset player progress','reset')}`;}
 function showSheet(title,content){
-  sheet.innerHTML=`<div class="metric" style="border:0;padding:0"><h2 id="title">${title}</h2>
+  const topic=sheetHelp[title];
+  sheet.innerHTML=`<div class="metric" style="border:0;padding:0"><div class="help-heading sheet-heading"><h2 id="title">${title}</h2>${topic?helpButton(topic):''}</div>
     <button class="close" data-action="close" autofocus>Close</button></div>${content}`;
   if(!sheet.open){sheet.showModal();sheet.scrollTop=0}
 }
 function popup(action){
-  if(action==='settings')return showSheet('Demo settings',demo());
+  if(action==='settings')return showSheet('Settings',settings());
   if(action==='profile')return profileSheet();
   const i=Number(action.slice(4)),kind=kinds[i];
   if(i===3)return showSheet('Weekly goals & progress',(game()?progressionOverview():'')+'<div>'+weeklyGoalMetrics()+'</div><p><strong>'+weeklyGoalsMet()+' / 3 weekly minimums met</strong></p>'+(game()?attribute(i,true):'')+'<p>Each distinct date with a saved minimum counts once towards consistency, up to five in the last 21 days. Older achievements remain saved.</p>'+programme()+nextInfo()+actionFor(focusSession()));
-  const s=sessions().find(s=>s.kind===kind&&phase(s)==='Available')||missed(kind)||nextVisit(kind);
-  const next=nextVisit(kind);
-  const opportunityText=next?`<small>Next · ${short(next.date)} · ${windowLabel(next)}</small>`:'';
-  const details=(game()?rankDetails(i===1?'Cardio':'Strength')+'<h2>Measured benchmark</h2>'+attribute(i,true):'<p>'+statusFor(kind)+'</p>')+
-    (i===0?button('Muscular endurance · Benchmark & sessions','info2','selected'):'');
-  const scheduled=s&&phase(s)==='Scheduled'&&!state.draft;
-  const controls=scheduled?button('Move this window','move:'+s.id,'selected'):actionFor(s)+(s&&!state.draft?button('Move window','move:'+s.id):'');
-  showSheet(game()?'Training & benchmarks':displayKind(kind),details+opportunityText+controls+(game()?replay(i):''));
+  return showSheet(displayKind(kind),rankDetails(i===1?'Cardio':'Strength')+'<p>Workout levels reflect activity completed.</p>'+actionFor(focusSession()));
 }
 // Preview the actual occurrence (including its frozen draft and substitutions).
 function previewSession(kind){
@@ -1793,7 +1957,7 @@ function workoutPreview(kind){
   const goal=weeklyProgress().find(g=>g.kind===kind);
   const heading=kind==='Strength'?'Your strength workout':'Your cardio workout';
   if(!session){
-    showSheet(heading,`<div class="window-preview"><h2>No workout window</h2><p>Your weekly target is ${goal.target} day${goal.target===1?'':'s'}. Open Plan to see your schedule.</p>${previewLevel(kind)}</div>${primary('View plan','plan')}${game()?button('View measured benchmark','info'+(kind==='Strength'?0:1),'selected'):''}`);
+    showSheet(heading,`<div class="window-preview"><h2>No workout window</h2><p>Your weekly target is ${goal.target} day${goal.target===1?'':'s'}. Open Plan to see your schedule.</p>${previewLevel(kind)}</div>${primary('View plan','plan')}`);
     return;
   }
   const active=state.draft?.session.id===session.id;
@@ -1801,7 +1965,7 @@ function workoutPreview(kind){
   const list=active?tasks():makeTasks(session,brief);
   const required=minimumTasks(list),done=active?minimumDone(list):0;
   const extra=list.filter(t=>!t.required);
-  const scheduled=phase(session)==='Scheduled';
+  const scheduled=session.date>state.date;
   const blocked=state.draft&&!active;
   const status=blocked?'Another workout is in progress':active?'In progress · '+done+'/'+required.length:
     scheduled?'Upcoming · '+short(session.date):phase(session)==='Missed'?'Window passed · Start later':'Workout available';
@@ -1814,14 +1978,14 @@ function workoutPreview(kind){
     <div class="preview-banner"><div><span class="preview-eyebrow">${status}</span><h2>${samplePurpose(session)}</h2><small>${windowLabel(session)} · ${brief?15:session.minutes} min estimate</small></div>
       <span class="preview-badge">${credit}</span></div>
     ${previewLevel(kind)}
-    <h2>${kind==='Strength'?'Full-body minimum':'Workout minimum'} <span>${done}/${required.length}</span></h2>
+    <h2>${kind==='Strength'?(session.focus&&session.focus!=='full'?samplePurpose(session)+' minimum':'Full-body minimum'):'Workout minimum'} <span>${done}/${required.length}</span></h2>
     ${previewRows(required,active)}
     ${controls}
-    ${scheduled&&!blocked?'<small>Choose today or another suitable date to open this example workout.</small>':'<small>Tick the minimum tasks during the workout. Optional sets and isolation work are your choice.</small>'}
+    ${scheduled&&!blocked?'<small>Choose today or another suitable date to open this workout.</small>':'<small>Tick the minimum tasks during the workout. Optional sets and isolation work are your choice.</small>'}
     ${extra.length?`<details class="preview-extras"><summary>Optional extras · ${extra.length}</summary>${previewRows(extra,active)}</details>`:''}
-    ${game()?button('View measured benchmark','info'+(kind==='Strength'?0:1),'selected'):''}
+
     ${!active&&!blocked&&!scheduled?button('Move this window','move:'+session.id):''}
-    <small>Fictional tasks for usability testing. These habit minimums are illustrative and do not represent the full weekly physical activity guidelines.</small>
+    <small>Suggested workout tasks. These habit minimums are illustrative and do not represent the full weekly physical activity guidelines.</small>
   </section>`);
 }
 function focusPreview(){
@@ -1845,7 +2009,7 @@ function validLoad(value){
 function exerciseCanLogLoad(session,name){
   if(!session||session.kind==='Cardio'||session.equipment==='bodyweight')return false;
   if(session.kind==='Endurance')return true;
-  return /leg press|leg extension|seated row|lat pulldown|chest press|cable press|hip hinge|hip thrust|goblet squat|dumbbell|cable biceps curl|cable triceps pressdown/i.test(name);
+  return /leg press|leg extension|leg curl|seated row|lat pulldown|chest press|shoulder press|cable|hip hinge|hip thrust|goblet squat|dumbbell|barbell|smith|machine|assisted pull-up/i.test(name);
 }
 function draftLoad(id){return state.draft?.loads?.[id]??null;}
 function loadReferences(session,name){
@@ -1863,8 +2027,8 @@ function openLoad(id){
   showSheet(previous?'Record set weight':'Record starting weight',`<section class="load-panel">
     <h2>${escapeText(name)}</h2><p>${escapeText(t.sets)}</p>
     ${previous?`<div><div class="metric"><span>Starting recorded load</span><strong>${first.kg} kg</strong></div><div class="metric"><span>Previous recorded load</span><strong>${previous.kg} kg</strong></div><small>${short(previous.date)} · Same named movement and equipment category</small></div>`:'<small>No previously recorded example for this movement.</small>'}
-    <label>Example weight used (kg)<input id="example-load" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="${amount??''}" placeholder="e.g. 10"></label>
-    <small>Use a fictional value. Blank means no load recorded. The number describes this task only and does not set an exercise prescription or automatic level.</small>
+    <label>Weight used (kg)<input id="example-load" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="${amount??''}" placeholder="e.g. 10"></label>
+    <small>Record the weight used. Blank means no load recorded. The number describes this task only and does not set an exercise prescription or automatic level.</small>
     ${primary('Save load','save-load:'+id)}${amount!==null?button('Clear load','clear-load:'+id):''}
     <p id="load-error" role="alert" hidden></p></section>`);
 }
@@ -1877,7 +2041,7 @@ function updateLoad(id,clear=false){
   const load=raw===''?null:Number(raw);
   if(raw===undefined||(load!==null&&(!input.checkValidity()||!validLoad(load)))){
     const error=document.querySelector('#load-error');
-    if(error){error.hidden=false;error.textContent='Enter a valid example load, or leave the field blank.'}
+    if(error){error.hidden=false;error.textContent='Enter a valid load, or leave the field blank.'}
     return;
   }
   state.draft.loads??={};
@@ -1920,21 +2084,21 @@ function taskRows(list){
 function workout(){
   const list=tasks(),required=minimumTasks(list),extra=list.filter(t=>!t.required);
   return `<section class="stack work">
-    <div><h1>${displayRecord(sessionName())}</h1><small>${state.draft.session.goal==='muscle'?'Muscle development example · ':''}Illustrative plan · ${duration()} min estimate · ${short(state.date)}</small></div>
+    <div><h1>${state.draft.session.focus?samplePurpose(state.draft.session)+(state.draft.brief?' · Return':''):displayRecord(sessionName())}</h1><small>${state.draft.session.goal==='muscle'?'Muscle-building focus · ':''}Workout · ${duration()} min estimate · <span id="workout-date">${short(state.date)}</span></small></div>
     <div><h2 id="current" aria-live="polite"></h2><p id="count"></p></div>
     ${bar(0)}
     <div class="timer" data-state="${timerPhase}" aria-label="Rest timer">
-      <div class="timer-heading"><div class="timer-reading"><small>Rest timer</small><strong role="timer" id="time">${timerLabel()}</strong></div>
+      <div class="timer-heading"><div class="timer-reading"><div class="help-heading timer-help"><small>Rest timer</small>${helpButton('timer')}</div><strong role="timer" id="time">${timerLabel()}</strong></div>
         <span class="timer-state" id="timer-state" role="status">${timerStates[timerPhase][0]}</span></div>
       <div class="timer-rail" aria-hidden="true"><i></i></div>
       <div class="timer-control"><label>Interval<select id="rest-choice" aria-label="Rest timer interval">${[30,60,120,180].map(n=>`<option value="${n}" ${n===restSeconds?'selected':''}>${n===30?'30 sec':n/60+' min'}</option>`).join('')}</select></label>
         ${button(timerStates[timerPhase][1],'timer-toggle')}${button('Reset','timer-reset')}</div></div>
-    <div><h2 class="section-label">Today's minimum</h2>${type()!=='Cardio'?'<small>Tick completed tasks. Add an optional example weight when useful.</small>':''}${taskRows(required)}</div>
+    <div>${helpHeading("Today’s minimum","tasks","section-label")}${type()!=='Cardio'?'<small>Tick completed tasks. Add an optional weight when useful.</small>':''}${taskRows(required)}</div>
     ${primary('Save daily goal','finish',true)}
-    <small id="save-note">Complete the example minimum to earn today's credit.</small>
+    <small id="save-note">Complete the minimum to earn today's credit.</small>
     ${extra.length?`<details class="extras"><summary>Optional extras <span id="extras-count"></span></summary>
       <p>Only if you choose. Extras are recorded in History and earn no additional daily credit.</p>${taskRows(extra)}</details>`:''}
-    ${state.avatar?`<details><summary>Why this session?</summary><p>${routineRationale(state.avatar)}</p><p>${movementRationale(type())}</p><p>These are fictional movement examples for a usability demo.</p></details>`:''}</section>`;
+    ${state.avatar?`<details><summary>Why this session?</summary><p>${routineRationale(state.avatar)}</p><p>${movementRationale(type())}</p><p>These are general movement examples.</p></details>`:''}</section>`;
 }
 function refreshWorkout(){
   const list=tasks(),draft=state.draft;
@@ -1959,12 +2123,12 @@ function refreshWorkout(){
     loadButton.hidden=!canLoad;
     if(canLoad){
       loadButton.textContent=load===null?'Add weight':load+' kg';
-      loadButton.setAttribute('aria-label',(load===null?'Add example load for ':'Edit example load for ')+taskName(task)+' '+task.sets);
+      loadButton.setAttribute('aria-label',(load===null?'Add load for ':'Edit load for ')+taskName(task)+' '+task.sets);
     }
     swap.setAttribute('aria-label',swap.textContent+' '+taskName(task)+' '+task.sets);
   }
   main.querySelector('[data-action="finish"]').disabled=!!current;
-  document.getElementById('save-note').textContent=current?'Complete the example minimum to credit this tracker today.':completedKindToday(trainingGroup(type()))?'This tracker is already credited today. Save this additional session.':game()?'Goal reached. Save to earn 50 XP for this tracker.':'Goal reached. Save now or record optional extras.';
+  document.getElementById('save-note').textContent=current?'Complete the minimum to credit this tracker today.':completedKindToday(trainingGroup(type()))?'This tracker is already credited today. Save this additional session.':game()?'Goal reached. Save to earn 50 XP for this tracker.':'Goal reached. Save now or record optional extras.';
   const extraLabel=document.getElementById('extras-count');
   if(extraLabel)extraLabel.textContent=extra.filter(t=>draft.checked.includes(t.id)).length+'/'+extra.length;
   timerTick();
@@ -2030,7 +2194,7 @@ function programme(){
 function nextInfo(){
   const next=available()||nextVisit();
   if(!next)return '';
-  return `<div><h2>Next visit · ${displayKind(next.kind)}</h2><small>${format(next.date)} · ${next.minutes} min</small>
+  return `<div><h2>Next visit · ${samplePurpose(next)}</h2><small>${format(next.date)} · ${next.minutes} min</small>
     <small>Flexible window · ${windowLabel(next)}</small></div>`;
 }
 function summary(fresh){
@@ -2040,7 +2204,7 @@ function summary(fresh){
   const unlocked=reward&&rank.earnedLevel>rankForDays(rank.days-1);
   const reactivated=reward&&!unlocked&&rank.activeLevel===5&&!maintenanceFor(rank.kind,trackerDates(rank.kind).filter(date=>date!==r.date)).active;
   return `<section class="stack"><div class="receipt"><span class="seal ${reward?'reward':''}">${icon(3)}</span>
-    <h1>${recordKind(r)} goal saved</h1><p>${displayRecord(r.name)} · ${short(r.date)} ${r.time||''}<br>${recordMinimum(r)} minimum tasks · ${r.extras??0} optional</p></div>
+    <h1>${recordKind(r)} goal saved</h1><p>${recordLabel(r)} · ${short(r.date)} ${r.time||''}<br>${recordMinimum(r)} minimum tasks · ${r.extras??0} optional</p></div>
     <div>${game()?metric('Activity XP',reward?'+'+earned+' · '+totalXP().toLocaleString('en-GB')+' total':totalXP().toLocaleString('en-GB')+' total'):''}
     ${programme()}</div>
     ${weeklyGoalsMet()===3?'<strong class="reward mint">All three weekly goals met</strong>':weeklyProgress().slice(0,2).every(g=>g.done>=g.target)?'<strong class="mint">Training goals reached</strong>':''}
@@ -2050,7 +2214,7 @@ function summary(fresh){
 }
 function sessionRow(s){
   const label=phase(s);
-  const active=label==='Available'||label==='Missed'||label==='In progress';
+  const active=s.date===state.date||label==='Available'||label==='Missed'||label==='In progress';
   return `<div class="day"><div class="entry"><b><span class="swatch" style="background:${BASELINE[kinds.indexOf(s.kind)].colour}"></span>${samplePurpose(s)}</b>
     <small>${s.moved?'Moved · ':''}${label} · ${returning()&&active?15:s.minutes} min<span>${windowLabel(s)}</span></small></div>
     ${active&&(!state.draft||state.draft.session.id===s.id)?button(state.draft?'Resume':'Start','start:'+s.id,'selected'):''}
@@ -2061,7 +2225,7 @@ function calendar(){
   const start=shift(weekStart(),weekOffset*7);
   const list=sessions();
   const late=missed();
-  return `<section class="stack"><h1>Plan</h1>
+  return `<section class="stack"><div class="help-heading top-heading"><h1>Plan</h1>${helpButton('plan')}</div>
     <div class="row">${[0,1].map(i=>button(i?'Next week':'This week','week:'+i,i===weekOffset?'selected':'')).join('')}</div>
     <div><h2>${short(start)} – ${short(shift(start,6))}</h2>
     <small>${goalDayCount(state.slots)} weekly training days · ${state.slots.length} sessions · All windows are flexible</small></div>
@@ -2069,7 +2233,7 @@ function calendar(){
     <div>${Array.from({length:7},(_,i)=>{
       const date=shift(start,i),visits=state.history.filter(r=>r.date===date),planned=list.filter(s=>s.date===date),focus=focusProfile().logs.some(l=>l.date===date);
       return `<div class="day ${date===state.date?'now':''}"><span class="date">${date===state.date?'Today':format(date,{weekday:'short',day:'numeric'})}</span>
-        <div class="entry">${visits.map(r=>'<b>✓ '+displayRecord(r.name)+'</b><small>Saved '+(r.time||'')+'</small>').join('')}
+        <div class="entry">${visits.map(r=>'<b>✓ '+recordLabel(r)+'</b><small>Saved '+(r.time||'')+'</small>').join('')}
         ${planned.map(sessionRow).join('')}${focus?'<small>✓ Focus practice</small>':''}${planned.length||visits.length||focus?'':date<state.date?'—':'Planned recovery'}</div></div>`;
     }).join('')}</div>
     ${late&&late.date<start&&!weekOffset?'<h2>Previous window · '+short(late.date)+'</h2>'+sessionRow(late):''}
@@ -2077,11 +2241,11 @@ function calendar(){
     <small>Strength, Cardio and Focus can all count on the same date. ${game()?'Extra sessions of the same type on one date do not add XP.':'Each tracker credits one day per date.'}</small></section>`;
 }
 function options(label,id,values,selected){
-  return `<label>${label}<select id="${id}">${values.map(([v,name])=>`<option value="${v}" ${v===selected?'selected':''}>${name}</option>`).join('')}</select></label>`;
+  return `<label>${label}<select id="${id}"${id==='setup-split'?' aria-label="Strength routine"':''}>${values.map(([v,name])=>`<option value="${v}" ${v===selected?'selected':''}>${name}</option>`).join('')}</select></label>`;
 }
 function routine(){
-  showSheet('Weekly routine',state.slots.map(s=>button(weekdays[s.day]+' · '+displayKind(s.kind)+' · '+s.time,'edit:'+s.key)).join('')+
-    (state.slots.length<8?button('Add workout','edit:0','selected'):'')+button('Use balanced example plan','balanced-plan')+
+  showSheet('Weekly routine',state.slots.map(s=>button(weekdays[s.day]+' · '+samplePurpose(s)+' · '+s.time,'edit:'+s.key)).join('')+
+    (state.slots.length<8?button('Add workout','edit:0','selected'):'')+button('Personalise training routine','configure-training','selected')+button('Rebuild my plan','balanced-plan')+
     '<small>Choose up to four training dates per week, with Strength and Cardio allowed on the same date. Keep at least one of each. Saved visits stay in History.</small>');
 }
 function edit(key){
@@ -2089,6 +2253,7 @@ function edit(key){
   const s=state.slots.find(s=>s.key===key)||{day:days[0][0],kind:'Strength',time:'17:00',span:120,minutes:25};
   showSheet(key?'Edit workout':'Add workout',
     options('Day','weekday',days,s.day)+options('Workout','kind',(s.kind==='Endurance'?kinds:kinds.slice(0,2)).map(k=>[k,displayKind(k)]),s.kind)+
+    options('Strength session focus','strength-focus',STRENGTH_FOCUSES.map(f=>[f,focusLabels[f]]),s.focus||'full').replace('<label>',`<label ${s.kind!=='Strength'?'hidden':''}>`)+
     `<label>Start time<input type="time" id="timeInput" required value="${s.time}"></label>`+
     options('Flexible window','span',[60,120,180,240].map(n=>[n,n/60+' h']),s.span)+
     options('Session estimate','minutes',[15,20,25,30,40,45].map(n=>[n,n+' min']),s.minutes)+
@@ -2120,7 +2285,8 @@ function applyEdit(action,id){
       const goal=kind==='Cardio'?'cardio':existing?.kind===kind&&existing.goal?existing.goal:
         resistance.includes(primary)?primary:resistance[0]||'strength';
       proposed.push({key,effective:state.date,day:+field('weekday'),kind,time:field('timeInput'),
-        minutes:+field('minutes'),span:+field('span'),template:'balanced',equipment:state.avatar.equipment,
+        minutes:+field('minutes'),span:+field('span'),template:'personalised',equipment:state.avatar.equipment,gymPreference:state.avatar.gymPreference||'mixed',
+        ...(kind==='Strength'?{focus:field('strength-focus')}:{}),
         cardioPreference:state.avatar.cardioPreference,experience:state.avatar.experience,goal,
         ...(kind!=='Cardio'&&resistance.length===2?{secondaryGoal:resistance.find(g=>g!==goal)}:{})});
     }
@@ -2129,6 +2295,7 @@ function applyEdit(action,id){
       error.hidden=false;error.textContent='Keep at least one of each workout type, up to four training dates, and only one of each type per date.';
       return;
     }
+    if(!hasBalancedStrength(proposed)){const error=document.querySelector('#routine-error');error.hidden=false;error.textContent='Keep a full-body session, or include upper/lower or push/pull/legs coverage across the week. You can rebuild the routine as a split in Training preferences.';return;}
     if(action==='remove'&&!confirm('Remove this weekly slot and its future moves? Saved visits will stay in History.'))return;
     state.slots=proposed.sort((a,b)=>a.day-b.day);
     state.serial=Math.max(state.serial,key);
@@ -2145,16 +2312,16 @@ function escapeText(text){
   return node.innerHTML;
 }
 function historyView(){
-  return `<section class="stack"><h1>History</h1><div>${game()?metric('Total XP',totalXP().toLocaleString('en-GB')):''}${programme()}</div>
+  return `<section class="stack"><div class="help-heading top-heading"><h1>History</h1>${helpButton('history')}</div><div>${game()?metric('Total XP',totalXP().toLocaleString('en-GB')):''}${programme()}</div>
     <h2>${state.history.length} saved visits</h2>
     <div>${[...state.history].reverse().map(r=>{
-      const line=`<span>${displayRecord(r.name)}<small>${format(r.date,{dateStyle:'medium'})}${r.time?" · "+r.time:""} · ${recordMinimum(r)} minimum${r.extras?' · '+r.extras+' optional':''}</small></span>
+      const line=`<span>${recordLabel(r)}<small>${format(r.date,{dateStyle:'medium'})}${r.time?" · "+r.time:""} · ${recordMinimum(r)} minimum${r.extras?' · '+r.extras+' optional':''}</small></span>
         ${game()?(recordXP(r)?'<strong class="mint">+'+recordXP(r)+' XP</strong>':'<small>Saved</small>'):''}`;
-      return r.items?`<details><summary>${line}</summary>${r.items.map(item=>'<p>'+escapeText(item)+'</p>').join('')}${r.loads?.length?'<h3>Recorded example loads</h3>'+r.loads.map(l=>'<p>'+escapeText(l.exercise)+' · '+escapeText(l.set)+' · '+l.kg+' kg</p>').join(''):''}</details>`:
+      return r.items?`<details><summary>${line}</summary>${r.items.map(item=>'<p>'+escapeText(item)+'</p>').join('')}${r.loads?.length?'<h3>Recorded loads</h3>'+r.loads.map(l=>'<p>'+escapeText(l.exercise)+' · '+escapeText(l.set)+' · '+l.kg+' kg</p>').join(''):''}</details>`:
         `<div class="metric">${line}</div>`;
     }).join('')}</div>
     ${focusHistory()}
-    ${game()?'<h2>Personal milestones</h2><div>'+BASELINE.map((stat,i)=>metric(stat.name,result(i).level?result(i).fmt(result(i).last)+" · "+result(i).level+"/5":"Set baseline")).join('')+'</div>':''}</section>`;
+    </section>`;
 }
 const nav=document.querySelector('nav');
 nav.innerHTML=NAV.map(([key,label,path])=>`<button data-action="${key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>${label}</button>`).join('');
@@ -2163,13 +2330,13 @@ function render(fresh=false){
   document.body.classList.toggle('setup-mode',page==='setup');
   document.body.classList.toggle('plain-mode',!game());
   const profileButton=document.querySelector(".profile");
-  if(who()===3&&state.avatar)profileButton.innerHTML=avatarArt(state.avatar.style,state.avatar.colour);
+  if(who()===3&&state.avatar)profileButton.innerHTML=avatarArt(state.avatar.style,state.avatar.colour,state.avatar.skinTone,state.avatar.hairStyle);
   else profileButton.textContent=person().name[0];
   for(const link of nav.children){
     if(link.dataset.action===(['workout','summary'].includes(page)?'today':page))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  main.innerHTML={setup:setupControls,today,workout,summary,history:historyView,plan:calendar}[page](fresh);
+  main.innerHTML={setup:setupControls,today,workout,summary,history:historyView,plan:calendar,friends:friendsView}[page](fresh);
   if(page==='workout')refreshWorkout();
   updateCloudStatus();
 }
@@ -2189,53 +2356,14 @@ function finish(silent=false){
   const checked=list.filter(t=>state.draft.checked.includes(t.id));
   // Retain the old visit-credit field for reading older saved demonstrations.
   const credit=!currentRecord();
-  state.history.push({id,date:state.date,time:state.time,name:sessionName(),count:checked.length,minutes:duration(),
+  state.history.push({id,date:state.date,time:state.time,name:sessionName(),count:checked.length,minutes:duration(),...(state.draft.session.focus?{focus:state.draft.session.focus}:{}),
     minimum:required,extras:checked.length-required,items:checked.map(t=>taskName(t)+' · '+t.sets),loads:loadRecords(checked),xp:credit?50:0});
+  state.history.sort((a,b)=>stamp(a.date,a.time??'00:00')-stamp(b.date,b.time??'00:00'));
+  let credited=false;for(const record of state.history.filter(r=>r.date===state.date)){if(record.minimum!==undefined)record.xp=credited?0:50;credited=true;}
   state.draft=null;
   if(state.pendingRoutine)applyProfileRoutine();
   stopTimer();
   if(!silent){save();navigate('summary',true)}
-}
-function setClock(minutes){
-  state.date=new Date(minutes*60000).toISOString().slice(0,10);
-  state.time=clock(minutes);
-}
-function changeClock(action){
-  if(state.draft)return;
-  const next=nextVisit();
-  if(action==='advance')setClock(startAt(next));
-  if(action==='before'){
-    const upcoming=sessions().find(s=>startAt(s)>now()+30);
-    setClock(startAt(upcoming)-30);
-  }
-  if(action==='expire')setClock(endAt(available()||next)+1);
-  if(action==='hour')setClock(now()+60);
-  if(action==='day')setClock(now()+1440);
-  if(action==='miss'){
-    setClock(startAt(sessions().find(s=>startAt(s)>=now()+7*1440)));
-    state.since=state.date;
-  }
-  if(action==='rest'){
-    const dates=sessions().map(s=>s.date);
-    let d=shift(state.date,1);
-    while(dates.includes(d))d=shift(d,1);
-    setClock(stamp(d,'12:00'));
-  }
-  if(action==='block'){
-    if(!confirm('Add fictional visits through the end of the next unfinished block?'))return;
-    const count=GOAL-dailyRecords().length%GOAL;
-    for(let i=0;i<count;i++){
-      const s=currentRecord()?sessions().find(s=>s.date>state.date&&startAt(s)>now()):available()||nextVisit();
-      if(!s)break;
-      if(startAt(s)>now())setClock(startAt(s));
-      state.draft={session:s,brief:returning(),checked:[],swapped:[]};
-      state.draft.checked=minimumTasks().map(t=>t.id);
-      finish(true);
-    }
-  }
-  weekOffset=0;
-  save();
-  navigate(action==='block'?'summary':'today',action==='block');
 }
 sheet.addEventListener('click',event=>{
   if(event.target===sheet&&event.clientY<sheet.getBoundingClientRect().top)sheet.close();
@@ -2245,21 +2373,10 @@ async function dispatch(target){
   if(target.dataset.action.startsWith('auth-'))return handleAuthAction(target.dataset.action);
   if(page==='auth')return;
   if(stale())return;
+  applyLiveClock(state);
   if(!target.isConnected)return;
   if(page==='setup'&&!target.dataset.action.startsWith('setup-'))return;
   if(!state.setupDone&&!target.dataset.action.startsWith('setup-'))return;
-  const test=target.dataset.action.match(/^(test|below)([012])$/);
-  if(test){
-    const i=Number(test[2]),t=result(i);
-    if(!game()||t.full||t.level===5||!sheet.open)return;
-    state.runs??=Array.from({length:4},()=>['','','']);
-    while(state.runs.length<4)state.runs.push(['','','']);
-    state.runs[who()][i]+=test[1]==='test'?'h':'b';
-    save();render();popup('info'+i);
-    if(result(i).level>t.level)sheet.querySelector('.ladder').classList.add('reward');
-    (sheet.querySelector('.trial')||sheet.querySelector('.close')).focus({preventScroll:true});
-    return;
-  }
   handle(target);
 }
 document.addEventListener('click',event=>{
@@ -2271,7 +2388,9 @@ document.addEventListener('click',event=>{
 function handle(target){
   const [action,id,value]=target.dataset.action.split(':');
   if(action.startsWith('setup-'))return handleSetup(action,id,value);
+  if(action.startsWith('friends-'))return friendAction(action,id);
   if(action==='configure')return beginSetup(true);
+  if(action==='configure-training')return beginSetup(true,3);
   if(action==='tracker'&&['Strength','Cardio'].includes(id))return workoutPreview(id);
   if(action==='fitness')return workoutPreview('Cardio');
   if(action==='focus-preview')return focusPreview();
@@ -2283,23 +2402,24 @@ function handle(target){
   if(!state.draft){
     if(action==='routine')return routine();
     if(action==='balanced-plan'){
-      if(!confirm('Replace upcoming windows with the balanced example plan based on your profile? Saved results remain.'))return;
+      if(!confirm('Replace upcoming windows with the balanced plan based on your profile? Saved results remain.'))return;
       applyProfileRoutine();sheet.close();save();navigate('plan');return;
     }
     if(action==='edit')return edit(+id);
     if(action==='move')return move(id);
     if(['apply','remove','reschedule'].includes(action))return applyEdit(action,id);
   }
-  if(action==='reset'&&!confirm(cloud?'Reset the fictional profile and progress in your signed-in account across all devices?':'Reset this local demonstration, including the avatar, visit log and focus activities?'))return;
+  if(action==='reset'&&!confirm(cloud?'Reset the player profile and progress in your signed-in account across all devices?':'Reset this device’s progress, including the avatar, visit log and focus activities?'))return;
   if(sheet.open)sheet.close();
   switch(action){
     case 'week':weekOffset=+id;navigate('plan');break;
     case 'plan':weekOffset=0;navigate('plan');break;
     case 'today':case 'history':case 'summary':navigate(action);break;
+    case 'friends':navigate('friends');if(cloud)loadFriends();break;
     case 'start':
       if(!state.draft){
         const session=sessions().find(s=>s.id===id);
-        if(!session||startAt(session)>now())return;
+        if(!session||session.date>state.date)return;
         state.draft={session,brief:returning(),checked:[],swapped:[]};
         save();
       }
@@ -2309,12 +2429,141 @@ function handle(target){
     case 'timer-reset':stopTimer();timerTick();break;
     case 'finish':finish();break;
     case 'game':case 'plain':state.mode=action;save();render();break;
-    case 'advance':case 'before':case 'hour':case 'day':case 'expire':case 'rest':case 'miss':case 'block':
-      changeClock(action);break;
     case 'reset':
       state=newState();stopTimer();save();beginSetup();break;
   }
 }
+// Shared data is a separate, opt-in projection of activity progress. No private log is exposed.
+let friendsSession=null,friendsData=null,friendsBusy=false,friendsMessage='',friendsEpoch=0;
+function socialStats(data,date=localWallClock().date){
+  const week=monday(date),datesByKind=Object.fromEntries(TRACKERS.map(kind=>[kind,trackerDates(kind,data)]));
+  const targets=targetsFor(data.pendingRoutine?proposedRoutine(data.avatar):data.slots,data.focus[data.person??0].target);
+  const levels=TRACKERS.map(kind=>{
+    const days=datesByKind[kind],level=rankForDays(days.length+(data.rankCredit?.[kind]||0));
+    if(level!==5)return level;
+    const met=start=>days.filter(d=>d>=start&&d<shift(start,7)&&d<=date).length>=targets[kind];
+    const latest=met(week)?week:shift(week,-7);
+    return Array.from({length:4},(_,i)=>met(shift(latest,-7*i))).filter(Boolean).length>=3?5:4;
+  });
+  const activityDates=new Set(Object.values(datesByKind).flat().filter(d=>d<=date));
+  const activeWeek=start=>[...activityDates].filter(d=>d>=start&&d<shift(start,7)).length>=2;
+  let cursor=activeWeek(week)?week:shift(week,-7),streak=0;
+  while(activeWeek(cursor)){streak++;cursor=shift(cursor,-7);}
+  const weeklyXP=TRACKERS.reduce((sum,kind)=>sum+datesByKind[kind].filter(d=>d>=week&&d<=date).length*XP_PER_DAY,0);
+  return {name:data.avatar.name,levels,xp:TRACKERS.reduce((sum,kind)=>sum+(datesByKind[kind].length+(data.rankCredit?.[kind]||0))*XP_PER_DAY,0),weeklyXP,week,streak};
+}
+const socialRef=uid=>authServices.doc(authServices.db,'friendStats',uid);
+const linkRef=(uid,peer)=>authServices.doc(authServices.db,'friendLinks',uid,'peers',peer);
+const friendCodeOK=code=>typeof code==='string'&&/^[A-Za-z0-9_-]{20,128}$/.test(code);
+function clearFriends(){friendsEpoch++;friendsSession=null;friendsData=null;friendsBusy=false;friendsMessage='';}
+function setFriendsMessage(text){friendsMessage=text;if(page==='friends'&&state.setupDone)render();}
+async function updateSharedStats(session){
+  if(!session||session!==cloud||!session.confirmed||!authServices)return;
+  try{
+    const data=parseProgress(session.confirmed);if(!data)return;
+    const ref=socialRef(session.user.uid),revision=session.revision,stats=data.setupDone?socialStats(data):null;
+    await authServices.runTransaction(authServices.db,async transaction=>{
+      const saved=await transaction.get(ref);
+      if(!saved.exists()||saved.data().revision>revision)return;
+      if(!stats){transaction.delete(ref);return;}
+      const previous=saved.data();
+      if(previous.revision===revision&&Object.keys(stats).every(key=>JSON.stringify(previous[key])===JSON.stringify(stats[key])))return;
+      transaction.set(ref,{...stats,revision,updatedAt:authServices.serverTimestamp()});
+    });
+  }catch{/* Private progress still saves when an optional shared projection is unavailable. */}
+}
+async function loadFriends(quiet=false){
+  const session=cloud;if(!session||!authServices)return;
+  const epoch=++friendsEpoch;friendsSession=session;friendsBusy=true;
+  if(!quiet){friendsMessage='';friendsData=null;if(page==='friends')render();}
+  try{
+    const uid=session.user.uid;
+    const own=await authServices.getDocFromServer(socialRef(uid));
+    const links=await authServices.getDocs(authServices.collection(authServices.db,'friendLinks',uid,'peers'));
+    const rows=await Promise.all(links.docs.map(async row=>{
+      const link=row.data(),peer=row.id;let stats=null;
+      if(link.status==='accepted')try{const result=await authServices.getDocFromServer(socialRef(peer));if(result.exists())stats=result.data();}catch{}
+      return {peer,status:link.status,requester:link.requester,stats};
+    }));
+    if(epoch!==friendsEpoch||session!==cloud)return;
+    const next={enabled:own.exists(),name:own.exists()?own.data().name:null,rows};
+    const changed=JSON.stringify(next)!==JSON.stringify(friendsData);friendsData=next;friendsBusy=false;
+    if(own.exists()&&!quiet)updateSharedStats(session);
+    if(page==='friends'&&(!quiet||changed)&&!document.activeElement.matches('input')&&!helpDialog.open)render();
+  }catch{if(epoch===friendsEpoch&&session===cloud){friendsBusy=false;if(!quiet)setFriendsMessage('Friends could not load. Check your connection and try again.');}}
+}
+function socialCard(stats,label='',own=false){
+  const week=monday(state.date),weekly=stats.week===week?stats.weeklyXP:0;
+  return `<article class="friend-card ${own?'self-card':''}"><div class="friend-card-head"><span class="friend-initial" aria-hidden="true">${escapeText(stats.name.slice(0,1).toUpperCase())}</span><div><b>${escapeText(stats.name)}</b><small>${label||'Friend'}</small></div><strong>${weekly.toLocaleString('en-GB')}<small>XP this week</small></strong></div><div class="friend-levels">${TRACKERS.map((kind,i)=>`<div><small>${kind}</small><b>Lv ${stats.levels[i]}</b></div>`).join('')}</div><div class="friend-totals"><span>${stats.xp.toLocaleString('en-GB')} total XP</span><span>${stats.streak} week${stats.streak===1?'':'s'} streak</span></div></article>`;
+}
+function friendsView(){
+  const self=socialStats(state,state.date),header=`<div class="help-heading top-heading"><h1>Friends</h1>${helpButton('friends')}</div>`;
+  if(!cloud)return `<section class="stack friends">${header}${socialCard(self,'Your player',true)}<div class="friend-empty"><h2>Train together</h2><p>Sign in to add friends and compare weekly XP, tracker levels and consistency streaks.</p>${cloudAllowed?primary('Sign in or create account','auth-open'):'<small>Open the signed-in version to connect with other players.</small>'}</div></section>`;
+  if(friendsSession!==cloud||friendsBusy&&!friendsData)return `<section class="stack friends">${header}${socialCard(self,'Your player',true)}<p role="status">Loading friends…</p></section>`;
+  if(!friendsData)return `<section class="stack friends">${header}${socialCard(self,'Your player',true)}<p role="status">${escapeText(friendsMessage||'Check your connection.')}</p>${button('Retry','friends-refresh')}</section>`;
+  const {enabled,rows}=friendsData,accepted=rows.filter(row=>row.status==='accepted'&&row.stats).sort((a,b)=>(b.stats.week===self.week?b.stats.weeklyXP:0)-(a.stats.week===self.week?a.stats.weeklyXP:0)||b.stats.xp-a.stats.xp);
+  const pending=rows.filter(row=>row.status!=='accepted');
+  const ranked=[{peer:cloud.user.uid,stats:self},...accepted].sort((a,b)=>(b.stats.week===self.week?b.stats.weeklyXP:0)-(a.stats.week===self.week?a.stats.weeklyXP:0)||b.stats.xp-a.stats.xp);
+  const rank=peer=>ranked.findIndex(row=>row.peer===peer)+1;
+  return `<section class="stack friends">${header}${friendsMessage?`<p class="friend-message" role="status">${escapeText(friendsMessage)}</p>`:''}${socialCard(self,enabled?'You · #'+rank(cloud.user.uid)+' this week':'Your player',true)}
+  ${enabled?`<details class="friend-invite" ${accepted.length?'':'open'}><summary>Invite or add a friend</summary><h2>Your friend code</h2><div class="friend-code"><input id="my-friend-code" aria-label="Your friend code" readonly value="${escapeText(cloud.user.uid)}">${button('Copy','friends-copy')}</div><label>Add a friend<input id="friend-code" maxlength="128" placeholder="Paste their friend code" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${primary('Send request','friends-send')}</details>
+  ${pending.length?`<div><h2>Requests</h2>${pending.map(row=>`<div class="friend-request"><span><b>${row.status==='incoming'?escapeText(row.requester):'Request sent'}</b><small>${row.status==='incoming'?'Wants to connect':'Awaiting acceptance'}</small></span><div>${row.status==='incoming'?button('Accept','friends-accept:'+row.peer,'selected'):''}${button(row.status==='incoming'?'Decline':'Cancel','friends-remove:'+row.peer)}</div></div>`).join('')}</div>`:''}
+  <div class="help-heading"><h2>This week</h2>${button('Refresh','friends-refresh')}</div><small>Weekly XP leaderboard · one credit per tracker per day</small>${accepted.length?accepted.map(row=>`${socialCard(row.stats,'#'+rank(row.peer)+' this week')}<button class="friend-remove" data-action="friends-remove:${row.peer}">Remove friend</button>`).join(''):'<div class="friend-empty"><h2>No friends yet</h2><p>Share your code with someone or enter theirs.</p></div>'}
+  ${rows.filter(row=>row.status==='accepted'&&!row.stats).map(row=>`<div class="friend-request"><span>Friend unavailable</span>${button('Remove','friends-remove:'+row.peer)}</div>`).join('')}<button class="friend-remove" data-action="friends-disable">Stop sharing stats</button>`:`<div class="friend-empty"><h2>Connect with friends</h2><p>Enable sharing to send and accept private friend requests. Friends see only your display name, levels, XP and weekly streak.</p>${primary('Enable friends','friends-enable')}</div>`}</section>`;
+}
+async function friendAction(action,peer){
+  const session=cloud;if(!session||!authServices||friendsBusy)return;
+  const uid=session.user.uid;
+  if(action==='friends-refresh')return loadFriends();
+  if(action==='friends-copy'){
+    const input=document.getElementById('my-friend-code');input.select();
+    try{await navigator.clipboard.writeText(uid);setFriendsMessage('Friend code copied.');}catch{setFriendsMessage('Select and copy the code to share it.');}return;
+  }
+  const code=document.getElementById('friend-code')?.value.trim();
+  if(action==='friends-send'&&(!friendCodeOK(code)||code===uid)){setFriendsMessage('Enter a different player’s valid friend code.');return;}
+  if(action==='friends-remove'&&!confirm('Remove this connection or request?'))return;
+  if(action==='friends-disable'&&!confirm('Stop sharing your activity stats with all friends?'))return;
+  friendsBusy=true;friendsMessage='';if(page==='friends')render();
+  try{
+    if(action==='friends-enable'){
+      if(session.pending!==null)await flushCloud(session);
+      if(!session.confirmed||session.pending!==null)throw Error('Save progress first');
+      const stats=socialStats(parseProgress(session.confirmed));
+      await authServices.setDoc(socialRef(uid),{...stats,revision:session.revision,updatedAt:authServices.serverTimestamp()});
+    }else if(action==='friends-disable'){
+      await authServices.deleteDoc(socialRef(uid));
+      // Removal of the projection immediately revokes shared stats. Remove connections separately.
+      for(const row of friendsData?.rows||[]){const batch=authServices.writeBatch(authServices.db);batch.delete(linkRef(uid,row.peer));batch.delete(linkRef(row.peer,uid));await batch.commit();}
+    }else{
+      const other=action==='friends-send'?code:peer;
+      if(!friendCodeOK(other)||other===uid)throw Error('Invalid code');
+      const batch=authServices.writeBatch(authServices.db);
+      if(action==='friends-send'){
+        batch.set(linkRef(uid,other),{status:'outgoing',requester:friendsData.name});batch.set(linkRef(other,uid),{status:'incoming',requester:friendsData.name});
+      }else if(action==='friends-accept'){
+        const row=friendsData?.rows.find(row=>row.peer===other&&row.status==='incoming');if(!row)throw Error('Missing request');
+        batch.set(linkRef(uid,other),{status:'accepted',requester:row.requester});batch.set(linkRef(other,uid),{status:'accepted',requester:row.requester});
+      }else if(action==='friends-remove'){batch.delete(linkRef(uid,other));batch.delete(linkRef(other,uid));}
+      else return;
+      await batch.commit();
+    }
+    if(session===cloud)await loadFriends();
+  }catch{if(session===cloud){friendsBusy=false;setFriendsMessage(action==='friends-send'?'Could not send request. Check the code, whether the player has enabled friends, and any existing request.':'Could not update friends. Refresh and try again.');}}
+}
+
+function refreshLiveView(){
+  if(page==='auth')return;
+  const previous=state.date+' '+state.time,oldDate=state.date;
+  applyLiveClock(state);
+  if(previous===state.date+' '+state.time)return;
+  if(state.date!==oldDate){if(cloud)updateSharedStats(cloud);const dateLabel=document.getElementById('workout-date');if(dateLabel)dateLabel.textContent=short(state.date);}
+  if(!sheet.open&&!helpDialog.open&&['today','plan','history'].includes(page))render();
+  if(page==='friends'&&state.date!==oldDate&&!document.activeElement.matches('input'))render();
+}
+setInterval(refreshLiveView,15000);
+setInterval(()=>{if(page==='friends'&&cloud&&friendsData?.enabled&&!friendsBusy&&!helpDialog.open&&!document.querySelector('.friend-invite[open]')&&document.visibilityState==='visible')loadFriends(true);},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveView();});
+window.addEventListener('focus',refreshLiveView);
 if(cloudAllowed)bootAuth();else if(localRead(guestKey)==='yes')enterLocalDemo();else showAuth('unavailable');
 </script>
 </body>
