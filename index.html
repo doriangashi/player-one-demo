@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Player One · Level progress · 0.15</title>
+<title>Player One · XP and progression · 0.16</title>
 
 <style>
 :root{
@@ -328,6 +328,14 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .tracker-rank{display:grid;justify-items:end;gap:4px;flex:none;text-align:right}
 .tracker-next{font-size:11px;color:var(--tone);font-weight:700;line-height:1.15;white-space:nowrap}
 .preview-level{margin:0;color:var(--preview-tone);font-size:13px;font-weight:650}
+.goal-summary .xp-total{color:var(--mint);font-weight:750;font-size:15px}
+.progression-overview{display:grid;gap:8px}
+.progression-overview .metric{min-height:46px;padding:8px 0}
+.progression-overview .metric span{color:var(--muted)}
+.progression-overview .metric strong{color:var(--mint)}
+.progression-overview .ladder-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.progression-overview .ladder-row span{color:var(--muted)}
+.progression-feedback{font-size:15px;font-weight:700;color:var(--mint)}
 .avatar-art.avatar-blue::before{background:#72cbe1}
 .avatar-art.avatar-blue{background:#173744;border-color:#437887}
 .avatar-art.avatar-violet::before{background:#baa7f1}
@@ -453,6 +461,7 @@ const validId=id=>typeof id==='string'&&/^20\d\d-\d\d-\d\d-[1-9]\d*$/.test(id)&&
 function valid(d){
   if(d?.version!==13||!validFocus(d.focus,d.date)||typeof d.setupDone!=='boolean'||(d.setupDone&&(!d.avatar||d.person!==3))||(d.pendingRoutine!==undefined&&typeof d.pendingRoutine!=='boolean')||(d.avatar!==undefined&&!validAvatar(d.avatar))||!validDate(d.date)||!timeOK(d.time)||!validDate(d.since)||d.since>d.date||
      !['game','plain'].includes(d.mode)||![0,1,2,3].includes(d.person??0)||(d.person===3&&!d.avatar))return false;
+  if(d.rankCredit!==undefined&&(!d.rankCredit||Object.keys(d.rankCredit).length!==3||!TRACKERS.every(kind=>Number.isInteger(d.rankCredit[kind])&&d.rankCredit[kind]>=0&&d.rankCredit[kind]<=32)))return false;
   if(d.runs!==undefined&&(!Array.isArray(d.runs)||![3,4].includes(d.runs.length)||!d.runs.every(row=>Array.isArray(row)&&row.length===3&&row.every(x=>typeof x==='string'&&/^[hb]{0,60}$/.test(x)))))return false;
   if(!Array.isArray(d.slots)||d.slots.length<2||d.slots.length>8||!Number.isInteger(d.serial)||
      !d.slots.every(s=>validSlot(s)&&s.key<=d.serial)||new Set(d.slots.map(s=>s.key)).size!==d.slots.length||
@@ -526,17 +535,21 @@ function focusCredit(){
 function focusIcon(){
   return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
 }
-function tracker({type,title,subtitle,days,action,status,iconMarkup,progress}){
-  const level=trainingLevel(days),next=nextLevelLabel(days);
-  const valueMarkup=game()?`<span class="tracker-rank"><strong class="tracker-value"><span class="lv">Lv </span>${level}<span>/5</span></strong><span class="tracker-next">${next}</span></span>`:'';
+function tracker({type,title,subtitle,kind,action,status,iconMarkup,progress}){
+  const rank=trackerRank(kind);
+  const valueMarkup=game()?`<span class="tracker-rank"><strong class="tracker-value"><span class="lv">Lv </span>${rank.activeLevel}<span>/5</span></strong><span class="tracker-next">${nextLevelLabel(rank)}</span></span>`:'';
   const rail=game()?`<div class="tracker-rail" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,progress))}%"></i></div>`:'';
-  return `<button class="tracker ${type}" data-action="${action}" aria-label="${title}, ${subtitle}, ${game()?'Level '+level+' of 5, '+nextLevelCopy(days)+', ':''}${status}">
+  return `<button class="tracker ${type}" data-action="${action}" aria-label="${title}, ${subtitle}, ${game()?'Level '+rank.activeLevel+' of 5, '+nextLevelCopy(rank)+', ':''}${status}">
     <span class="tracker-heading"><span class="tracker-icon">${iconMarkup}</span>
     <span class="tracker-name"><b>${title}</b><small>${subtitle}</small></span>${valueMarkup}</span>
     ${rail}<span class="tracker-status"><span>${status}</span><span class="chevron" aria-hidden="true">›</span></span></button>`;
 }
-// Daily credit comes from one saved minimum per simulated date.
-const LEVEL_DAYS=3;
+// XP comes from distinct credited dates per tracker. Rank thresholds are cumulative.
+const TRACKERS=['Strength','Cardio','Focus'];
+const XP_PER_DAY=50;
+const LEVEL_THRESHOLDS=[0,2,8,20,44];
+const MAINTENANCE_WEEKS=3;
+const MAINTENANCE_WINDOW=4;
 const trainingGroup=kind=>kind==='Cardio'?'Cardio':'Strength';
 const displayKind=kind=>kind==='Endurance'?'Strength · endurance':kind;
 const displayRecord=name=>name.startsWith('Endurance')?name.replace('Endurance','Strength · endurance'):name;
@@ -549,32 +562,82 @@ function dailyRecords(records=state.history){
 }
 function recordKind(r){return r.name.startsWith('Cardio')?'Cardio':'Strength';}
 function kindRecords(kind){return dailyRecords(state.history.filter(r=>recordKind(r)===kind));}
-function trainingDays(kind){return kindRecords(kind).length;}
 function goalDayCount(slots=goalSlots()){return new Set(slots.map(s=>s.day)).size;}
 function completedKindToday(kind){return kindRecords(kind).some(r=>r.date===state.date);}
-function trainingLevel(days){return Math.min(5,1+Math.floor(days/LEVEL_DAYS));}
-function nextLevelPercent(days){
-  return trainingLevel(days)===5?100:Math.round(100*(days%LEVEL_DAYS)/LEVEL_DAYS);
+function rankForDays(days){return LEVEL_THRESHOLDS.filter(threshold=>days>=threshold).length;}
+function trackerDates(kind,data=state){
+  const records=kind==='Focus'?data.focus[data.person??0].logs:data.history.filter(r=>recordKind(r)===kind);
+  return [...new Set(records.map(record=>record.date))];
 }
-function nextLevelLabel(days){
-  const level=trainingLevel(days);
-  return level===5?'Max level':nextLevelPercent(days)+'% to Lv '+(level+1);
+// Carry forward the earned rank and fractional progress from the previous curve.
+function carriedRankCredit(days){
+  const oldLevel=Math.min(5,1+Math.floor(days/3));
+  const floor=LEVEL_THRESHOLDS[oldLevel-1];
+  const oldShare=oldLevel===5?0:(days%3)/3;
+  const equivalent=oldLevel===5?floor:floor+Math.floor(oldShare*(LEVEL_THRESHOLDS[oldLevel]-floor));
+  return Math.max(0,equivalent-days);
 }
-function nextLevelCopy(days){
-  const level=trainingLevel(days);
-  if(level===5)return 'Level 5 reached · 100% complete';
-  const earned=days%LEVEL_DAYS,remaining=LEVEL_DAYS-earned;
-  return nextLevelPercent(days)+'% towards Level '+(level+1)+' · '+earned+'/'+LEVEL_DAYS+' goal days · '+remaining+' more '+(remaining===1?'day':'days');
+function maintenanceFor(kind,dates=trackerDates(kind)){
+  const target=targetsFor(goalSlots(),focusProfile().target)[kind];
+  const current=weekStart();
+  const metWeek=start=>dates.filter(date=>date>=start&&date<shift(start,7)).length>=Math.max(1,target);
+  // Count the current week only once its goal is met, so a partial week never replaces a completed week.
+  const latest=metWeek(current)?current:shift(current,-7);
+  const weeks=Array.from({length:MAINTENANCE_WINDOW},(_,i)=>metWeek(shift(latest,-7*i)));
+  const met=weeks.filter(Boolean).length;
+  return {met,target,active:met>=MAINTENANCE_WEEKS};
 }
-function previewLevel(days){
-  return game()?`<p class="preview-level">Level ${trainingLevel(days)} · ${nextLevelCopy(days)}</p>`:'';
+function trackerRank(kind){
+  const dates=trackerDates(kind),carry=state.rankCredit[kind],days=dates.length+carry;
+  const earnedLevel=rankForDays(days);
+  if(earnedLevel===5){
+    const renewal=maintenanceFor(kind,dates);
+    return {kind,days,carry,xp:days*XP_PER_DAY,earnedLevel,activeLevel:renewal.active?5:4,renewal,
+      percent:Math.min(100,Math.round(100*renewal.met/MAINTENANCE_WEEKS))};
+  }
+  const earned=days-LEVEL_THRESHOLDS[earnedLevel-1],needed=LEVEL_THRESHOLDS[earnedLevel]-LEVEL_THRESHOLDS[earnedLevel-1];
+  return {kind,days,carry,xp:days*XP_PER_DAY,earnedLevel,activeLevel:earnedLevel,earned,needed,
+    percent:Math.round(100*earned/needed),remaining:needed-earned};
+}
+function nextLevelLabel(rank){
+  if(rank.earnedLevel===5)return rank.renewal.active?'Lv 5 active':rank.percent+'% renew Lv 5';
+  return rank.percent+'% to Lv '+(rank.earnedLevel+1);
+}
+function nextLevelCopy(rank){
+  if(rank.earnedLevel===5){
+    const {met,active}=rank.renewal;
+    return active?'Level 5 active · '+met+'/4 recent weeks met':'Level 5 earned · '+met+'/'+MAINTENANCE_WEEKS+' target weeks met · '+(MAINTENANCE_WEEKS-met)+' more to reactivate';
+  }
+  return rank.percent+'% towards Level '+(rank.earnedLevel+1)+' · '+rank.earned+'/'+rank.needed+' goal days · '+rank.remaining+' more '+(rank.remaining===1?'day':'days');
+}
+function levelDetails(kind){
+  const rank=trackerRank(kind);
+  return `${nextLevelCopy(rank)} · ${rank.xp.toLocaleString('en-GB')} XP`;
+}
+function previewLevel(kind){
+  if(!game())return '';
+  const rank=trackerRank(kind);
+  return `<p class="preview-level">Level ${rank.activeLevel} · ${levelDetails(kind)}</p>${rank.earnedLevel===5?'<small>Keep your personal weekly goal in at least 3 of the last 4 completed weeks (including this week once met). Earned XP is retained.</small>':''}`;
 }
 function rankDetails(kind){
-  const days=trainingDays(kind);
-  return `<section class="rank-detail"><div class="metric"><span>Training level</span><strong>${trainingLevel(days)} / 5</strong></div>
-    <p class="smallprint">${nextLevelCopy(days)}. Each tracker earns one credit per date. Overall activity XP is awarded once per day.</p>
+  const rank=trackerRank(kind);
+  return `<section class="rank-detail"><div class="metric"><span>Training level</span><strong>${rank.activeLevel} / 5</strong></div>
+    <p class="smallprint">${levelDetails(kind)}. ${XP_PER_DAY} XP per credited tracker date. Extra sets and repeated sessions on the same date add no further XP.</p>
+    ${rank.earnedLevel===5?'<small>Level 5 stays active when at least three of the four recent weekly targets are met. Your earned level and XP stay saved.</small>':''}
+    ${rank.carry?'<small>Includes '+rank.carry*XP_PER_DAY+' carried-over rank XP from the previous prototype.</small>':''}
     <small>Measured performance milestones appear below.</small></section>`;
 }
+function progressionOverview(){
+  const carry=TRACKERS.reduce((sum,kind)=>sum+state.rankCredit[kind]*XP_PER_DAY,0);
+  return `<section class="progression-overview">${metric('Total XP',totalXP().toLocaleString('en-GB'))}
+    ${TRACKERS.map(kind=>{const rank=trackerRank(kind);return metric(kind+' · Lv '+rank.activeLevel,rank.xp.toLocaleString('en-GB')+' XP');}).join('')}
+    <p>Earn 50 XP for the first saved minimum in each tracker every date. Combined days can earn up to 150 XP. Extra exercises and duplicate activities do not add XP.</p>
+    ${carry?'<small>Includes '+carry.toLocaleString('en-GB')+' XP carried over to preserve your previous level progress.</small>':''}
+    <details><summary>Level milestones</summary>${LEVEL_THRESHOLDS.map((days,i)=>`<div class="ladder-row"><b>Level ${i+1}</b><span>${days} goal days · ${(days*XP_PER_DAY).toLocaleString('en-GB')} XP</span></div>`).join('')}
+    <p>Level 5 stays active when you meet your own weekly goal in 3 of the last 4 completed weeks. This week counts as soon as its goal is met. A pause keeps your earned XP and rank achievement. Return to regular practice to reactivate the level.</p><p>These levels track activity habits. Physical performance and wellbeing outcomes are separate.</p></details></section>`;
+}
+function recordXP(record){return kindRecords(recordKind(record)).some(r=>r.id===record.id)?XP_PER_DAY:0;}
+
 function minimumTasks(list=tasks()){return list.filter(t=>t.required);}
 function minimumDone(list=tasks()){
   return minimumTasks(list).filter(t=>state.draft?.checked.includes(t.id)).length;
@@ -604,20 +667,20 @@ function dailyCard(kind){
   return {done:0,total:0,status:future?'Next · '+short(future.date)+' '+future.time:'No goal scheduled today'};
 }
 function activityTracker(kind){
-  const card=dailyCard(kind),days=trainingDays(kind);
+  const card=dailyCard(kind);
   const goal=weeklyProgress().find(g=>g.kind===kind);
   const target=goal.target,count=goal.done;
   const weekly=target?'Week '+count+'/'+target:'No weekly goal';
   const subtitle=card.total?weekly+' · Today '+card.done+'/'+card.total:weekly;
   return tracker({type:kind==='Strength'?'strength':'fitness',title:kind==='Strength'?'Health & strength':'Cardio',
-    subtitle,days,action:'tracker:'+kind,status:target&&count>=target?'Weekly minimum met':card.status,
+    subtitle,kind,action:'tracker:'+kind,status:target&&count>=target?'Weekly minimum met':card.status,
     iconMarkup:icon(kind==='Strength'?0:1),progress:target?100*Math.min(count,target)/target:0});
 }
 function workoutTrackers(){
   const focus=focusProfile();
   return '<div class="tracker-stack">'+activityTracker('Strength')+activityTracker('Cardio')+tracker({
     type:'focus',title:'Focus & wellbeing',subtitle:'Week '+focusCredit()+'/'+focus.target+' practice days',
-    days:focusDays(focus.logs),progress:100*focusCredit()/focus.target,action:'focus-preview',
+    kind:'Focus',progress:100*focusCredit()/focus.target,action:'focus-preview',
     status:focus.logs.some(log=>log.date===state.date)?'Today’s practice saved':focusDays()>=focus.target?(weeklyGoalsMet()===3?'All three goals met':'Focus goal reached'):state.avatar?'Preferred · '+selectedFocus(state.avatar).title:focusDays()+' of '+focus.target+' days · Log an activity',iconMarkup:focusIcon()
   })+'</div>';
 }
@@ -629,7 +692,7 @@ function dayMarks(){
     return `<span>${weekdays[i].slice(0,3)}<i class="${complete?'complete':''} ${date===state.date?'current-day':''}" aria-label="${complete?'Logged':'Open'}">${complete?'✓':'·'}</i></span>`;
   }).join('')+'</div>';
 }
-function focusSheet(){
+function focusSheet(feedback=''){
   const current=focusProfile(),logs=focusWeek(),days=focusDays(logs),credit=focusCredit();
   const preferred=state.avatar?.focusPreference;
   const activities=[...focusActivities].sort((a,b)=>Number(b.id===preferred)-Number(a.id===preferred)).map(a=>{
@@ -644,7 +707,7 @@ function focusSheet(){
   showSheet('Focus & wellbeing',`<section class="focus-detail">
     <div><small>WEEK OF ${short(weekStart())}</small><strong class="big">${credit} / ${current.target} days</strong>
       <small>${days>=current.target?(weeklyGoalsMet()===3?'All three weekly goals met.':'Focus goal reached.'):'Choose one activity on each practice day.'}</small>
-      ${game()?'<small>Practice level '+trainingLevel(focusDays(current.logs))+'/5 · '+nextLevelCopy(focusDays(current.logs))+'</small>':''}</div>
+      ${game()?'<small>Practice level '+trackerRank('Focus').activeLevel+'/5 · '+levelDetails('Focus')+'</small>':''}${feedback?'<p class="progression-feedback" role="status">'+feedback+'</p>':''}</div>
     ${game()?`<div class="tracker-rail"><i style="width:${100*credit/current.target}%"></i></div>`:''}
     ${dayMarks()}
     <p class="focus-note">Fictional practice log · one credit per day. The count tracks habits, not mental health.</p>
@@ -656,7 +719,7 @@ function focusSheet(){
     <p>These sample logs support habit awareness. If practising a relaxation activity feels uncomfortable, stop. For individual mental health or heat-exposure questions, seek qualified guidance.</p></details></section>`);
 }
 function changeFocus(action,id){
-  const profile=focusProfile();
+  const profile=focusProfile(),before=trackerRank('Focus');
   if(action==='focus-target'){
     const target=Number(id);
     if(![1,3,5].includes(target))return;
@@ -671,8 +734,10 @@ function changeFocus(action,id){
       profile.logs.push({date:state.date,activity:id});
     }
   }
+  const after=trackerRank('Focus');
+  const feedback=game()&&after.xp>before.xp?'+50 XP'+(after.earnedLevel>before.earnedLevel?' · Level '+after.earnedLevel+' unlocked':after.activeLevel>before.activeLevel?' · Level 5 reactivated':''):'';
   const scroll=sheet.scrollTop;
-  save();render();focusSheet();sheet.scrollTop=scroll;
+  save();render();focusSheet(feedback);sheet.scrollTop=scroll;
   sheet.querySelector(`[data-action="${action}:${id}"]`)?.focus({preventScroll:true});
 }
 function focusHistory(){
@@ -680,7 +745,7 @@ function focusHistory(){
   const weeks=[...new Set(logs.map(log=>monday(log.date)))].sort().reverse();
   return `<h2>Focus practice</h2><div>${weeks.length?weeks.map(week=>{
     const list=focusWeek(week);
-    return `<details><summary>${short(week)} · ${focusDays(list)} practice days</summary>${list.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<p>${short(l.date)} · ${focusActivities.find(a=>a.id===l.activity).title}</p>`).join('')}</details>`;
+    return `<details><summary>${short(week)} · ${focusDays(list)} practice days${game()?' · '+focusDays(list)*XP_PER_DAY+' XP':''}</summary>${list.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<p>${short(l.date)} · ${focusActivities.find(a=>a.id===l.activity).title}</p>`).join('')}</details>`;
   }).join(''):'<p>No focus activities logged yet.</p>'}</div>`;
 }
 
@@ -1025,10 +1090,17 @@ function movementRationale(kind){
 function newState(){
   const slots=proposedRoutine(defaults()).map((s,i)=>({...s,key:i+1,template:'balanced'}));
   return {version:13,setupDone:false,mode:'game',date:INITIAL_DATE,time:'18:00',since:INITIAL_DATE,
-    draft:null,history:[],slots,serial:slots.length,moves:[],focus:freshFocus()};
+    draft:null,history:[],slots,serial:slots.length,moves:[],focus:freshFocus(),rankCredit:{Strength:0,Cardio:0,Focus:0}};
 }
 // Keep a snapshot of the last committed revision. A stale click is discarded.
-let snapshot=null, volatile=false;
+let snapshot=null, volatile=false, rankMigrated=false;
+function migrateRank(data){
+  if(!data.rankCredit){
+    data.rankCredit=Object.fromEntries(TRACKERS.map(kind=>[kind,carriedRankCredit(trackerDates(kind,data).length)]));
+    rankMigrated=true;
+  }
+  return data;
+}
 function load(){
   try{
     snapshot=localStorage.getItem(STORAGE_KEY);
@@ -1043,11 +1115,11 @@ function load(){
               const direct={...previous,version:13};
               if(valid(direct)){
                 direct.slots=direct.slots.map(s=>({...s,template:'balanced'}));
-                return direct;
+                return migrateRank(direct);
               }
             }
             const imported=prepareImportedAccount(previous);
-            if(imported)return imported;
+            if(imported)return migrateRank(imported);
           }
         }catch{}
       }
@@ -1055,7 +1127,7 @@ function load(){
       return newState();
     }
     const data=JSON.parse(snapshot);
-    if(valid(data))return data;
+    if(valid(data))return migrateRank(data);
     throw Error();
   }catch{
     volatile=true;warning.textContent='Storage unavailable or unreadable. This demo will stay in this tab only.';
@@ -1063,7 +1135,7 @@ function load(){
   }
 }
 let state=load();
-if(snapshot===null)save();
+if(snapshot===null||rankMigrated)save();
 function save(){
   if(volatile)return;
   try{
@@ -1082,7 +1154,7 @@ function stale(){
  }catch{volatile=true;warning.textContent='Session is now temporary.';return false}
 }
 const game=()=>state.mode==='game';
-const totalXP=()=>state.history.reduce((sum,record)=>sum+record.xp,0);
+const totalXP=()=>TRACKERS.reduce((sum,kind)=>sum+(trackerDates(kind).length+state.rankCredit[kind])*XP_PER_DAY,0);
 const progress=()=>dailyRecords().length?(dailyRecords().length-1)%GOAL+1:0;
 const checkedCount=()=>state.draft?state.draft.checked.length:0;
 function weekStart(){return shift(state.date,-((dayDate(state.date).getUTCDay()+6)%7));}
@@ -1296,7 +1368,7 @@ function today(){
   const rows=workoutTrackers();
   return `<h1>${gap?'Welcome back':'Hi'}, ${escapeText(person().name)}</h1>
     <div class="status">${status}<span class="clock">Demo · ${format(state.date,{weekday:'short'})} ${state.time}</span></div>
-    ${`<button class="goal-summary weekly-link" data-action="info3"><span>${who()===3&&state.avatar?goalFor(state.avatar).title:'Weekly goals'}</span><strong>${weeklyGoalsMet()}/3 weekly goals ›</strong></button>`}
+    ${`<button class="goal-summary weekly-link" data-action="info3"><span>${game()?`<span class="xp-total">${totalXP().toLocaleString('en-GB')} XP</span>`:who()===3&&state.avatar?goalFor(state.avatar).title:'Weekly goals'}</span><strong>${weeklyGoalsMet()}/3 weekly goals ›</strong></button>`}
     ${rows}${opportunity(s)}${saved&&!open?primary('View daily result','summary'):actionFor(s)}${saved&&open?button('View saved result','summary','selected'):''}`;
 }
 
@@ -1325,7 +1397,7 @@ function popup(action){
   if(action==='settings')return showSheet('Demo settings',demo());
   if(action==='profile')return profileSheet();
   const i=Number(action.slice(4)),kind=kinds[i];
-  if(i===3)return showSheet('Weekly goals','<div>'+weeklyGoalMetrics()+'</div><p><strong>'+weeklyGoalsMet()+' / 3 weekly minimums met</strong></p>'+(game()?attribute(i,true):'')+'<p>Each distinct date with a saved minimum counts once towards consistency, up to five in the last 21 days. Older achievements remain saved.</p>'+programme()+nextInfo()+actionFor(focusSession()));
+  if(i===3)return showSheet('Weekly goals & progress',(game()?progressionOverview():'')+'<div>'+weeklyGoalMetrics()+'</div><p><strong>'+weeklyGoalsMet()+' / 3 weekly minimums met</strong></p>'+(game()?attribute(i,true):'')+'<p>Each distinct date with a saved minimum counts once towards consistency, up to five in the last 21 days. Older achievements remain saved.</p>'+programme()+nextInfo()+actionFor(focusSession()));
   const s=sessions().find(s=>s.kind===kind&&phase(s)==='Available')||missed(kind)||nextVisit(kind);
   const next=nextVisit(kind);
   const opportunityText=next?`<small>Next · ${short(next.date)} · ${windowLabel(next)}</small>`:'';
@@ -1359,7 +1431,7 @@ function workoutPreview(kind){
   const goal=weeklyProgress().find(g=>g.kind===kind);
   const heading=kind==='Strength'?'Your strength workout':'Your cardio workout';
   if(!session){
-    showSheet(heading,`<div class="window-preview"><h2>No workout window</h2><p>Your weekly target is ${goal.target} day${goal.target===1?'':'s'}. Open Plan to see your schedule.</p>${previewLevel(trainingDays(kind))}</div>${primary('View plan','plan')}${game()?button('View measured benchmark','info'+(kind==='Strength'?0:1),'selected'):''}`);
+    showSheet(heading,`<div class="window-preview"><h2>No workout window</h2><p>Your weekly target is ${goal.target} day${goal.target===1?'':'s'}. Open Plan to see your schedule.</p>${previewLevel(kind)}</div>${primary('View plan','plan')}${game()?button('View measured benchmark','info'+(kind==='Strength'?0:1),'selected'):''}`);
     return;
   }
   const active=state.draft?.session.id===session.id;
@@ -1379,7 +1451,7 @@ function workoutPreview(kind){
   showSheet(heading,`<section class="window-preview ${kind==='Strength'?'strength':'fitness'}">
     <div class="preview-banner"><div><span class="preview-eyebrow">${status}</span><h2>${samplePurpose(session)}</h2><small>${windowLabel(session)} · ${brief?15:session.minutes} min estimate</small></div>
       <span class="preview-badge">${credit}</span></div>
-    ${previewLevel(trainingDays(kind))}
+    ${previewLevel(kind)}
     <h2>${kind==='Strength'?'Full-body minimum':'Workout minimum'} <span>${done}/${required.length}</span></h2>
     ${previewRows(required,active)}
     ${controls}
@@ -1396,7 +1468,7 @@ function focusPreview(){
   showSheet('Your focus practice',`<section class="window-preview focus">
     <div class="preview-banner"><div><span class="preview-eyebrow">${credited?'Today logged':'Practice available today'}</span><h2>One activity</h2><small>Any meaningful wellbeing practice</small></div>
       <span class="preview-badge">${focusCredit()}/${profile.target} this week</span></div>
-    ${previewLevel(focusDays(profile.logs))}
+    ${previewLevel('Focus')}
     <h2>Today's minimum <span>${credited?1:0}/1</span></h2>
     <div class="preview-task"><span class="preview-check ${credited?'complete':''}">${credited?'✓':'○'}</span><div><b>${preferred.title}</b><small>Your preferred activity, or choose another below.</small></div></div>
     ${primary(credited?'View or edit practice':'Start focus practice','focus-start')}
@@ -1530,7 +1602,7 @@ function refreshWorkout(){
     swap.setAttribute('aria-label',swap.textContent+' '+taskName(task)+' '+task.sets);
   }
   main.querySelector('[data-action="finish"]').disabled=!!current;
-  document.getElementById('save-note').textContent=current?'Complete the example minimum to credit this tracker today.':completedKindToday(trainingGroup(type()))?'This tracker is already credited today. Save this additional session.':currentRecord()?'Save to credit this tracker too. Today’s overall XP is already saved.':'Goal reached. Save now or record optional extras.';
+  document.getElementById('save-note').textContent=current?'Complete the example minimum to credit this tracker today.':completedKindToday(trainingGroup(type()))?'This tracker is already credited today. Save this additional session.':game()?'Goal reached. Save to earn 50 XP for this tracker.':'Goal reached. Save now or record optional extras.';
   const extraLabel=document.getElementById('extras-count');
   if(extraLabel)extraLabel.textContent=extra.filter(t=>draft.checked.includes(t.id)).length+'/'+extra.length;
   timerTick();
@@ -1601,14 +1673,18 @@ function nextInfo(){
 }
 function summary(fresh){
   const r=currentRecord();
-  const reward=fresh&&game()&&r.xp>0;
+  const earned=recordXP(r),rank=trackerRank(recordKind(r));
+  const reward=fresh&&game()&&earned>0;
+  const unlocked=reward&&rank.earnedLevel>rankForDays(rank.days-1);
+  const reactivated=reward&&!unlocked&&rank.activeLevel===5&&!maintenanceFor(rank.kind,trackerDates(rank.kind).filter(date=>date!==r.date)).active;
   return `<section class="stack"><div class="receipt"><span class="seal ${reward?'reward':''}">${icon(3)}</span>
     <h1>${recordKind(r)} goal saved</h1><p>${displayRecord(r.name)} · ${short(r.date)} ${r.time||''}<br>${recordMinimum(r)} minimum tasks · ${r.extras??0} optional</p></div>
-    <div>${game()?metric('Activity XP',reward?'+50 · '+totalXP()+' total':totalXP()+' total'):''}
+    <div>${game()?metric('Activity XP',reward?'+'+earned+' · '+totalXP().toLocaleString('en-GB')+' total':totalXP().toLocaleString('en-GB')+' total'):''}
     ${programme()}</div>
     ${weeklyGoalsMet()===3?'<strong class="reward mint">All three weekly goals met</strong>':weeklyProgress().slice(0,2).every(g=>g.done>=g.target)?'<strong class="mint">Training goals reached</strong>':''}
-    ${game()?metric('Training level',trainingLevel(trainingDays(trainingGroup(r.name.startsWith('Cardio')?'Cardio':'Strength')))+' / 5'):''}
-    <small>${r.xp?'One overall activity day credited.':'Your tracker is updated. Overall activity XP is already saved today.'}</small>${nextInfo()}${available()?primary('Start '+trainingGroup(available().kind).toLowerCase(),'start:'+available().id):primary('Back to today','today')}${button('View plan','plan','selected')}</section>`;
+    ${game()?metric('Training level',rank.activeLevel+' / 5'):''}
+    ${unlocked?'<strong class="reward mint">Level '+rank.earnedLevel+' unlocked</strong>':reactivated?'<strong class="reward mint">Level 5 reactivated</strong>':''}
+    <small>${earned?'One tracker day credited.':'This tracker’s daily credit is already saved.'}</small>${nextInfo()}${available()?primary('Start '+trainingGroup(available().kind).toLowerCase(),'start:'+available().id):primary('Back to today','today')}${button('View plan','plan','selected')}</section>`;
 }
 function sessionRow(s){
   const label=phase(s);
@@ -1636,7 +1712,7 @@ function calendar(){
     }).join('')}</div>
     ${late&&late.date<start&&!weekOffset?'<h2>Previous window · '+short(late.date)+'</h2>'+sessionRow(late):''}
 
-    <small>Strength, Cardio and Focus can all count on the same date. Each tracker credits one day; overall XP credits one day.</small></section>`;
+    <small>Strength, Cardio and Focus can all count on the same date. ${game()?'Extra sessions of the same type on one date do not add XP.':'Each tracker credits one day per date.'}</small></section>`;
 }
 function options(label,id,values,selected){
   return `<label>${label}<select id="${id}">${values.map(([v,name])=>`<option value="${v}" ${v===selected?'selected':''}>${name}</option>`).join('')}</select></label>`;
@@ -1707,11 +1783,11 @@ function escapeText(text){
   return node.innerHTML;
 }
 function historyView(){
-  return `<section class="stack"><h1>History</h1><div>${programme()}</div>
+  return `<section class="stack"><h1>History</h1><div>${game()?metric('Total XP',totalXP().toLocaleString('en-GB')):''}${programme()}</div>
     <h2>${state.history.length} saved visits</h2>
     <div>${[...state.history].reverse().map(r=>{
       const line=`<span>${displayRecord(r.name)}<small>${format(r.date,{dateStyle:'medium'})}${r.time?" · "+r.time:""} · ${recordMinimum(r)} minimum${r.extras?' · '+r.extras+' optional':''}</small></span>
-        ${game()?(r.xp?'<strong class="mint">+'+r.xp+' XP</strong>':'<small>Saved</small>'):''}`;
+        ${game()?(recordXP(r)?'<strong class="mint">+'+recordXP(r)+' XP</strong>':'<small>Saved</small>'):''}`;
       return r.items?`<details><summary>${line}</summary>${r.items.map(item=>'<p>'+escapeText(item)+'</p>').join('')}${r.loads?.length?'<h3>Recorded example loads</h3>'+r.loads.map(l=>'<p>'+escapeText(l.exercise)+' · '+escapeText(l.set)+' · '+l.kg+' kg</p>').join(''):''}</details>`:
         `<div class="metric">${line}</div>`;
     }).join('')}</div>
@@ -1747,6 +1823,7 @@ function finish(silent=false){
   if(state.history.some(r=>r.id===id))return;
   const list=tasks(),required=minimumTasks(list).length;
   const checked=list.filter(t=>state.draft.checked.includes(t.id));
+  // Retain the old visit-credit field for reading older saved demonstrations.
   const credit=!currentRecord();
   state.history.push({id,date:state.date,time:state.time,name:sessionName(),count:checked.length,minutes:duration(),
     minimum:required,extras:checked.length-required,items:checked.map(t=>taskName(t)+' · '+t.sets),loads:loadRecords(checked),xp:credit?50:0});
