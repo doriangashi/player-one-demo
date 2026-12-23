@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Player One · XP and progression · 0.16</title>
+<title>Player One · Cross-device accounts · 0.17</title>
 
 <style>
 :root{
@@ -407,11 +407,35 @@ body.setup-mode{padding-bottom:max(24px,var(--safe));max-width:500px}
 .load-panel input{min-height:56px;font-size:20px}
 .load-panel p[role=alert]{font-size:14px;color:#ffd166}
 @media(max-width:355px){.preview-banner{padding:10px}.preview-badge{max-width:87px;font-size:11px}.work .task .task-controls button{font-size:12px}}
+
+.auth-page{display:grid;gap:14px;max-width:440px;margin:18px auto 0;padding-bottom:20px}
+.auth-page h1{font-size:clamp(30px,9vw,40px);line-height:1.12;margin-bottom:8px}
+.auth-page .auth-mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#153126;color:var(--mint)}
+.auth-mark svg{width:32px;height:32px}
+.auth-form{display:grid;gap:12px;margin-top:3px}
+.auth-form label{font-size:14px;font-weight:650}
+.auth-form input{width:100%;min-height:54px;font-size:16px}
+.auth-form .primary{margin-top:4px}
+.auth-page .primary,.auth-page .auth-secondary{width:100%;min-height:50px;text-decoration:none}
+.auth-page .auth-secondary{font-size:14px}
+.auth-page .auth-message{border:1px solid #37654d;border-radius:12px;background:#12241c;padding:12px;color:#8ce8b4;font-size:14px;overflow-wrap:anywhere}
+.auth-page .auth-error{border-color:#8e6837;background:#2d2316;color:#ffd166}
+.auth-page .auth-email{font-weight:650;color:var(--mint);overflow-wrap:anywhere}
+.auth-page .auth-disclosure,.auth-page .auth-local-note{font-size:12px;color:var(--muted)}
+.auth-page .auth-local-note{padding-top:8px;border-top:1px solid var(--line)}
+#cloud-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding-bottom:5px;min-height:22px}
+#cloud-status[hidden],#cloud-status button[hidden]{display:none}
+#cloud-status button{color:var(--mint);min-height:44px;font-weight:650}
+#cloud-status.sync-error{color:#ffd166}
+.account-cloud{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.account-cloud small{overflow-wrap:anywhere}
+.account-cloud .btn{width:100%}
 </style>
 </head>
 <body>
 <header><div class="brand">PLAYER ONE</div><button class="profile" data-action="profile" aria-label="Profile and avatar"></button><button class="demo" data-action="settings"><span>Demo ···</span></button></header>
 <p id="warning" role="alert"></p>
+<div id="cloud-status" hidden role="status"><span></span><button type="button" data-action="auth-sync" hidden>Retry sync</button></div>
 <main id="main" tabindex="-1"></main>
 <nav aria-label="Main"></nav>
 <dialog id="sheet" aria-labelledby="title"></dialog>
@@ -871,13 +895,13 @@ function setupControls(){
   const head=(title,copy)=>`<div class="setup-heading"><h1>${title}</h1><p>${copy}</p></div>`;
   const choices=(list,key)=>`<div class="goal-list">${list.map(([id,title,copy])=>`<button class="choice" data-action="setup-choice:${key}:${id}" aria-pressed="${id===a[key]}"><span class="choice-dot"></span><span><b>${title}</b><small>${copy}</small></span></button>`).join('')}</div>`;
   let content='',afterActions='';
-  if(setupStep===1)content=head(setupEditing?'Your player':'Create your player','Set up your local player account to begin.')+
+  if(setupStep===1)content=head(setupEditing?'Your player':'Create your player',cloud?'Your profile will be saved to your private cloud account.':'Set up your local player account to begin.')+
     `<div class="avatar-preview">${avatarArt(a.style,a.colour)}<div><small>YOUR PLAYER</small><h2 id="avatar-name">${escapeText(a.name)||'Player One'}</h2><small id="avatar-age">Age ${a.age} · Fictional profile</small></div></div>
      <div class="form-row"><label>Display name<input id="setup-name" value="${escapeText(a.name).replaceAll('"','&quot;')}" maxlength="22" required autocomplete="off" placeholder="e.g. Alex"></label>
      <label>Age<input id="setup-age" type="number" min="18" max="64" step="1" required value="${a.age}"></label></div>
      <div class="stack" style="gap:8px"><h2>Avatar appearance</h2>${buttons([['male','Male'],['female','Female'],['neutral','Neutral']],'style')}</div>
      <div class="stack" style="gap:8px"><h2>Avatar colour</h2>${buttons(paletteChoices,'colour')}</div>
-     <p class="editor-note">Fictional local account · use example details. Appearance and age personalise the avatar.</p>`;
+     <p class="editor-note">Fictional profile · use example details. Appearance and age personalise the avatar.</p>`;
   if(setupStep===2)content=head('What are your goals?','Select everything that matters to you. We’ll build a balanced routine around your priorities.')+
     `<div class="goal-list multi-goals" role="group" aria-label="Select your goals">${goalOptions.map(g=>`<button class="choice multi-choice" data-action="setup-goal:${g.id}" aria-pressed="${a.goals.includes(g.id)}"><span class="choice-dot"></span><span><b>${g.title}</b><small>${g.copy}</small></span></button>`).join('')}</div>
       ${a.goals.length>1?select('setup-primary','Main priority',a.goals.map(id=>[id,goalOptions.find(g=>g.id===id).title]),a.goal):a.goals.length?'<small>Selected · '+goalFor(a).title+'</small>':'<small>Choose at least one goal to continue.</small>'}
@@ -911,8 +935,8 @@ function setupControls(){
   const secondary=setupStep>1?'Back':setupEditing?'Cancel':'';
   return `<section class="setup-page setup-step-${setupStep}"><div class="setup-progress">${[1,2,3,4,5].map(i=>'<i class="'+(setupStep>=i?'active':'')+'"></i>').join('')}<small>Step ${setupStep} of 5</small></div>
     ${content}<p id="setup-error" role="alert" hidden></p>
-    <div class="setup-actions">${primary(setupStep===5?(setupEditing?'Save preferences':'Create my account'):'Continue','setup-next')}
-    ${secondary?'<button class="text-button" data-action="setup-back">'+secondary+'</button>':''}</div>${afterActions}</section>`;
+    <div class="setup-actions">${primary(setupStep===5?(setupEditing?'Save preferences':'Create my player'):'Continue','setup-next')}
+    ${secondary?'<button class="text-button" data-action="setup-back">'+secondary+'</button>':''}${cloud?button('Sign out','auth-signout','auth-secondary'):button('Sign in or create a cloud account','auth-open','auth-secondary')}</div>${afterActions}</section>`;
 }
 function collectSetup(validate=true){
   const a=setupDraft;
@@ -1049,9 +1073,10 @@ function avatarProfile(){
 }
 function profileSheet(){
   const a=state.avatar;
-  return showSheet('Your account',`<div class="avatar-preview">${avatarArt(a.style,a.colour)}<div><h2>${escapeText(a.name)}</h2><small>Age ${a.age} · Fictional local account</small><small>${goalsText(a)}</small><small>Priority · ${goalFor(a).title}</small></div></div>
+  return showSheet('Your account',`<div class="avatar-preview">${avatarArt(a.style,a.colour)}<div><h2>${escapeText(a.name)}</h2><small>Age ${a.age} · Fictional player</small><small>${goalsText(a)}</small><small>Priority · ${goalFor(a).title}</small></div></div>
     <div>${metric('Weekly target',goalDayCount(state.slots)+' goal days')}${metric('Training setting',trainingPlaces.find(([id])=>id===a.equipment)[1])}${metric('Session estimate',a.minutes+' min')}${metric('Experience',experiences.find(([id])=>id===a.experience)[1])}${metric('Preferred cardio',cardioChoices.find(([id])=>id===a.cardioPreference)[1])}${metric('Wellbeing goal',focusProfile().target+' days/week')}</div>
     ${button('Edit avatar & preferences','configure','selected')}
+    <section class="account-cloud"><h2>${cloud?'Cloud account':'Local demo'}</h2>${cloud?`<small>${escapeText(cloud.user.email||'')}</small><small>${escapeText(cloudNotice||'Cloud account connected')}</small>${button('Sync now','auth-sync')}${button('Sign out','auth-signout')}`:button('Sign in or create account','auth-open','selected')}</section>
     <small>Training preferences rebuild future example sessions. Previous daily credits and benchmark protocols stay saved.</small>
     ${state.pendingRoutine?'<small>Your updated routine will apply after your active session is saved.</small>':''}`);
 }
@@ -1134,9 +1159,345 @@ function load(){
     return newState();
   }
 }
+// The web configuration identifies the Firebase project. User credentials are handled by Firebase Auth.
+const firebaseConfig={
+  apiKey:'AIzaSyBD78DlpPkmldQ8Y26340VGqjjOAtV4Igs',
+  authDomain:'player-one-edb34.firebaseapp.com',
+  projectId:'player-one-edb34',
+  appId:'1:731770684401:web:2c84f69a17bc3d9ff97a50'
+};
+const publicDemoURL='https://doriangashi.github.io/player-one-demo/';
+const cloudAllowed=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const guestKey='player-one-local-demo';
+const cachePrefix='player-one-account-v1:';
+let cloud=null,authServices=null,authUser=null,authView='loading',authBusy=false,authEmail='',authNotice='',authError='',authEpoch=0;
+let cloudNotice='';
+const localRead=key=>{try{return localStorage.getItem(key)}catch{return null}};
+const localWrite=(key,value)=>{try{localStorage.setItem(key,value);return true}catch{return false}};
+const localRemove=key=>{try{localStorage.removeItem(key)}catch{}};
+const accountCacheKey=uid=>cachePrefix+uid;
+const tabIdentifier=(()=>{
+  const generated=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now();
+  try{let id=sessionStorage.getItem('player-one-tab-id');if(!id){id=generated();sessionStorage.setItem('player-one-tab-id',id)}return id}catch{return generated()}
+})();
+const pendingKey=uid=>accountCacheKey(uid)+':pending:'+tabIdentifier;
+function parseProgress(raw){
+  try{const data=JSON.parse(raw);return valid(data)?migrateRank(data):null}catch{return null}
+}
+function readCloudCache(key){
+  try{
+    const saved=JSON.parse(localRead(key));
+    if(saved&&Number.isInteger(saved.revision)&&saved.revision>=0&&typeof saved.payload==='string'&&parseProgress(saved.payload))return saved;
+  }catch{}
+  return null;
+}
+function savedPending(uid){
+  const own=pendingKey(uid),entry=readCloudCache(own);
+  if(entry)return {...entry,key:own};
+  // Recover a pending save from a closed tab on this device if it is unambiguous.
+  try{
+    const prefix=accountCacheKey(uid)+':pending:';
+    const keys=Object.keys(localStorage).filter(key=>key.startsWith(prefix));
+    if(keys.length===1){const item=readCloudCache(keys[0]);if(item)return {...item,key:keys[0]};}
+  }catch{}
+  return null;
+}
+function syncMessage(text,error=false){
+  cloudNotice=text;
+  const status=document.getElementById('cloud-status');
+  status.hidden=!cloud||page==='auth';
+  status.classList.toggle('sync-error',error);
+  if(status.querySelector('span').textContent!==text)status.querySelector('span').textContent=text;
+  status.querySelector('button').hidden=!error;
+}
+function writePending(session){
+  const key=pendingKey(session.user.uid);
+  if(session.pending!==null){
+    const stored=localWrite(key,JSON.stringify({revision:session.revision,payload:session.pending}));
+    session.backupOK=stored;
+    if(stored&&session.recoveredKey&&session.recoveredKey!==key){localRemove(session.recoveredKey);session.recoveredKey=null;}
+    return stored;
+  }
+  localRemove(key);
+  if(session.recoveredKey){localRemove(session.recoveredKey);session.recoveredKey=null;}
+  return true;
+}
+function cacheConfirmed(session){
+  if(session.confirmed!==null)localWrite(accountCacheKey(session.user.uid),JSON.stringify({revision:session.revision,payload:session.confirmed}));
+}
+class CloudConflict extends Error{}
+function readRemote(documentSnapshot){
+  if(!documentSnapshot.exists())return {revision:0,payload:null};
+  const data=documentSnapshot.data();
+  if(!Number.isInteger(data.revision)||data.revision<1||typeof data.payload!=='string'||!parseProgress(data.payload))throw Error('Invalid cloud progress');
+  return {revision:data.revision,payload:data.payload};
+}
+function showCloudConflict(session){
+  if(session!==cloud)return;
+  session.conflict=true;
+  const backedUp=writePending(session);
+  authError='Another device has saved a newer version. '+(backedUp?'Your pending changes are protected on this device.':'Keep this page open to preserve your pending changes.')+' Download them before loading the latest cloud copy.';
+  showAuth('conflict');
+}
+function queueCloudSave(){
+  const session=cloud;
+  if(!session||session.conflict)return;
+  const payload=JSON.stringify(state);
+  if(payload===session.confirmed&&session.pending===null)return;
+  if(new TextEncoder().encode(payload).length>700000){
+    session.pending=payload;writePending(session);syncMessage('Cloud save size limit reached. Progress is saved locally.',true);return;
+  }
+  session.pending=payload;
+  if(!writePending(session))syncMessage('Local backup unavailable. Keep this page open while saving.',true);
+  else syncMessage('Saving progress…');
+  flushCloud(session);
+}
+function flushCloud(session=cloud){
+  if(!session||session.conflict)return Promise.resolve(false);
+  if(session.flush)return session.flush;
+  if(session.pending===null)return Promise.resolve(true);
+  session.flush=(async()=>{
+    try{
+      while(session===cloud&&session.pending!==null&&!session.conflict){
+        const payload=session.pending,expected=session.revision;
+        if(new TextEncoder().encode(payload).length>700000)throw Error('Progress exceeds sync limit');
+        const revision=await authServices.runTransaction(authServices.db,async transaction=>{
+          const remote=readRemote(await transaction.get(session.ref));
+          if(remote.payload===payload)return remote.revision;
+          if(remote.revision!==expected)throw new CloudConflict();
+          const next=expected+1;
+          transaction.set(session.ref,{revision:next,payload,updatedAt:authServices.serverTimestamp()});
+          return next;
+        });
+        if(session!==cloud)return false;
+        session.revision=revision;session.confirmed=payload;
+        if(session.pending===payload)session.pending=null;
+        cacheConfirmed(session);writePending(session);
+      }
+      if(session===cloud)syncMessage('Cloud progress saved');
+      return session===cloud&&session.pending===null;
+    }catch(error){
+      if(session===cloud){
+        if(error instanceof CloudConflict)showCloudConflict(session);
+        else syncMessage(session.backupOK?'Cloud sync pending · progress saved on this device':'Cloud sync pending · keep this page open',true);
+      }
+      return false;
+    }finally{session.flush=null;}
+  })();
+  return session.flush;
+}
+function enterPlayer(data){
+  stopTimer();if(sheet.open)sheet.close();setupDraft=null;weekOffset=0;state=data;
+  if(state.setupDone)navigate('today');else beginSetup();
+  updateCloudStatus();
+}
+function updateCloudStatus(){
+  const status=document.getElementById('cloud-status');
+  status.hidden=!cloud||page==='auth';
+  if(cloud&&page!=='auth'&&!cloudNotice)syncMessage(cloud.pending===null?'Cloud account connected':'Cloud sync pending',cloud.pending!==null);
+}
+async function connectCloud(user){
+  if(!user?.emailVerified)return;
+  const epoch=++authEpoch;
+  cloud=null;
+  showAuth('loading');
+  const session={user,ref:authServices.doc(authServices.db,'players',user.uid),revision:0,confirmed:null,pending:null,flush:null,conflict:false,backupOK:true,recoveredKey:null};
+  const pending=savedPending(user.uid),cache=readCloudCache(accountCacheKey(user.uid));
+  let remote;
+  try{remote=readRemote(await authServices.getDocFromServer(session.ref));}
+  catch(error){
+    if(epoch!==authEpoch||authUser?.uid!==user.uid)return;
+    const recover=pending||cache;
+    if(!recover){authError='Could not load cloud progress. Check your connection and try again.';showAuth('load-error');return;}
+    cloud=session;session.revision=recover.revision;session.confirmed=cache?.payload??null;
+    if(pending){session.pending=pending.payload;session.recoveredKey=pending.key;writePending(session)}
+    enterPlayer(parseProgress(recover.payload));syncMessage('Offline · using this account’s device copy',true);return;
+  }
+  if(epoch!==authEpoch||authUser?.uid!==user.uid)return;
+  cloud=session;session.revision=remote.revision;session.confirmed=remote.payload;
+  if(pending){
+    session.recoveredKey=pending.key;
+    if(pending.payload===remote.payload){writePending(session)}
+    else if(pending.revision===remote.revision){
+      session.pending=pending.payload;writePending(session);enterPlayer(parseProgress(pending.payload));flushCloud(session);return;
+    }else{session.pending=pending.payload;writePending(session);showCloudConflict(session);return;}
+  }
+  if(remote.payload!==null){
+    cacheConfirmed(session);enterPlayer(parseProgress(remote.payload));syncMessage('Cloud progress saved');return;
+  }
+  // An empty cloud account can only import existing device data with the user's explicit choice.
+  const candidate=load();
+  if(candidate.setupDone){authNotice='Choose whether to copy the existing fictional player on this browser to your new account.';showAuth('import');}
+  else{enterPlayer(newState());syncMessage('Cloud account connected');}
+}
+async function refreshCloud(){
+  const session=cloud;
+  if(!session||session.conflict)return;
+  if(session.pending!==null){await flushCloud(session);return;}
+  try{
+    const remote=readRemote(await authServices.getDocFromServer(session.ref));
+    if(session!==cloud||session.pending!==null)return;
+    if(remote.revision!==session.revision&&remote.payload!==null){
+      session.revision=remote.revision;session.confirmed=remote.payload;cacheConfirmed(session);
+      enterPlayer(parseProgress(remote.payload));
+    }
+    syncMessage('Cloud progress saved');
+  }catch{if(session===cloud)syncMessage('Offline · retry cloud sync',true)}
+}
+function downloadPending(){
+  if(!cloud?.pending)return;
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([cloud.pending],{type:'application/json'}));
+  link.href=url;link.download='player-one-unsynced-demo.json';link.click();cloud.downloaded=true;setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function useLatestCloud(){
+  const session=cloud;
+  if(!session?.conflict)return;
+  try{
+    const remote=readRemote(await authServices.getDocFromServer(session.ref));
+    if(session!==cloud||remote.payload===null)throw Error();
+    // Keep the rejected snapshot as a separate local backup, without replacing the newer cloud record.
+    if(!localWrite(accountCacheKey(session.user.uid)+':conflict:'+Date.now(),session.pending)&&!session.downloaded){
+      authError='Download the pending copy before continuing. Device storage is unavailable.';renderAuth();return;
+    }
+    session.confirmed=remote.payload;session.revision=remote.revision;session.pending=null;session.conflict=false;writePending(session);cacheConfirmed(session);
+    authError='';enterPlayer(parseProgress(remote.payload));syncMessage('Latest cloud progress loaded');
+  }catch{authError='Could not load the latest version. Please try again.';renderAuth();}
+}
+function signInError(error){
+  return ({'auth/invalid-email':'Enter a valid email address.','auth/weak-password':'Choose a password with at least 12 characters.',
+    'auth/email-already-in-use':'Unable to create this account. Try signing in or resetting your password.',
+    'auth/invalid-credential':'Email or password is incorrect.','auth/wrong-password':'Email or password is incorrect.',
+    'auth/user-not-found':'Email or password is incorrect.','auth/too-many-requests':'Too many attempts. Wait a little and try again.',
+    'auth/network-request-failed':'Connection lost. Check your internet and try again.'})[error?.code]||'Account service unavailable. Please try again.';
+}
+function showAuth(view){
+  authView=view;page='auth';if(sheet.open)sheet.close();stopTimer();renderAuth();window.scrollTo(0,0);
+  main.querySelector('h1')?.focus({preventScroll:true});
+}
+function renderAuth(){
+  document.body.classList.add('setup-mode');
+  document.getElementById('cloud-status').hidden=true;
+  let title='',copy='',content='';
+  const action=(label,id,primaryAction=false)=>primaryAction?primary(label,id):button(label,id,'auth-secondary');
+  const local=' <small class="auth-local-note">Your existing practice data stays on this device unless you choose to copy it to your cloud account.</small>'+action('Continue local demo','auth-local');
+  const email=escapeText(authEmail).replaceAll('"','&quot;');
+  if(authView==='loading'){title='Connecting…';copy='Checking your Player One account.';content=authServices?action('Sign out','auth-signout'):'';}
+  else if(authView==='unavailable'){title='Your Player One account';copy=cloudAllowed?'The account service could not load.':'Open the secure hosted demo to sign in from anywhere.';content=(cloudAllowed?action('Retry connection','auth-connect',true):`<a class="btn primary" href="${publicDemoURL}">Open secure demo ${icon(6)}</a>`)+local;}
+  else if(authView==='verify'){
+    title='Verify your email';copy='Check your inbox and confirm your email address, then return here to continue.';
+    content=`<p class="auth-email">${escapeText(authUser?.email||authEmail)}</p>${action('I’ve verified my email','auth-verified',true)}${action('Resend verification email','auth-resend')}${action('Sign out','auth-signout')}`;
+  }else if(authView==='load-error'){title='Couldn’t load progress';copy='Your account is signed in. Reconnect to retrieve its saved profile.';content=action('Try again','auth-load',true)+action('Sign out','auth-signout');}
+  else if(authView==='import'){title='Your saved player';copy='This account has no cloud progress yet.';content=action('Copy local demo to account','auth-import',true)+action('Create a new player','auth-new')+action('Sign out','auth-signout');}
+  else if(authView==='conflict'){title='Progress updated elsewhere';copy='A newer save is available on your account. Your pending device copy will be kept separately.';content=action('Download pending copy','auth-download')+action('Load latest cloud progress','auth-latest',true)+action('Sign out','auth-signout');}
+  else{
+    const create=authView==='sign-up',reset=authView==='reset';
+    title=reset?'Reset your password':create?'Create your account':'Welcome to Player One';
+    copy=reset?'Enter your email to receive a password reset link.':create?'Create an account to save your avatar and progress across devices.':'Sign in to continue your fitness journey on any device.';
+    content=`<form id="auth-form" class="auth-form">
+      <label>Email address<input type="email" id="auth-email" name="email" value="${email}" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></label>
+      ${reset?'':`<label>Password<input type="password" id="auth-password" name="password" required ${create?'minlength="12" maxlength="128"':''} autocomplete="${create?'new-password':'current-password'}" placeholder="${create?'At least 12 characters':'Your password'}"></label>`}
+      ${create?'<label>Confirm password<input type="password" id="auth-confirm" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="Repeat password"></label><small>Use a unique password with at least 12 characters. We’ll ask you to verify your email.</small>':''}
+      <button type="submit" class="btn primary" ${authBusy?'disabled':''}>${authBusy?'Please wait…':reset?'Send reset link':create?'Create account':'Sign in'}${icon(6)}</button></form>
+      ${reset?action('Back to sign in','auth-sign-in'):create?action('Already have an account? Sign in','auth-sign-in'):action('Create an account','auth-sign-up')+action('Forgot password?','auth-reset')}${local}`;
+  }
+  main.innerHTML=`<section class="auth-page"><div class="auth-mark" aria-hidden="true">${icon(0)}</div><div><h1 tabindex="-1">${title}</h1><p>${copy}</p></div>
+    ${authError?`<p class="auth-message auth-error" role="alert">${escapeText(authError)}</p>`:''}${authNotice?`<p class="auth-message" role="status">${escapeText(authNotice)}</p>`:''}${content}<small class="auth-disclosure">Account authentication via Google Firebase. The prototype syncs fictional avatar and demonstration progress. Use example personal details and exercise logs.</small></section>`;
+  if(authBusy)main.querySelectorAll('button').forEach(el=>el.disabled=true);
+}
+function setAuthView(view){authError='';authNotice='';showAuth(view)}
+function enterLocalDemo(){
+  authEpoch++;cloud=null;cloudNotice='';authError='';authNotice='';localWrite(guestKey,'yes');enterPlayer(load());
+}
+async function observeAuth(user){
+  authUser=user;authEpoch++;
+  if(!user){cloud=null;cloudNotice='';if(localRead(guestKey)==='yes')enterLocalDemo();else setAuthView('sign-in');return;}
+  localRemove(guestKey);
+  if(!user.emailVerified){cloud=null;cloudNotice='';showAuth('verify');return;}
+  await connectCloud(user);
+}
+async function bootAuth(){
+  if(!cloudAllowed){showAuth('unavailable');return;}
+  authError='';showAuth('loading');
+  try{
+    const version='13.5.1',base='https://www.gstatic.com/firebasejs/'+version+'/';
+    const [app,authentication,database]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+    const firebaseApp=app.initializeApp(firebaseConfig);
+    const auth=authentication.getAuth(firebaseApp),db=database.getFirestore(firebaseApp);
+    authServices={...authentication,...database,auth,db};
+    authentication.onAuthStateChanged(auth,user=>{observeAuth(user).catch(()=>{authError='Could not restore your session. Try signing in again.';showAuth('load-error')})});
+  }catch{authServices=null;if(localRead(guestKey)==='yes')enterLocalDemo();else showAuth('unavailable');}
+}
+async function submitAuth(form){
+  if(!authServices||authBusy||!form.reportValidity())return;
+  const view=authView;
+  const email=form.querySelector('#auth-email').value.trim(),password=form.querySelector('#auth-password')?.value;
+  authEmail=email;authError='';authNotice='';
+  if(view==='sign-up'&&password!==form.querySelector('#auth-confirm').value){authError='The passwords do not match.';renderAuth();return;}
+  authBusy=true;renderAuth();
+  try{
+    if(view==='reset'){
+      await authServices.sendPasswordResetEmail(authServices.auth,email);
+      authNotice='If an account exists for this email, a reset link has been sent.';authView='sign-in';
+    }else if(view==='sign-up'){
+      const result=await authServices.createUserWithEmailAndPassword(authServices.auth,email,password);
+      authUser=result.user;
+      try{await authServices.sendEmailVerification(result.user);authNotice='Verification email sent.';}
+      catch{authNotice='Account created. Use Resend verification email if needed.';}
+      authView='verify';
+    }else{
+      await authServices.signInWithEmailAndPassword(authServices.auth,email,password);
+      // The auth observer restores the account and its cloud document.
+    }
+  }catch(error){authError=signInError(error);authView=view;}
+  finally{authBusy=false;if(page==='auth')renderAuth();}
+}
+async function signOutAccount(){
+  if(authBusy)return;
+  const session=cloud;
+  if(session?.pending!==null&&session?.pending!==undefined){
+    const saved=await flushCloud(session);
+    if(!saved&&(!session.backupOK||!confirm('Cloud sync is pending. Keep this copy on this device and sign out?')))return;
+  }
+  localRemove(guestKey);authNotice='';authError='';authEmail='';
+  try{await authServices.signOut(authServices.auth);stopTimer();cloud=null;state=load();setupDraft=null;setAuthView('sign-in');}
+  catch{authError='Could not sign out. Please try again.';if(page==='auth')renderAuth();else syncMessage(authError,true);}
+}
+async function handleAuthAction(action){
+  if(authBusy)return;
+  if(action==='auth-local'){if(authUser)await signOutAccount();if(!authUser)enterLocalDemo();return;}
+  if(action==='auth-open'){localRemove(guestKey);if(!authServices){showAuth('unavailable');return;}setAuthView('sign-in');return;}
+  if(action==='auth-connect'){await bootAuth();return;}
+  if(action==='auth-sign-in'){setAuthView('sign-in');return;}
+  if(action==='auth-sign-up'){setAuthView('sign-up');return;}
+  if(action==='auth-reset'){setAuthView('reset');return;}
+  if(action==='auth-signout'){await signOutAccount();return;}
+  if(action==='auth-load'){await connectCloud(authUser);return;}
+  if(action==='auth-sync'){if(sheet.open)sheet.close();await refreshCloud();return;}
+  if(action==='auth-download'){downloadPending();return;}
+  if(action==='auth-latest'){await useLatestCloud();return;}
+  if(action==='auth-import'){
+    const candidate=load();if(!cloud||!candidate.setupDone)return;
+    authError='';authNotice='';enterPlayer(candidate);queueCloudSave();return;
+  }
+  if(action==='auth-new'){if(cloud){authError='';authNotice='';enterPlayer(newState());}return;}
+  if(action==='auth-verified'||action==='auth-resend'){
+    if(!authUser)return;authBusy=true;authError='';authNotice='';renderAuth();
+    try{
+      if(action==='auth-resend'){await authServices.sendEmailVerification(authUser);authNotice='Verification email sent.';}
+      else{await authUser.reload();authUser=authServices.auth.currentUser;if(authUser?.emailVerified){await authUser.getIdToken(true);authBusy=false;await connectCloud(authUser);return;}authError='Email is not verified yet. Open the link in your inbox first.';}
+    }catch(error){authError=signInError(error)}
+    finally{authBusy=false;if(page==='auth')renderAuth();}
+  }
+}
+document.addEventListener('submit',event=>{if(event.target.id==='auth-form'){event.preventDefault();submitAuth(event.target);}});
+window.addEventListener('online',()=>{if(cloud&&!cloud.conflict)refreshCloud()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloud&&page!=='auth'&&!cloud.conflict)refreshCloud()});
+
 let state=load();
 if(snapshot===null||rankMigrated)save();
 function save(){
+  if(cloud){queueCloudSave();return;}
   if(volatile)return;
   try{
     const raw=JSON.stringify(state);
@@ -1145,6 +1506,7 @@ function save(){
   }catch{volatile=true;warning.textContent='Storage unavailable. Progress may be temporary.'}
 }
 function stale(){
+ if(cloud)return false;
  if(volatile)return false;
  try{
   if(localStorage.getItem(STORAGE_KEY)===snapshot)return false;
@@ -1797,6 +2159,7 @@ function historyView(){
 const nav=document.querySelector('nav');
 nav.innerHTML=NAV.map(([key,label,path])=>`<button data-action="${key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>${label}</button>`).join('');
 function render(fresh=false){
+  if(page==='auth'){renderAuth();return;}
   document.body.classList.toggle('setup-mode',page==='setup');
   document.body.classList.toggle('plain-mode',!game());
   const profileButton=document.querySelector(".profile");
@@ -1808,6 +2171,7 @@ function render(fresh=false){
   }
   main.innerHTML={setup:setupControls,today,workout,summary,history:historyView,plan:calendar}[page](fresh);
   if(page==='workout')refreshWorkout();
+  updateCloudStatus();
 }
 function navigate(target,fresh=false){
   page=!state.setupDone&&target!=='setup'?'setup':target;
@@ -1877,6 +2241,9 @@ sheet.addEventListener('click',event=>{
   if(event.target===sheet&&event.clientY<sheet.getBoundingClientRect().top)sheet.close();
 });
 async function dispatch(target){
+  if(!target.isConnected)return;
+  if(target.dataset.action.startsWith('auth-'))return handleAuthAction(target.dataset.action);
+  if(page==='auth')return;
   if(stale())return;
   if(!target.isConnected)return;
   if(page==='setup'&&!target.dataset.action.startsWith('setup-'))return;
@@ -1923,7 +2290,7 @@ function handle(target){
     if(action==='move')return move(id);
     if(['apply','remove','reschedule'].includes(action))return applyEdit(action,id);
   }
-  if(action==='reset'&&!confirm('Reset this local demonstration, including the avatar, visit log and focus activities?'))return;
+  if(action==='reset'&&!confirm(cloud?'Reset the fictional profile and progress in your signed-in account across all devices?':'Reset this local demonstration, including the avatar, visit log and focus activities?'))return;
   if(sheet.open)sheet.close();
   switch(action){
     case 'week':weekOffset=+id;navigate('plan');break;
@@ -1948,7 +2315,7 @@ function handle(target){
       state=newState();stopTimer();save();beginSetup();break;
   }
 }
-if(state.setupDone)render();else beginSetup();
+if(cloudAllowed)bootAuth();else if(localRead(guestKey)==='yes')enterLocalDemo();else showAuth('unavailable');
 </script>
 </body>
 </html>
