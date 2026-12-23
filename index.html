@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Player One · Personalised training · 0.20</title>
+<title>Player One · Personalised training · 0.21</title>
 
 <style>
 :root{
@@ -471,6 +471,11 @@ label[hidden]{display:none}
 #help-done{width:100%;border-color:var(--mint);color:var(--mint)}
 @media(max-width:360px){.setup-step-1 .avatar-preview .avatar-art{width:92px;height:92px}.hair-option .avatar-art{width:38px;height:38px}.hair-option{font-size:10px}.help-heading.sheet-heading h2{font-size:19px}}
 .friends{gap:14px}.friend-card,.friend-invite,.friend-empty{border:1px solid #303735;border-radius:17px;background:#141918;padding:14px;display:grid;gap:12px}.self-card{border-color:#47735d}.friend-card-head,.friend-totals,.friend-request,.friend-code{display:flex;align-items:center;gap:10px;justify-content:space-between}.friend-card-head>div{min-width:0;flex:1;overflow-wrap:anywhere}.friend-card-head>strong{text-align:right;color:var(--mint);font-size:19px}.friend-card-head small{font-size:11px}.friend-initial{border-radius:50%;width:42px;height:42px;background:#254637;color:var(--mint);display:grid;place-items:center;font-weight:750;flex:none}.friend-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.friend-levels>div{border:1px solid #2b3932;border-radius:9px;padding:9px;text-align:center}.friend-levels small{font-size:11px;margin:0}.friend-levels b{font-size:17px}.friend-levels>div:first-child b{color:#ff8bae}.friend-levels>div:nth-child(2) b{color:#59e8f3}.friend-levels>div:nth-child(3) b{color:#b7a0ff}.friend-totals{font-size:12px;color:var(--muted);flex-wrap:wrap}.friend-invite input{min-width:0;max-width:100%;width:100%}.friend-code input{flex:1;font-size:13px;min-width:0}.friend-code .btn{flex:none}.friend-request{border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}.friend-request>div{display:flex;gap:8px}.friend-request .btn{font-size:13px;padding:8px 10px}.friend-remove{color:var(--muted);text-align:right;min-height:44px;font-size:13px}.friend-message{border-left:2px solid var(--mint);padding-left:10px}.friend-empty .primary{font-size:16px}.friends .help-heading .btn{min-height:44px}.friend-invite summary{cursor:pointer;font-weight:700;min-height:44px;padding:4px 0}.friend-invite summary::after{content:'+';color:var(--mint);font-size:20px}.friend-invite[open] summary::after{content:'−'}.friend-invite h2{font-size:16px}
+/* Original stylised, non-human portrait designs and discreet live request notifications. */
+.style-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.style-option{display:flex;align-items:center;justify-content:center;gap:8px;min-height:65px;border:1px solid #34373b;border-radius:13px;background:var(--surface);font-size:14px;font-weight:700}.style-option .avatar-art{width:48px;height:48px;border-radius:12px;border-color:#ffffff20}.style-option[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#10261c}.avatar-preview .portrait-body{transform-origin:50% 75%;animation:portrait-idle 4s ease-in-out infinite}.avatar-preview .portrait-eyes{transform-origin:50% 46%;animation:portrait-blink 5.5s infinite}.avatar-preview .avatar-art{background:#18282c}.avatar-preview .avatar-art.avatar-violet{background:#28243b}.avatar-preview .avatar-art.avatar-blue{background:#1b3140}.avatar-preview .avatar-art.avatar-ember{background:#392b25}.avatar-preview .avatar-art.avatar-mint{background:#17352b}
+@keyframes portrait-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}
+@keyframes portrait-blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+nav button{position:relative}.nav-badge{position:absolute;left:calc(50% + 7px);top:1px;background:#ff8bae;color:#240810;font-size:10px;line-height:1;font-weight:800;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border-radius:20px;border:1px solid var(--bg)}.nav-badge[hidden]{display:none}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.accept-notice{display:flex;gap:10px;align-items:center;padding:9px 12px;background:#132a20;color:var(--mint);border-radius:12px;border:1px solid #3a6951;font-size:14px}.accept-notice .btn{min-height:44px;white-space:nowrap;font-size:13px;margin-left:auto}.style-option .avatar-art{flex:none}
 </style>
 </head>
 <body>
@@ -478,7 +483,7 @@ label[hidden]{display:none}
 <p id="warning" role="alert"></p>
 <div id="cloud-status" hidden role="status"><span></span><button type="button" data-action="auth-sync" hidden>Retry sync</button></div>
 <main id="main" tabindex="-1"></main>
-<nav aria-label="Main"></nav>
+<nav aria-label="Main"></nav><div id="friends-notice-live" class="visually-hidden" role="status" aria-live="polite"></div>
 <dialog id="sheet" aria-labelledby="title"></dialog>
 <dialog id="help-dialog" aria-labelledby="help-title" aria-describedby="help-copy"><div class="help-title-row"><h2 id="help-title"></h2><button type="button" class="help-close" id="help-close" autofocus>Close</button></div><div id="help-copy"></div><button class="btn" type="button" id="help-done">Got it</button></dialog>
 <script>
@@ -488,6 +493,8 @@ function localWallClock(date=new Date()){
   const pad=n=>String(n).padStart(2,'0');
   return {date:`${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`,time:`${pad(date.getHours())}:${pad(date.getMinutes())}`};
 }
+function deviceZone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_',' ');}catch{return 'Device time';}}
+function liveClockLabel(){return `${format(state.date,{weekday:'short',day:'numeric',month:'short'})} · ${state.time}`;}
 function applyLiveClock(data){
   const live=localWallClock();
   if(data.clockMode!=='live'&&data.date>live.date)for(const slot of data.slots||[])if(slot.effective>live.date)slot.effective=live.date;
@@ -520,7 +527,7 @@ const helpTopics={
   plan:['Managing your plan','Tap a workout’s Move button to move that individual visit. Edit weekly routine changes repeating visits and their strength focus, time or day.','Strength and Cardio can share a day. Saved visits remain in History. Save an open workout before editing the weekly routine.'],
   history:['Reading your history','Expand a saved visit to see checked tasks and weights. Focus practice is listed separately.','Habit XP comes from credited tracker days. Recorded weights describe individual sets and do not automatically increase a physical performance score.'],
   preview:['Starting a workout','The preview shows the minimum tasks for this workout. Start or resume to tick the exercises, swap a movement or add a weight record.','If the window is upcoming, use Move workout window to choose a suitable date. Extras are optional.'],
-  friends:['Friends & weekly competition','Enable friends to share your display name, tracker levels, total XP, weekly XP and streak. Share your private friend code with a person you know; each connection needs acceptance.','Weekly XP resets each Monday for the leaderboard. A streak counts consecutive weeks with activity on at least two separate days. Recovery days are included normally.'],
+  friends:['Friends & weekly competition','Enable friends to share your display name, tracker levels, total XP, weekly XP and streak. Share your private friend code with a person you know; each connection needs acceptance.','Weekly XP resets each Monday for the leaderboard. A streak counts consecutive weeks with activity on at least two separate days. Recovery days are included normally. A red badge on Friends shows new requests and recently accepted requests while the app is open.'],
   weight:['Recording a weight','Enter the weight used for this particular set in kilograms. Save it to keep a record, or leave the field blank if you do not want to record a weight.','Previous records are a reference. Changing a weight does not automatically set a new target or award XP.']
 };
 const sheetHelp={'Your strength workout':'preview','Your cardio workout':'preview','Your focus practice':'focus','Focus & wellbeing':'focus','Weekly goals & progress':'weekly','Weekly routine':'plan','Edit workout':'plan','Add workout':'plan','Record starting weight':'weight','Record set weight':'weight'};
@@ -908,42 +915,46 @@ function validAvatar(a){
     [2,3,4].includes(a.days)&&validWeekdays(a)&&timeOK(a.time)&&[1,3,5].includes(a.focusTarget)&&!!selectedFocus(a);
 }
 function defaults(){
-  return {name:'',age:28,style:'neutral',colour:'mint',skinTone:'tan',hairStyle:'short',goal:'',goals:[],experience:'new',gymPreference:'mixed',strengthFrequency:0,strengthSplit:'auto',
+  return {name:'',age:28,style:'male',colour:'mint',hairStyle:'short',goal:'',goals:[],experience:'new',gymPreference:'mixed',strengthFrequency:0,strengthSplit:'auto',
     equipment:'gym',cardioPreference:'walk',minutes:25,days:2,trainingWeekdays:[0,3],time:'18:00',
     focusTarget:1,focusPreference:'personal'};
 }
 let setupDraft=null,setupStep=1,setupEditing=false,setupPlanRequested=false;
-function avatarArt(style,colour='mint',skin='tan',hair){
-  const skinPalette={fair:['#f2c8ae','#d99579','#ffe0c5'],tan:['#cd946c','#a76149','#f1b891'],brown:['#a86b49','#774531','#cc9169'],deep:['#78503c','#4b3029','#a27150']};
-  const outfitPalette={mint:['#a6e6be','#417e69'],blue:['#78c9e6','#356c92'],violet:['#b9a9ed','#7258a0'],ember:['#efad76','#a05836']};
-  const [base,shadow,light]=skinPalette[skin]||skinPalette.tan;
-  const [outfit,outfitShadow]=outfitPalette[colour]||outfitPalette.mint;
-  const selectedHair=hair||(style==='female'?'long':'short');
-  const female=style==='female',male=style==='male';
-  const face=female?'M42 34 Q64 22 86 35 L90 60 Q88 83 75 94 Q64 103 53 94 Q40 83 38 61Z':male?'M39 34 Q64 23 89 34 L91 61 Q89 80 80 91 L70 97 H58 L48 91 Q39 80 37 60Z':'M40 34 Q64 23 88 34 L90 61 Q88 82 76 94 Q64 100 52 94 Q40 82 38 61Z';
-  const hairFront={
-    short:`<path fill="#252a2c" d="M36 55 Q31 43 34 30 Q38 14 56 13 Q69 8 83 17 Q95 22 94 40 L92 59 L85 48 L83 36 Q67 39 55 31 Q49 44 40 47 L39 59Z"/><path fill="#46504e" d="M39 29 Q49 12 69 17 Q78 17 87 26 Q63 20 53 31 Q47 39 39 40Z"/><path d="M45 29 Q56 18 70 20 M58 29 Q72 22 83 27" stroke="#71807b" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
-    curly:`<path fill="#302a29" d="M35 56 Q28 48 33 39 Q25 30 34 23 Q32 13 45 13 Q51 4 61 10 Q70 4 79 12 Q91 9 94 20 Q105 24 99 36 Q102 47 93 58 L86 45 Q81 38 75 41 Q67 45 62 35 Q52 43 45 37 L40 54Z"/><g fill="none" stroke="#6b5143" stroke-width="2" stroke-linecap="round"><path d="M36 27 Q44 19 48 26 T58 25 Q60 14 70 17 T79 26 Q83 18 91 27 M40 36 Q46 29 53 34 M67 31 Q76 26 83 35 M91 36 Q97 41 92 47"/></g>`,
-    long:`<path fill="#342626" d="M38 60 Q32 48 34 34 Q34 13 62 12 Q90 13 94 35 Q97 48 90 61 L85 42 Q74 42 62 28 Q53 41 43 43Z"/><path fill="#65463a" d="M38 38 Q37 19 60 17 Q78 19 89 36 Q74 31 62 21 Q49 35 38 38Z"/><g fill="none" stroke="#80584a" stroke-width="1.6" stroke-linecap="round"><path d="M41 48 Q36 70 41 87 M86 45 Q95 65 89 84 M48 20 Q40 28 40 34 M72 21 L83 31"/></g>`,
-    shaved:`<path fill="#51463c" d="M37 50 Q31 37 39 25 Q47 17 64 16 Q81 17 89 25 Q97 37 91 50 L86 38 Q63 33 42 39Z"/><path fill="#766653" d="M40 30 Q53 19 64 20 Q77 19 88 30 L84 33 Q64 27 44 34Z"/><path d="M43 29 l2 -2 m4 1 2 -2 m5 -1 2 -1 m5 0 2 1 m5 0 2 1 m5 1 2 1 m5 1 2 2" stroke="#9d8b74" stroke-width="1.5" stroke-linecap="round"/>`
+function avatarArt(style,colour='mint',legacySkin,hair){
+  const female=style==='female',appearance=female?'female':'male';
+  const palettes={mint:['#79edb6','#2a8265'],blue:['#83d5ff','#397bab'],violet:['#b8a7ff','#7659af'],ember:['#ffc18b','#b36940']};
+  const [accent,accentDark]=palettes[colour]||palettes.mint;
+  const selectedHair=hair||(female?'long':'short');
+  const face=female?'M35 43 Q37 21 64 20 Q91 21 93 43 L90 72 Q82 92 64 100 Q46 92 38 72Z':'M31 42 Q33 22 64 20 Q95 22 97 42 L94 73 L83 94 Q64 105 45 94 L34 73Z';
+  const hairTop={
+    short:`<path d="M31 49 L30 34 Q32 16 54 13 L77 12 Q92 14 98 31 L97 51 L87 44 L85 32 Q67 36 51 29 L39 44Z" fill="#35434a"/><path d="M35 31 Q43 18 61 18 L79 17 L88 28 Q68 25 54 29 L39 36Z" fill="#75898d"/><path d="M42 27 56 20 72 20 M61 25 78 22" stroke="${accent}" opacity=".55" stroke-width="2" stroke-linecap="round"/>`,
+    curly:`<path fill="#35434a" d="M32 51 Q24 43 30 34 Q26 22 38 18 Q42 9 53 14 Q64 6 74 14 Q89 9 94 20 Q104 27 98 40 L96 51 L86 43 Q81 35 73 38 Q64 40 57 30 Q47 39 39 35Z"/><g fill="none" stroke="#829396" stroke-width="2.5" stroke-linecap="round"><path d="M36 27 Q44 18 50 24 T61 21 Q67 14 75 21 T86 25 M40 33 Q46 27 52 32 M68 30 Q77 23 87 33 M90 37 L94 44"/></g>`,
+    long:`<path fill="#35434a" d="M34 59 Q30 42 34 30 Q39 12 64 12 Q89 12 94 31 Q99 43 94 59 L85 42 Q73 41 62 28 Q52 39 43 44Z"/><path d="M38 34 Q43 18 64 18 Q83 19 89 35 Q74 29 62 22 Q49 33 38 34Z" fill="#75898d"/><path d="M40 41 Q33 68 42 92 M88 41 Q95 69 86 91" stroke="${accent}" stroke-width="1.8" opacity=".6" stroke-linecap="round"/>`,
+    shaved:`<path fill="#39474d" d="M32 47 Q30 35 39 26 Q49 17 64 17 Q80 18 89 26 Q98 36 96 47 L86 36 Q64 31 42 36Z"/><path d="M40 29 Q64 15 88 29 L82 32 Q64 25 46 32Z" fill="#74898d"/><path d="M46 26 49 24 M55 23 58 22 M65 22 68 22 M75 24 78 25" stroke="${accent}" stroke-width="1.6" stroke-linecap="round"/>`
   };
-  return `<span class="avatar-art ${style} avatar-${colour} skin-${skin} hair-${selectedHair}" aria-hidden="true"><svg class="portrait" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="64" cy="58" r="48" fill="${outfit}" opacity=".09"/><path d="M12 73 Q16 27 54 12 M76 12 Q112 26 116 68" stroke="${outfit}" stroke-width="1" opacity=".2"/>
-    ${selectedHair==='long'?'<path d="M33 35 Q35 11 63 11 Q93 12 96 36 L101 94 Q94 103 78 100 L50 100 Q33 106 26 94Z" fill="#342626"/><path d="M36 48 Q30 78 36 94 M91 49 Q99 78 92 97" stroke="#80584a" stroke-width="2" stroke-linecap="round"/>':''}
-    <path d="M9 128 Q10 110 24 105 L50 96 H78 L104 105 Q118 111 119 128Z" fill="${outfitShadow}"/><path d="M18 128 Q21 112 36 108 L53 101 H75 L92 108 Q107 113 110 128Z" fill="${outfit}"/>
-    <path d="M51 87 L50 100 Q64 113 78 100 L77 87Z" fill="${shadow}"/><path d="M57 91 L56 101 Q64 107 72 101 L71 91Z" fill="${base}"/><path d="M49 102 Q64 116 79 102" stroke="#273537" stroke-width="3"/><path d="M39 112 L35 128 M89 112 L93 128" stroke="${outfitShadow}" stroke-width="2"/>
-    <path fill="${shadow}" d="M40 55 Q30 52 31 64 Q32 74 42 74 M88 55 Q98 52 97 64 Q96 74 86 74"/><path d="M35 61 Q40 59 40 67 M93 61 Q88 59 88 67" stroke="${light}" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="${face}" fill="${base}"/><path d="M63 35 Q85 33 87 45 L88 64 Q84 88 72 94 Q78 83 78 66 L76 49Z" fill="${shadow}" opacity=".55"/><path d="M43 48 Q46 38 58 37 L57 47 Q48 48 44 56Z" fill="${light}" opacity=".65"/>
-    <path d="M45 52 Q51 48 57 51 M71 51 Q78 48 84 52" stroke="#322a29" stroke-width="${male?3:2.4}" stroke-linecap="round"/>
-    <path d="M44 59 Q51 54 58 59 Q51 64 44 59Z M70 59 Q77 54 84 59 Q77 64 70 59Z" fill="#eee3d7"/><ellipse cx="51" cy="59" rx="3.3" ry="3.6" fill="#342e2a"/><ellipse cx="77" cy="59" rx="3.3" ry="3.6" fill="#342e2a"/><circle cx="50" cy="57.7" r=".9" fill="#fff"/><circle cx="76" cy="57.7" r=".9" fill="#fff"/><path d="M44 59 Q51 54 58 59 M70 59 Q77 54 84 59" stroke="#3a2928" stroke-width="${female?2:1.3}" stroke-linecap="round"/>
-    <path d="M64 59 L61 71 Q64 74 68 70" stroke="${shadow}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 62 L63 68" stroke="${light}" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M54 80 Q64 84 74 80" stroke="#824f48" stroke-width="2.3" stroke-linecap="round"/><path d="M58 84 Q64 86 70 84" stroke="${light}" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M45 72 Q50 70 54 72 M74 72 Q79 70 83 72" stroke="#c17a63" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-    ${hairFront[selectedHair]||hairFront.short}
+  return `<span class="avatar-art ${appearance} avatar-${colour} hair-${selectedHair}" aria-hidden="true"><svg class="portrait" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="64" cy="59" r="48" fill="${accent}" opacity=".08"/><circle cx="64" cy="59" r="51" stroke="${accent}" opacity=".3" stroke-width="1" stroke-dasharray="48 18 12 18"/>
+    <g class="portrait-body">
+      ${selectedHair==='long'?'<path d="M31 36 Q33 12 64 12 Q95 12 97 36 L101 94 Q92 103 76 99 H52 Q36 103 27 94Z" fill="#29383e"/>':''}
+      <path d="${female?'M16 128 Q19 110 36 104 L53 97 H75 L92 104 Q109 110 112 128Z':'M4 128 Q7 108 25 103 L51 97 H77 L103 103 Q121 108 124 128Z'}" fill="${accentDark}"/>
+      <path d="${female?'M24 128 Q26 115 42 109 L54 104 H74 L86 109 Q102 115 104 128Z':'M13 128 Q17 112 35 109 L51 104 H77 L93 109 Q111 112 115 128Z'}" fill="${accent}"/><path d="M49 91 L50 103 Q64 114 78 103 L79 91Z" fill="#61767b"/><path d="M56 92 V103 Q64 107 72 103V92Z" fill="#a5b7b8"/>
+      <path d="M48 104 Q64 117 80 104" stroke="#203238" stroke-width="3"/><path d="M34 113 39 128 M94 113 89 128" stroke="${accentDark}" stroke-width="2"/><path d="M56 121 H72" stroke="#23373a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M34 57 Q27 53 27 65 Q28 76 37 77 M94 57 Q101 53 101 65 Q100 76 91 77" fill="#63787d"/><path d="M30 61 L34 71 M98 61 L94 71" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
+      <path d="${face}" fill="#c7d5d5"/><path d="M64 22 Q86 23 90 38 L91 72 Q82 91 64 99 Q77 86 79 69 L77 43Z" fill="#81979a"/><path d="M37 43 Q41 31 57 29 L55 39 Q46 42 40 51Z" fill="#e6f0ed"/>
+      <path d="${female?'M40 73 Q48 84 57 89 M88 73 Q80 84 71 89':'M35 72 43 85 53 93 M93 72 85 85 75 93'}" stroke="#6d8085" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="${female?'M43 51 Q51 46 59 50 M69 50 Q77 46 85 51':'M40 50 59 52 M69 52 88 50'}" stroke="#3f5157" stroke-width="${female?2.4:3.3}" stroke-linecap="round"/>
+      <g class="portrait-eyes"><path d="${female?'M42 59 Q51 51 60 59 Q51 66 42 59Z M68 59 Q77 51 86 59 Q77 66 68 59Z':'M42 57 59 56 56 63 46 63Z M69 56 86 57 82 63 72 63Z'}" fill="#32494f"/><path d="M48 59 H55 M73 59 H80" stroke="${accent}" stroke-width="3" stroke-linecap="round"/></g>
+      <path d="M64 60 L61 71 Q64 73 68 70" stroke="#708589" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${female?'M55 81 Q64 87 73 81':'M54 81 Q64 84 74 81'}" stroke="#445b62" stroke-width="2.5" stroke-linecap="round"/><path d="M60 86 Q64 88 68 86" stroke="#edf5f1" stroke-width="1.5" stroke-linecap="round"/>
+      ${hairTop[selectedHair]||hairTop.short}
+    </g>
   </svg></span>`;
 }
+function stylePicker(a){
+  return `<div class="style-choices" role="group" aria-label="Avatar appearance">${['male','female'].map(style=>`<button class="style-option" type="button" data-action="setup-choice:style:${style}" aria-pressed="${a.style===style}">${avatarArt(style,a.colour,undefined,style==='female'?'long':'short')}<span>${style==='male'?'Male':'Female'}</span></button>`).join('')}</div>`;
+}
 function hairPicker(a){
-  return `<div class="hair-choices" role="group" aria-label="Hair style">${hairChoices.map(([id,label])=>`<button type="button" class="hair-option" data-action="setup-choice:hairStyle:${id}" aria-pressed="${a.hairStyle===id}">${avatarArt(a.style,a.colour,a.skinTone,id)}<span>${label}</span></button>`).join('')}</div>`;
+  return `<div class="hair-choices" role="group" aria-label="Hair style">${hairChoices.map(([id,label])=>`<button type="button" class="hair-option" data-action="setup-choice:hairStyle:${id}" aria-pressed="${a.hairStyle===id}">${avatarArt(a.style,a.colour,undefined,id)}<span>${label}</span></button>`).join('')}</div>`;
 }
 function validGoals(a){
   return Array.isArray(a.goals)&&a.goals.length>0&&new Set(a.goals).size===a.goals.length&&
@@ -1034,6 +1045,7 @@ function samplePurpose(s){
 
 function beginSetup(edit=false,startStep=1){
   setupDraft={...defaults(),...(state.avatar||{})};
+  if(setupDraft.style==='neutral')setupDraft.style='male';
   if(state.avatar&&!state.avatar.hairStyle)setupDraft.hairStyle=state.avatar.style==='female'?'long':'short';
   setupDraft.trainingWeekdays=[...setupDraft.trainingWeekdays];
   setupDraft.goals=[...setupDraft.goals];
@@ -1050,7 +1062,7 @@ function setupControls(){
   const buttons=(items,key)=>`<div class="choices" role="group" aria-label="${key}">
     ${items.map(([value,label])=>button(label,'setup-choice:'+key+':'+value,'',`aria-pressed="${a[key]===value}"`)).join('')}</div>`;
   const select=(id,label,opts,value)=>options(label,id,opts,value);
-  const swatches=(items,key)=>`<div class="swatch-choices" role="group" aria-label="${key==='skinTone'?'Skin tone':'Outfit colour'}">${items.map(([id,label,hex])=>`<button class="swatch-option" type="button" data-action="setup-choice:${key}:${id}" aria-pressed="${a[key]===id}"><i style="--swatch:${hex}" aria-hidden="true"></i>${label}</button>`).join('')}</div>`;
+  const swatches=(items,key)=>`<div class="swatch-choices" role="group" aria-label="Outfit colour">${items.map(([id,label,hex])=>`<button class="swatch-option" type="button" data-action="setup-choice:${key}:${id}" aria-pressed="${a[key]===id}"><i style="--swatch:${hex}" aria-hidden="true"></i>${label}</button>`).join('')}</div>`;
   const head=(title,copy)=>`<div class="setup-heading"><h1>${title}</h1><p>${copy}</p></div>`;
   const choices=(list,key)=>`<div class="goal-list">${list.map(([id,title,copy])=>`<button class="choice" data-action="setup-choice:${key}:${id}" aria-pressed="${id===a[key]}"><span class="choice-dot"></span><span><b>${title}</b><small>${copy}</small></span></button>`).join('')}</div>`;
   let content='',afterActions='';
@@ -1058,7 +1070,7 @@ function setupControls(){
     `<div class="avatar-preview">${avatarArt(a.style,a.colour,a.skinTone,a.hairStyle)}<div><small>YOUR PLAYER</small><h2 id="avatar-name">${escapeText(a.name)||'Player One'}</h2><small id="avatar-age">Age ${a.age}</small></div></div>
      <div class="form-row"><label>Display name<input id="setup-name" value="${escapeText(a.name).replaceAll('"','&quot;')}" maxlength="22" required autocomplete="off" placeholder="e.g. Alex"></label>
      <label>Age<input id="setup-age" type="number" min="18" max="64" step="1" required value="${a.age}"></label></div>
-     <div class="avatar-options"><h2>Avatar appearance</h2>${buttons([['male','Male'],['female','Female'],['neutral','Neutral']],'style')}<h2>Skin tone</h2>${swatches(skinChoices,'skinTone')}<h2>Hair style</h2>${hairPicker(a)}<h2>Outfit colour</h2>${swatches(paletteChoices,'colour')}</div>
+     <div class="avatar-options"><h2>Avatar appearance</h2>${stylePicker(a)}<h2>Hair style</h2>${hairPicker(a)}<h2>Outfit colour</h2>${swatches(paletteChoices,'colour')}</div>
      <p class="editor-note">Use a display name of your choice. Appearance and age customise your player. Training choices shape your workouts.</p>`;
   if(setupStep===2)content=head('What are your goals?','Select everything that matters to you. We’ll build a balanced routine around your priorities.')+
     `<div class="goal-list multi-goals" role="group" aria-label="Select your goals">${goalOptions.map(g=>`<button class="choice multi-choice" data-action="setup-goal:${g.id}" aria-pressed="${a.goals.includes(g.id)}"><span class="choice-dot"></span><span><b>${g.title}</b><small>${g.copy}</small></span></button>`).join('')}</div>
@@ -1187,6 +1199,7 @@ function handleSetup(action,key,value){
   if(action==='setup-choice'){
     collectSetup(false);
     const numeric=['days','minutes','focusTarget'].includes(key);
+    if(key==='style'&&setupDraft.hairStyle===(setupDraft.style==='female'?'long':'short'))setupDraft.hairStyle=value==='female'?'long':'short';
     setupDraft[key]=numeric?Number(value):value;
     if(key==='days')setupDraft.trainingWeekdays=[...routineDays[Number(value)]];
     normaliseSplit(setupDraft);
@@ -1572,6 +1585,7 @@ function showAuth(view){
   main.querySelector('h1')?.focus({preventScroll:true});
 }
 function renderAuth(){
+  if(friendWatchSession||friendNoticeCount||friendNoticeAccepted.length)stopFriendWatch();
   document.body.classList.add('setup-mode');
   document.getElementById('cloud-status').hidden=true;
   let title='',copy='',content='';
@@ -1914,12 +1928,12 @@ function today(){
     missed()?'Missed window':s?.date===state.date?'Coming up':'Planned recovery';
   const rows=workoutTrackers();
   return `<div class="help-heading top-heading"><h1>${gap?'Welcome back':'Hi'}, ${escapeText(person().name)}</h1>${helpButton('weekly')}</div>
-    <div class="status">${status}<span class="clock">${format(state.date,{weekday:'short',day:'numeric',month:'short'})} · ${state.time}</span></div>
+    <div class="status">${status}<span class="clock">${liveClockLabel()}</span></div>
     ${`<button class="goal-summary weekly-link" data-action="info3"><span>${game()?`<span class="xp-total">${totalXP().toLocaleString('en-GB')} XP</span>`:who()===3&&state.avatar?goalFor(state.avatar).title:'Weekly goals'}</span><strong>${weeklyGoalsMet()}/3 weekly goals ›</strong></button>`}
     ${rows}${opportunity(s)}${saved&&!open?primary('View daily result','summary'):actionFor(s)}${saved&&open?button('View saved result','summary','selected'):''}`;
 }
 
-function settings(){return `<h2>Display</h2><div class="row">${['game','plain'].map((m,i)=>button(i?'Checklist':'Progression',m,state.mode===m?'selected':'',`aria-pressed="${state.mode===m}"`)).join('')}</div><small>Your schedule follows your device’s local date and time.</small>${button('Reset player progress','reset')}`;}
+function settings(){return `<h2>Display</h2><div class="row">${['game','plain'].map((m,i)=>button(i?'Checklist':'Progression',m,state.mode===m?'selected':'',`aria-pressed="${state.mode===m}"`)).join('')}</div><small>Time zone · ${escapeText(deviceZone())}<br>Your schedule uses your device’s local date and time.</small>${button('Reset player progress','reset')}`;}
 function showSheet(title,content){
   const topic=sheetHelp[title];
   sheet.innerHTML=`<div class="metric" style="border:0;padding:0"><div class="help-heading sheet-heading"><h2 id="title">${title}</h2>${topic?helpButton(topic):''}</div>
@@ -2228,7 +2242,7 @@ function calendar(){
   return `<section class="stack"><div class="help-heading top-heading"><h1>Plan</h1>${helpButton('plan')}</div>
     <div class="row">${[0,1].map(i=>button(i?'Next week':'This week','week:'+i,i===weekOffset?'selected':'')).join('')}</div>
     <div><h2>${short(start)} – ${short(shift(start,6))}</h2>
-    <small>${goalDayCount(state.slots)} weekly training days · ${state.slots.length} sessions · All windows are flexible</small></div>
+    <small>${goalDayCount(state.slots)} weekly training days · ${state.slots.length} sessions · All windows are flexible</small><small>Local time · ${escapeText(deviceZone())}</small></div>
     ${state.draft?'<small>Save your open workout to edit the routine.</small>':button('Edit weekly routine','routine','selected')}
     <div>${Array.from({length:7},(_,i)=>{
       const date=shift(start,i),visits=state.history.filter(r=>r.date===date),planned=list.filter(s=>s.date===date),focus=focusProfile().logs.some(l=>l.date===date);
@@ -2324,7 +2338,7 @@ function historyView(){
     </section>`;
 }
 const nav=document.querySelector('nav');
-nav.innerHTML=NAV.map(([key,label,path])=>`<button data-action="${key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>${label}</button>`).join('');
+nav.innerHTML=NAV.map(([key,label,path])=>`<button data-action="${key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>${key==='friends'?'<span id="friends-badge" class="nav-badge" hidden></span>':''}${label}</button>`).join('');
 function render(fresh=false){
   if(page==='auth'){renderAuth();return;}
   document.body.classList.toggle('setup-mode',page==='setup');
@@ -2338,7 +2352,7 @@ function render(fresh=false){
   }
   main.innerHTML={setup:setupControls,today,workout,summary,history:historyView,plan:calendar,friends:friendsView}[page](fresh);
   if(page==='workout')refreshWorkout();
-  updateCloudStatus();
+  updateCloudStatus();ensureFriendWatch();updateFriendBadge();
 }
 function navigate(target,fresh=false){
   page=!state.setupDone&&target!=='setup'?'setup':target;
@@ -2435,6 +2449,45 @@ function handle(target){
 }
 // Shared data is a separate, opt-in projection of activity progress. No private log is exposed.
 let friendsSession=null,friendsData=null,friendsBusy=false,friendsMessage='',friendsEpoch=0;
+// Incoming requests are account data. Accepted-request acknowledgements are device-local.
+let friendWatchSession=null,friendWatchStop=null,friendNoticeRows={},friendNoticeAccepted=[],friendNoticeCount=0;
+const noticeKey=uid=>'player-one-friend-notices:'+uid;
+function readFriendNotice(uid){try{const data=JSON.parse(localRead(noticeKey(uid)));return {rows:data?.rows||{},accepted:Array.isArray(data?.accepted)?data.accepted:[]};}catch{return {rows:{},accepted:[]};}}
+function updateFriendBadge(){
+  const badge=document.getElementById('friends-badge'),button=nav.querySelector('[data-action="friends"]'),live=document.getElementById('friends-notice-live');
+  const count=friendNoticeCount+friendNoticeAccepted.length;
+  badge.hidden=!count;badge.textContent=count>99?'99+':String(count);
+  button.setAttribute('aria-label',count?`Friends, ${count} new notification${count===1?'':'s'}`:'Friends');
+  const message=count?`${friendNoticeCount} pending friend request${friendNoticeCount===1?'':'s'}${friendNoticeAccepted.length?`, ${friendNoticeAccepted.length} accepted request${friendNoticeAccepted.length===1?'':'s'}`:''}`:'';
+  if(live.textContent!==message)live.textContent=message;
+}
+function stopFriendWatch(){
+  if(friendWatchStop)friendWatchStop();friendWatchStop=null;friendWatchSession=null;friendNoticeRows={};friendNoticeAccepted=[];friendNoticeCount=0;updateFriendBadge();
+}
+function applyFriendNotices(snapshot,session){
+  if(session!==cloud||session!==friendWatchSession||snapshot.metadata?.hasPendingWrites||snapshot.metadata?.fromCache)return;
+  const rows=Object.fromEntries(snapshot.docs.map(row=>[row.id,row.data().status]));
+  friendNoticeAccepted=friendNoticeAccepted.filter(peer=>rows[peer]==='accepted');
+  for(const [peer,status] of Object.entries(rows))if(status==='accepted'&&friendNoticeRows[peer]==='outgoing'&&!friendNoticeAccepted.includes(peer))friendNoticeAccepted.push(peer);
+  const changed=JSON.stringify(rows)!==JSON.stringify(friendNoticeRows);
+  friendNoticeRows=rows;friendNoticeCount=Object.values(rows).filter(status=>status==='incoming').length;
+  localWrite(noticeKey(session.user.uid),JSON.stringify({rows,accepted:friendNoticeAccepted}));updateFriendBadge();
+  if(changed&&page==='friends'&&!friendsBusy&&!helpDialog.open&&!document.activeElement.matches('input'))loadFriends(true);
+}
+function ensureFriendWatch(){
+  if(!cloud||!state.setupDone||!authServices?.onSnapshot){if(friendWatchSession||friendNoticeCount||friendNoticeAccepted.length)stopFriendWatch();return;}
+  if(friendWatchSession===cloud)return;
+  stopFriendWatch();const session=cloud;friendWatchSession=session;
+  const saved=readFriendNotice(session.user.uid);friendNoticeRows=saved.rows;friendNoticeAccepted=saved.accepted;friendNoticeCount=Object.values(saved.rows).filter(status=>status==='incoming').length;updateFriendBadge();
+  const ref=authServices.collection(authServices.db,'friendLinks',session.user.uid,'peers');
+  friendWatchStop=authServices.onSnapshot(ref,{includeMetadataChanges:true},snapshot=>applyFriendNotices(snapshot,session),()=>{
+    if(session===friendWatchSession){friendWatchStop=null;friendWatchSession=null;}
+  });
+}
+function dismissFriendNotices(){
+  if(!cloud)return;friendNoticeAccepted=[];localWrite(noticeKey(cloud.user.uid),JSON.stringify({rows:friendNoticeRows,accepted:[]}));updateFriendBadge();if(page==='friends')render();
+}
+
 function socialStats(data,date=localWallClock().date){
   const week=monday(date),datesByKind=Object.fromEntries(TRACKERS.map(kind=>[kind,trackerDates(kind,data)]));
   const targets=targetsFor(data.pendingRoutine?proposedRoutine(data.avatar):data.slots,data.focus[data.person??0].target);
@@ -2505,13 +2558,14 @@ function friendsView(){
   const pending=rows.filter(row=>row.status!=='accepted');
   const ranked=[{peer:cloud.user.uid,stats:self},...accepted].sort((a,b)=>(b.stats.week===self.week?b.stats.weeklyXP:0)-(a.stats.week===self.week?a.stats.weeklyXP:0)||b.stats.xp-a.stats.xp);
   const rank=peer=>ranked.findIndex(row=>row.peer===peer)+1;
-  return `<section class="stack friends">${header}${friendsMessage?`<p class="friend-message" role="status">${escapeText(friendsMessage)}</p>`:''}${socialCard(self,enabled?'You · #'+rank(cloud.user.uid)+' this week':'Your player',true)}
+  return `<section class="stack friends">${header}${friendsMessage?`<p class="friend-message" role="status">${escapeText(friendsMessage)}</p>`:''}${friendNoticeAccepted.length?`<div class="accept-notice" role="status"><span>${friendNoticeAccepted.length===1?'Your friend request was accepted':friendNoticeAccepted.length+' friend requests were accepted'}</span>${button('Got it','friends-dismiss')}</div>`:''}${socialCard(self,enabled?'You · #'+rank(cloud.user.uid)+' this week':'Your player',true)}
   ${enabled?`<details class="friend-invite" ${accepted.length?'':'open'}><summary>Invite or add a friend</summary><h2>Your friend code</h2><div class="friend-code"><input id="my-friend-code" aria-label="Your friend code" readonly value="${escapeText(cloud.user.uid)}">${button('Copy','friends-copy')}</div><label>Add a friend<input id="friend-code" maxlength="128" placeholder="Paste their friend code" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${primary('Send request','friends-send')}</details>
   ${pending.length?`<div><h2>Requests</h2>${pending.map(row=>`<div class="friend-request"><span><b>${row.status==='incoming'?escapeText(row.requester):'Request sent'}</b><small>${row.status==='incoming'?'Wants to connect':'Awaiting acceptance'}</small></span><div>${row.status==='incoming'?button('Accept','friends-accept:'+row.peer,'selected'):''}${button(row.status==='incoming'?'Decline':'Cancel','friends-remove:'+row.peer)}</div></div>`).join('')}</div>`:''}
   <div class="help-heading"><h2>This week</h2>${button('Refresh','friends-refresh')}</div><small>Weekly XP leaderboard · one credit per tracker per day</small>${accepted.length?accepted.map(row=>`${socialCard(row.stats,'#'+rank(row.peer)+' this week')}<button class="friend-remove" data-action="friends-remove:${row.peer}">Remove friend</button>`).join(''):'<div class="friend-empty"><h2>No friends yet</h2><p>Share your code with someone or enter theirs.</p></div>'}
   ${rows.filter(row=>row.status==='accepted'&&!row.stats).map(row=>`<div class="friend-request"><span>Friend unavailable</span>${button('Remove','friends-remove:'+row.peer)}</div>`).join('')}<button class="friend-remove" data-action="friends-disable">Stop sharing stats</button>`:`<div class="friend-empty"><h2>Connect with friends</h2><p>Enable sharing to send and accept private friend requests. Friends see only your display name, levels, XP and weekly streak.</p>${primary('Enable friends','friends-enable')}</div>`}</section>`;
 }
 async function friendAction(action,peer){
+  if(action==='friends-dismiss')return dismissFriendNotices();
   const session=cloud;if(!session||!authServices||friendsBusy)return;
   const uid=session.user.uid;
   if(action==='friends-refresh')return loadFriends();
@@ -2555,6 +2609,7 @@ function refreshLiveView(){
   if(page==='auth')return;
   const previous=state.date+' '+state.time,oldDate=state.date;
   applyLiveClock(state);
+  const clockLabel=document.querySelector('.clock');if(clockLabel)clockLabel.textContent=liveClockLabel();
   if(previous===state.date+' '+state.time)return;
   if(state.date!==oldDate){if(cloud)updateSharedStats(cloud);const dateLabel=document.getElementById('workout-date');if(dateLabel)dateLabel.textContent=short(state.date);}
   if(!sheet.open&&!helpDialog.open&&['today','plan','history'].includes(page))render();
@@ -2563,7 +2618,8 @@ function refreshLiveView(){
 setInterval(refreshLiveView,15000);
 setInterval(()=>{if(page==='friends'&&cloud&&friendsData?.enabled&&!friendsBusy&&!helpDialog.open&&!document.querySelector('.friend-invite[open]')&&document.visibilityState==='visible')loadFriends(true);},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveView();});
-window.addEventListener('focus',refreshLiveView);
+window.addEventListener('focus',()=>{refreshLiveView();ensureFriendWatch();});
+window.addEventListener('pageshow',()=>{refreshLiveView();ensureFriendWatch();});
 if(cloudAllowed)bootAuth();else if(localRead(guestKey)==='yes')enterLocalDemo();else showAuth('unavailable');
 </script>
 </body>
